@@ -1,0 +1,352 @@
+import { test, expect } from '@playwright/test';
+
+function attachErrorTrackers(page) {
+  const pageErrors = [];
+  const consoleErrors = [];
+  const failedResponses = [];
+  page.route('**/js/game-bar.js', (route) =>
+    route.fulfill({ status: 200, contentType: 'application/javascript', body: '' })
+  );
+  page.on('pageerror', (err) => pageErrors.push(err.message));
+  page.on('console', (msg) => {
+    const text = msg.text();
+    if (msg.type() === 'error') {
+      consoleErrors.push(text);
+    } else if (msg.type() === 'warning' && text.includes('Tartlet worker unavailable')) {
+      consoleErrors.push(text);
+    }
+  });
+  page.on('response', (res) => {
+    if (res.status() >= 400) {
+      failedResponses.push(`${res.status()} ${res.url()}`);
+    }
+  });
+  return { pageErrors, consoleErrors, failedResponses };
+}
+
+test.describe('Tic-Tac-Mole E2E Suite', () => {
+  test('boots cleanly with zero errors and renders ThemeCAD canvas + HUD', async ({ page }) => {
+    const { pageErrors, consoleErrors, failedResponses } = attachErrorTrackers(page);
+    await page.goto('/');
+
+    await expect(page.locator('#overlay-title')).toHaveText('Tic-Tac-Mole');
+    await expect(page.locator('#btn-primary')).toBeVisible();
+    await expect(page.locator('#game-canvas')).toBeVisible();
+
+    const canvasColor = await page.evaluate(() =>
+      getComputedStyle(document.documentElement).getPropertyValue('--color-canvas').trim()
+    );
+    expect(canvasColor.length).toBeGreaterThan(0);
+
+    const hasPixels = await page.evaluate(() => {
+      const c = document.getElementById('game-canvas');
+      const ctx = c.getContext('2d');
+      const data = ctx.getImageData(0, 0, 120, 120).data;
+      return data.some((v, idx) => idx % 4 !== 3 && v > 0);
+    });
+    expect(hasPixels).toBe(true);
+
+    expect(pageErrors).toEqual([]);
+    expect(consoleErrors).toEqual([]);
+    expect(failedResponses).toEqual([]);
+  });
+
+  test('Spectrum theme picker lists all 9 ThemeCAD themes, locks, and persists', async ({ page }) => {
+    const { pageErrors } = attachErrorTrackers(page);
+    await page.goto('/');
+
+    await page.locator('.theme-dropdown summary').click();
+    const options = page.locator('#theme-list .theme-option');
+    await expect(options).toHaveCount(9);
+
+    await page.locator('#toggle-lock-theme').check();
+    await page.locator('.theme-option[data-theme-id="terracotta"]').click();
+
+    const statusLabel = await page.evaluate(() => window.__ticTacMole.colorGraph.getStatusLabel());
+    expect(statusLabel).toContain('Terracotta');
+    expect(statusLabel).toContain('Locked');
+
+    await page.locator('#toggle-lock-theme').uncheck();
+    const unlockedLabel = await page.evaluate(() => window.__ticTacMole.colorGraph.getStatusLabel());
+    expect(unlockedLabel).not.toContain('Locked');
+
+    // Reload and verify theme persistence
+    await page.reload();
+    const persisted = await page.evaluate(() => window.__ticTacMole.colorGraph.lockedThemeId);
+    expect(persisted).toBe('terracotta');
+
+    expect(pageErrors).toEqual([]);
+  });
+
+  test('Tartlet soundtrack loads cleanly and Synth drawer / Mute toggle work', async ({ page }) => {
+    const { pageErrors, consoleErrors, failedResponses } = attachErrorTrackers(page);
+    await page.goto('/');
+
+    await page.locator('#btn-primary').click();
+    await page.locator('#btn-audio-drawer').click();
+    await expect(page.locator('#audio-drawer')).toBeVisible();
+    await expect(page.locator('#soundtrack-player')).toBeVisible();
+
+    await page.waitForFunction(() => {
+      const p = document.getElementById('soundtrack-player');
+      return p && p.source && p.source.includes('setcpm');
+    });
+
+    const diagErrors = await page.evaluate(() => {
+      const p = document.getElementById('soundtrack-player');
+      return (p.diagnostics || []).filter((d) => d.severity === 'error');
+    });
+    expect(diagErrors).toEqual([]);
+
+    await page.locator('#btn-mute').click();
+    await expect(page.locator('#btn-mute')).toHaveText('Sound: Off');
+    await page.locator('#btn-mute').click();
+    await expect(page.locator('#btn-mute')).toHaveText('Sound: On');
+
+    expect(pageErrors).toEqual([]);
+    expect(consoleErrors).toEqual([]);
+    expect(failedResponses).toEqual([]);
+  });
+
+  test('supports 4, 9, and 16 parallel boards with automatic random player opening', async ({ page }) => {
+    const { pageErrors } = attachErrorTrackers(page);
+    await page.goto('/');
+
+    for (const size of [4, 9, 16]) {
+      await page.locator(`[data-grid="${size}"]`).click();
+      await page.locator('#btn-primary').click();
+      await expect(page.locator('#game-overlay')).toBeHidden();
+
+      const openingCheck = await page.evaluate(() => {
+        const g = window.__ticTacMole.game;
+        return {
+          count: g.boards.length,
+          everyHasOneX: g.boards.every((b) => b.cells.filter((c) => c === 1).length === 1),
+          phase: g.phase,
+        };
+      });
+
+      expect(openingCheck.count).toBe(size);
+      expect(openingCheck.everyHasOneX).toBe(true);
+      expect(openingCheck.phase).toBe('playing');
+
+      // Reset back to title via evaluate for next size check
+      await page.evaluate(() => {
+        window.__ticTacMole.game.phase = 'title';
+        window.__ticTacMole.game.onStateChange(window.__ticTacMole.game);
+      });
+    }
+
+    expect(pageErrors).toEqual([]);
+  });
+
+  test('whack-a-mole gameplay: AI pops up, player responds, pause/resume, and timeout auto-move', async ({ page }) => {
+    const { pageErrors } = attachErrorTrackers(page);
+    await page.goto('/');
+
+    await page.locator('[data-grid="4"]').click();
+    await page.locator('#clock-slider').fill('8');
+    await page.locator('#btn-primary').click();
+
+    // Wait for first AI mole to pop up
+    await page.waitForFunction(() => window.__ticTacMole.game.activeBoardIndex >= 0);
+
+    // Pause and resume with P
+    await page.keyboard.press('p');
+    await expect(page.locator('#overlay-title')).toHaveText('Paused');
+    await page.keyboard.press('p');
+    await expect(page.locator('#game-overlay')).toBeHidden();
+
+    // Play an optimal move on the active board via keyboard
+    const moveResult = await page.evaluate(() => {
+      const g = window.__ticTacMole.game;
+      const b = g.boards[g.activeBoardIndex];
+      const emptyIdx = b.cells.findIndex((c) => c === 0);
+      const ok = g.handleActiveCellKey(emptyIdx);
+      return { ok, score: g.score, movesPlayed: g.movesPlayed };
+    });
+    expect(moveResult.ok).toBe(true);
+    expect(moveResult.score).toBeGreaterThan(0);
+    expect(moveResult.movesPlayed).toBe(1);
+
+    // Wait for next mole, then fast-forward clock to trigger timeout auto-move
+    await page.waitForFunction(() => window.__ticTacMole.game.activeBoardIndex >= 0);
+    const timeoutResult = await page.evaluate(() => {
+      const g = window.__ticTacMole.game;
+      const activeIdx = g.activeBoardIndex;
+      const xBefore = g.boards[activeIdx].cells.filter((c) => c === 1).length;
+      g.turnRemainingMs = 5;
+      g.update(0.05);
+      const xAfter = g.boards[activeIdx].cells.filter((c) => c === 1).length;
+      return { timeouts: g.timeouts, xBefore, xAfter, streak: g.streak };
+    });
+    expect(timeoutResult.timeouts).toBe(1);
+    expect(timeoutResult.xAfter).toBe(timeoutResult.xBefore + 1);
+    expect(timeoutResult.streak).toBe(0);
+
+    expect(pageErrors).toEqual([]);
+  });
+
+  test('perfect minimax AI never loses and full 4-board match completes cleanly', async ({ page }) => {
+    const { pageErrors } = attachErrorTrackers(page);
+    await page.goto('/');
+
+    await page.locator('[data-grid="4"]').click();
+    await page.locator('#btn-primary').click();
+
+    // Simulate playing out the entire 4-board match with optimal replies
+    const finalStats = await page.evaluate(async () => {
+      const { evaluatePlayerMove } = await import('/src/game/ai.js');
+      const g = window.__ticTacMole.game;
+
+      let safety = 0;
+      while (g.phase === 'playing' && safety < 200) {
+        safety++;
+        if (g.activeBoardIndex < 0) {
+          g.update(0.4);
+          continue;
+        }
+        const b = g.boards[g.activeBoardIndex];
+        const emptyIdx = b.cells.findIndex((c) => c === 0);
+        const evalRes = evaluatePlayerMove(b.cells, emptyIdx);
+        const bestCell = evalRes.bestMoves[0] ?? emptyIdx;
+        g.handleActiveCellKey(bestCell);
+      }
+
+      return {
+        phase: g.phase,
+        boardsHeld: g.boardsHeld,
+        boardsWon: g.boardsWon,
+        boardsLost: g.boardsLost,
+        score: g.score,
+        accuracyPct: g.accuracyPct,
+      };
+    });
+
+    expect(finalStats.phase).toBe('matchOver');
+    expect(finalStats.boardsWon).toBe(0); // Perfect AI never loses
+    expect(finalStats.boardsHeld).toBe(4); // Optimal play holds all 4 boards!
+    expect(finalStats.boardsLost).toBe(0);
+    expect(finalStats.accuracyPct).toBe(100);
+    expect(finalStats.score).toBeGreaterThan(1000);
+    await expect(page.locator('#overlay-title')).toHaveText('Perfect Hold!');
+
+    expect(pageErrors).toEqual([]);
+  });
+
+  test('timing difficulty slider spans 10.0s to 1.0s and updates HUD + turn clock', async ({ page }) => {
+    const { pageErrors } = attachErrorTrackers(page);
+    await page.goto('/');
+
+    const slider = page.locator('#clock-slider');
+    await expect(slider).toBeVisible();
+    await expect(page.locator('#clock-readout')).toHaveText('Standard · 3.0s');
+
+    // Left end -> 10.0s (easiest)
+    await slider.fill('1');
+    await expect(page.locator('#clock-readout')).toHaveText('Relaxed · 10.0s');
+    await expect(page.locator('#pill-speed')).toHaveText('RELAXED · 10.0S');
+    const maxSec = await page.evaluate(() => ({
+      turnSeconds: window.__ticTacMole.game.turnSeconds,
+      turnDurationMs: window.__ticTacMole.game.turnDurationMs,
+    }));
+    expect(maxSec.turnSeconds).toBe(10);
+    expect(maxSec.turnDurationMs).toBe(10000);
+
+    // Right end -> 1.0s (hardest)
+    await slider.fill('10');
+    await expect(page.locator('#clock-readout')).toHaveText('Blitz · 1.0s');
+    await expect(page.locator('#pill-speed')).toHaveText('BLITZ · 1.0S');
+    const minSec = await page.evaluate(() => ({
+      turnSeconds: window.__ticTacMole.game.turnSeconds,
+      turnDurationMs: window.__ticTacMole.game.turnDurationMs,
+    }));
+    expect(minSec.turnSeconds).toBe(1);
+    expect(minSec.turnDurationMs).toBe(1000);
+
+    // Mid-range value -> 5.5s
+    await slider.fill('5.5');
+    await expect(page.locator('#clock-readout')).toHaveText('Casual · 5.5s');
+    const midSec = await page.evaluate(() => window.__ticTacMole.game.turnSeconds);
+    expect(midSec).toBe(5.5);
+
+    expect(pageErrors).toEqual([]);
+  });
+
+  test('random opponent glyph mode assigns circle, triangle, or square per grid tile', async ({ page }) => {
+    const { pageErrors, consoleErrors } = attachErrorTrackers(page);
+    await page.goto('/');
+
+    // Classic mode uses only 'circle'
+    await page.locator('[data-grid="4"]').click();
+    await page.locator('[data-glyph-mode="classic"]').click();
+    await expect(page.locator('#pill-glyph')).toHaveText('GLYPHS · CLASSIC ○');
+    await page.locator('#btn-primary').click();
+
+    const classicGlyphs = await page.evaluate(() => {
+      const g = window.__ticTacMole.game;
+      for (let i = 0; i < 6; i++) {
+        if (g.activeBoardIndex < 0) g.update(0.4);
+        if (g.activeBoardIndex >= 0) {
+          const b = g.boards[g.activeBoardIndex];
+          const emptyIdx = b.cells.findIndex((c) => c === 0);
+          g.handleActiveCellKey(emptyIdx);
+        }
+      }
+      const shapes = [];
+      for (const b of g.boards) {
+        for (let c = 0; c < 9; c++) {
+          if (b.cells[c] === 2) shapes.push(b.cellGlyphs[c]);
+        }
+      }
+      return shapes;
+    });
+    expect(classicGlyphs.length).toBeGreaterThan(0);
+    expect(classicGlyphs.every((s) => s === 'circle')).toBe(true);
+
+    // Return to title, switch to Random glyph mode on 16 boards
+    await page.evaluate(() => {
+      window.__ticTacMole.game.phase = 'title';
+      window.__ticTacMole.game.onStateChange(window.__ticTacMole.game);
+    });
+    await page.locator('[data-grid="16"]').click();
+    await page.locator('[data-glyph-mode="random"]').click();
+    await expect(page.locator('#pill-glyph')).toHaveText('GLYPHS · RANDOM ○ △ □');
+    await page.locator('#btn-primary').click();
+
+    const randomResult = await page.evaluate(() => {
+      const g = window.__ticTacMole.game;
+      let steps = 0;
+      while (g.phase === 'playing' && steps < 40) {
+        steps++;
+        if (g.activeBoardIndex < 0) {
+          g.update(0.4);
+          continue;
+        }
+        const b = g.boards[g.activeBoardIndex];
+        const emptyIdx = b.cells.findIndex((c) => c === 0);
+        g.handleActiveCellKey(emptyIdx);
+      }
+      // Force a render pass to exercise circle, triangle, and square drawing
+      window.__ticTacMole.renderer.render(g);
+
+      const shapes = [];
+      for (const b of g.boards) {
+        for (let c = 0; c < 9; c++) {
+          if (b.cells[c] === 2) shapes.push(b.cellGlyphs[c]);
+        }
+      }
+      return {
+        totalAiTiles: shapes.length,
+        uniqueShapes: [...new Set(shapes)],
+        allValid: shapes.every((s) => s === 'circle' || s === 'triangle' || s === 'square'),
+      };
+    });
+
+    expect(randomResult.totalAiTiles).toBeGreaterThanOrEqual(15);
+    expect(randomResult.allValid).toBe(true);
+    expect(randomResult.uniqueShapes.length).toBeGreaterThanOrEqual(2);
+    expect(pageErrors).toEqual([]);
+    expect(consoleErrors).toEqual([]);
+  });
+});

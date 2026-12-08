@@ -1,0 +1,168 @@
+// Tic-Tac-Mole — Speed-Chess Gypsy-Spy Tango Soundtrack (B harmonic minor, 132 BPM)
+setcpm(132 / 4);
+
+// --- Global soundtrack parameters ---
+const filterHz = param('cutoff', 1350, 350, 4400);
+const spaceAmt = param('space', 0.26, 0.05, 0.72);
+const energyLvl = param('energy', 0.44, 0.15, 0.95);
+const tensionLvl = param('tension', 0.2, 0.1, 0.9);
+const clockGain = param('clockGain', 0.12, 0, 0.45);
+
+// --- Foreground Active Mole Track parameters (board position, urgency, streak, rotating timbre) ---
+const molePan = param('molePan', 0.5, 0.08, 0.92);
+const moleDegree = param('moleDegree', 0, -2, 7);
+const moleLpf = param('moleLpf', 2200, 500, 6200);
+const moleLpq = param('moleLpq', 2, 0.5, 11);
+const moleRoom = param('moleRoom', 0.22, 0.05, 0.8);
+const molePly = param('molePly', 1, 1, 2);
+const moleFm = param('moleFm', 0.9, 0, 4.2);
+const moleVib = param('moleVib', 0, 0, 10);
+const moleVibDepth = param('moleVibDepth', 0, 0, 1.0);
+const moleShape = param('moleShape', 0, 0, 0.7);
+const moleDelay = param('moleDelay', 0.16, 0, 0.75);
+const moleDelayFb = param('moleDelayFb', 0.24, 0, 0.7);
+
+// Rotating base-voice crossfade weights (cycled each time a board is held)
+const moleV0 = param('moleV0', 0.34, 0, 0.65); // Spy Clarinet
+const moleV1 = param('moleV1', 0, 0, 0.65); // Steel Cimbalom
+const moleV2 = param('moleV2', 0, 0, 0.65); // Plucked Pizzicato
+const moleV3 = param('moleV3', 0, 0, 0.65); // Gypsy Oboe Reed
+
+// High-streak stereo echo harmonic bloom layer (orbit 2)
+const streakGain = param('streakGain', 0, 0, 0.38);
+
+// --- Backing bed (orbit 0): Electro-Spy Tango ---
+drums: stack(
+  s('bd ~ ~ bd ~ ~ bd ~').gain(0.54),
+  s('~ ~ cp ~ ~ ~ rim ~').room(0.18).gain(0.4),
+  s('[hh ~ hh hh]*2').hpf(6800).gain(0.24)
+)
+  .orbit(0)
+  .room(0.12);
+
+// Polyrhythmic speed-chess clockwork (5 against 7 ticks) that intensifies as the mole timer runs low
+clock: s('{tick tick tick tick tick}%8, {click ~ click ~ ~ click ~}%8')
+  .orbit(0)
+  .hpf(1400)
+  .pan(sine.range(0.26, 0.74).slow(2))
+  .gain(clockGain)
+  .room(0.14);
+
+// Dramatic staccato tango/spy bass in B harmonic minor (Bm -> Em -> F#7 -> Bm)
+bass: note('<[b1 ~ f#2 ~] [e2 ~ b1 ~] [f#1 ~ c#2 a#1] [b1 ~ f#1 ~]>')
+  .s('sawtooth')
+  .orbit(0)
+  .lpf(filterHz)
+  .lpq(3.4)
+  .attack(0.005)
+  .decay(0.16)
+  .sustain(0.24)
+  .release(0.09)
+  .gain(0.42);
+
+// Sharp staccato accordion-style offbeat chords (Bm, Em, F#7, Bm)
+chords: note('<[b3,d4,f#4] [e3,g3,b3] [f#3,a#3,c#4,e4] [b3,d4,f#4]>')
+  .struct('~ x ~ x ~ x ~ [x ~]')
+  .s('sawtooth')
+  .timbre('reed')
+  .orbit(0)
+  .lpf(1850)
+  .attack(0.008)
+  .decay(0.16)
+  .sustain(0.1)
+  .release(0.14)
+  .room(spaceAmt)
+  .gain(0.2);
+
+// Dramatic harmonic-minor oboe/reed pulse (highlighting the raised 7th A#)
+tension: n('<6 7 6 4 6 7 9 7>*2')
+  .scale('B4:harmonic minor')
+  .s('sawtooth')
+  .timbre('reed')
+  .vowel('e')
+  .orbit(0)
+  .lpf(filterHz)
+  .room(spaceAmt)
+  .attack(0.012)
+  .decay(0.14)
+  .sustain(0.08)
+  .release(0.14)
+  .gain(tensionLvl)
+  .velocity(0.46)
+  .slow(2);
+
+// --- Foreground Active Mole Track (orbit 1) ---
+const moleMotif = n('0 2 4 6 7 6 4 3')
+  .iter(4)
+  .add(moleDegree)
+  .scale('B4:harmonic minor')
+  .ply(molePly);
+
+const moleFx = (x) =>
+  x
+    .orbit(1)
+    .lpf(moleLpf)
+    .lpq(moleLpq)
+    .pan(molePan)
+    .room(moleRoom)
+    .delay(moleDelay)
+    .delaytime(0.1875)
+    .delayfeedback(moleDelayFb)
+    .vib(moleVib)
+    .vibdepth(moleVibDepth)
+    .shape(moleShape)
+    .attack(0.004)
+    .decay(0.14)
+    .sustain(0.08)
+    .release(0.12);
+
+mole: stack(
+  // V0: Spy Clarinet (odd-harmonic square softened with warm peak)
+  moleMotif.s('square').pw(0.5).peak(4).peakfreq(1100).peakq(2).moleFx().gain(moleV0),
+  // V1: Steel Cimbalom / Pan (close FM at ratio 2 with singing upper-mid peak)
+  moleMotif.s('sine').fm(moleFm).fmh(2).peak(6).peakfreq(1600).peakq(2.2).moleFx().gain(moleV1),
+  // V2: Plucked Pizzicato (bright snappy triangle)
+  moleMotif.s('triangle').timbre('bright').decay(0.09).sustain(0).moleFx().gain(moleV2),
+  // V3: Gypsy Oboe Reed (reedy saw through focused 'e' vowel)
+  moleMotif.s('sawtooth').timbre('reed').vowel('e').moleFx().gain(moleV3)
+);
+
+// --- Streak Harmonic Echo Layer (orbit 2) ---
+streakEcho: n('<[0 2 4 6] [7 6 4 2]>')
+  .iter(4)
+  .add(moleDegree)
+  .scale('B4:harmonic minor')
+  .off(1 / 8, (x) => x.add(7).pan(0.84))
+  .s('sine')
+  .fm(1.4)
+  .fmh(2)
+  .orbit(2)
+  .lpf(moleLpf)
+  .pan(0.16)
+  .delay(0.52)
+  .delaytime(0.1875)
+  .delayfeedback(0.48)
+  .room(0.4)
+  .attack(0.003)
+  .decay(0.12)
+  .sustain(0.05)
+  .release(0.14)
+  .gain(streakGain);
+
+// Cimbalom / steel-pan glint riding with streak/energy
+sparkle: n('<0 ~ 4 ~ 6 ~ 7 ~>')
+  .scale('B5:harmonic minor')
+  .s('sine')
+  .fm(1.4)
+  .fmh(2)
+  .peak(5)
+  .peakfreq(1600)
+  .orbit(0)
+  .lpf(filterHz)
+  .pan(sine.range(0.24, 0.76).slow(5))
+  .attack(0.003)
+  .decay(0.12)
+  .sustain(0)
+  .release(0.13)
+  .gain(energyLvl)
+  .velocity(0.32);
