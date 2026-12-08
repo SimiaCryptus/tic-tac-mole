@@ -8,7 +8,7 @@ export default {
     format: 'oklch',
     scope: ':root',
     switchMode: ['attribute', 'class'],
-    defaultTheme: 'synthwave',
+    defaultTheme: 'mainMenu',
     fallback: false,
   },
 
@@ -16,51 +16,55 @@ export default {
 units none deg
 gamut srgb
 
-var canvasL  = 0.27  locked
-var canvasC  = 0.13  locked
-var canvasH  = 305   locked
-var brandL   = 0.80  locked
-var brandC   = 0.17  locked
-var brandH   = 340   locked
+var canvasL  = 0.22  locked
+var canvasC  = 0.05  locked
+var canvasH  = 266   locked
+var brandL   = 0.78  locked
+var brandC   = 0.15  locked
+var brandH   = 250   locked
 var stepL    = 0.06  locked
 var textL    = 0.94  locked
-var mutedL   = 0.80  locked
-var borderL  = 0.68  locked
+var mutedL   = 0.78  locked
+var borderL  = 0.66  locked
 var focalL   = 0.93  locked
-var accentC  = 0.16  locked
+var accentC  = 0.15  locked
 var slotC    = 0.15  locked
 
 # orientation references (not exported)
-point readingGray at oklch(86% 0.04 315)   orientation
+point readingGray at oklch(88% 0.02 255)   orientation
 point dangerRef   at oklch(78% 0.16 25)    orientation
+point warningRef  at oklch(80% 0.14 78)    orientation
 point successRef  at oklch(80% 0.15 148)   orientation
 
 # primary tokens (derived so perceptual contrast + gamut hold along transitions)
-point canvas      at oklch(27% 0.13 305)   derived
-point brand       at oklch(80% 0.17 340)   derived
+point canvas      at oklch(22% 0.05 266)   derived
+point brand       at oklch(78% 0.15 250)   derived
 
-# derived UI tokens
-point surface1  at oklch(33% 0.13 315)   derived
-point surface2  at oklch(39% 0.13 325)   derived
-point text      at oklch(94% 0.04 315)   derived
-point textMuted at oklch(80% 0.04 315)   derived
-point border    at oklch(68% 0.11 340)   derived
-point link      at oklch(80% 0.17 340)   derived
+# derived UI tokens (14 Core UI Tokens)
+point surface1    at oklch(28% 0.05 276)   derived
+point surface2    at oklch(34% 0.05 286)   derived
+point text        at oklch(94% 0.02 255)   derived
+point textMuted   at oklch(78% 0.02 255)   derived
+point border      at oklch(66% 0.11 250)   derived
+point brandHover  at oklch(84% 0.12 250)   derived
+point link        at oklch(78% 0.15 250)   derived
+point accent      at oklch(78% 0.15 65)    derived
+point onAccent    at oklch(22% 0.05 266)   derived
+point success     at oklch(78% 0.15 148)   derived
+point warning     at oklch(78% 0.14 78)    derived
+point danger      at oklch(78% 0.16 25)    derived
 
 # derived game spectrum tokens
-point accent    at oklch(80% 0.16 155)   derived
-point playerX   at oklch(93% 0.10 340)   derived
-point aiO       at oklch(93% 0.09 155)   derived
-point slot1     at oklch(80% 0.15 10)    derived
-point slot2     at oklch(80% 0.15 70)    derived
-point slot3     at oklch(80% 0.15 130)   derived
-point slot4     at oklch(80% 0.15 190)   derived
-point slot5     at oklch(80% 0.15 250)   derived
-point slot6     at oklch(80% 0.15 310)   derived
-point clock     at oklch(80% 0.15 115)   derived
-point mole      at oklch(80% 0.15 205)   derived
-point danger    at oklch(80% 0.16 25)    derived
-point success   at oklch(80% 0.15 148)   derived
+point playerX     at oklch(93% 0.10 250)   derived
+point aiO         at oklch(93% 0.09 65)    derived
+point slot1       at oklch(78% 0.15 280)   derived
+point slot2       at oklch(78% 0.15 340)   derived
+point slot3       at oklch(78% 0.15 40)    derived
+point slot4       at oklch(78% 0.15 100)   derived
+point slot5       at oklch(78% 0.15 160)   derived
+point slot6       at oklch(78% 0.15 220)   derived
+point clock       at oklch(78% 0.15 25)    derived
+point mole        at oklch(78% 0.15 115)   derived
 
 # anchor targets
 L canvas = canvasL weight 0.6
@@ -71,27 +75,30 @@ C brand  = brandC  weight 4
 H brand  = brandH  weight 5
 
 # strict sRGB gamut enforcement on all exported tokens
-gamut canvas    <= 0 weight 30
-gamut brand     <= 0 weight 30
-gamut surface1  <= 0 weight 30
-gamut surface2  <= 0 weight 30
-gamut text      <= 0 weight 30
-gamut textMuted <= 0 weight 30
-gamut border    <= 0 weight 30
-gamut link      <= 0 weight 30
-gamut accent    <= 0 weight 30
-gamut playerX   <= 0 weight 30
-gamut aiO       <= 0 weight 30
-gamut slot1     <= 0 weight 30
-gamut slot2     <= 0 weight 30
-gamut slot3     <= 0 weight 30
-gamut slot4     <= 0 weight 30
-gamut slot5     <= 0 weight 30
-gamut slot6     <= 0 weight 30
-gamut clock     <= 0 weight 30
-gamut mole      <= 0 weight 30
-gamut danger    <= 0 weight 30
-gamut success   <= 0 weight 30
+gamut canvas      <= 0 weight 30
+gamut brand       <= 0 weight 30
+gamut surface1    <= 0 weight 30
+gamut surface2    <= 0 weight 30
+gamut text        <= 0 weight 30
+gamut textMuted   <= 0 weight 30
+gamut border      <= 0 weight 30
+gamut brandHover  <= 0 weight 30
+gamut link        <= 0 weight 30
+gamut accent      <= 0 weight 30
+gamut onAccent    <= 0 weight 30
+gamut success     <= 0 weight 30
+gamut warning     <= 0 weight 30
+gamut danger      <= 0 weight 30
+gamut playerX     <= 0 weight 30
+gamut aiO         <= 0 weight 30
+gamut slot1       <= 0 weight 30
+gamut slot2       <= 0 weight 30
+gamut slot3       <= 0 weight 30
+gamut slot4       <= 0 weight 30
+gamut slot5       <= 0 weight 30
+gamut slot6       <= 0 weight 30
+gamut clock       <= 0 weight 30
+gamut mole        <= 0 weight 30
 
 # chromatic surface ramp
 dL canvas surface1   = stepL weight 2.5
@@ -120,8 +127,13 @@ C border = 0.11 weight 1.5
 L border = borderL weight 0.3
 contrast border canvas >= 3 weight 3
 
-# brand, link, accent
+# brand, brandHover, link, accent, onAccent
 contrast brand canvas >= 4.5 weight 4
+lock H brand brandHover
+dL brand brandHover = stepL weight 1.5
+C brandHover = 0.12 weight 1.5
+contrast brandHover canvas >= 4.5 weight 4
+
 lock H brand link
 lock L brand link weight 0.5
 lock C brand link weight 0.5
@@ -132,6 +144,12 @@ dH brand accent = 175
 lock L brand accent weight 0.5
 C accent = accentC weight 2
 contrast accent canvas >= 4.5 weight 4
+
+lock H canvas onAccent weight 1
+lock C canvas onAccent weight 1
+L onAccent = canvasL weight 1.5
+contrast onAccent accent >= 4.5 weight 4
+contrast onAccent brand  >= 4.5 weight 4
 
 # focal entities (vivid player X and AI O marks)
 lock H brand playerX
@@ -186,12 +204,125 @@ lock L brand danger weight 0.5
 C danger = 0.16 weight 2
 contrast danger canvas >= 4.5 weight 4
 
+lock H warningRef warning
+lock L brand warning weight 0.5
+C warning = 0.14 weight 2
+contrast warning canvas >= 4.5 weight 4
+
 lock H successRef success
 lock L brand success weight 0.5
 C success = 0.15 weight 2
 contrast success canvas >= 4.5 weight 4
 
-# ---- 9 bold, colorful, unconventional themes ----------------------------
+# ---- 8 Canonical Core themes + 3 Tier C signature themes ---------------
+
+theme mainMenu {
+  var canvasL = 0.22
+  var canvasC = 0.05
+  var canvasH = 266
+  var brandL  = 0.78
+  var brandC  = 0.15
+  var brandH  = 250
+  canvas      at oklch(22% 0.05 266)
+  brand       at oklch(78% 0.15 250)
+  readingGray at oklch(88% 0.02 255)
+  surface1    at oklch(28% 0.05 276)
+  surface2    at oklch(34% 0.05 286)
+  text        at oklch(94% 0.02 255)
+  textMuted   at oklch(78% 0.02 255)
+  border      at oklch(66% 0.11 250)
+  brandHover  at oklch(84% 0.12 250)
+  link        at oklch(78% 0.15 250)
+  accent      at oklch(78% 0.15 65)
+  onAccent    at oklch(22% 0.05 266)
+  playerX     at oklch(93% 0.10 250)
+  aiO         at oklch(93% 0.09 65)
+  slot1       at oklch(78% 0.15 280)
+  slot2       at oklch(78% 0.15 340)
+  slot3       at oklch(78% 0.15 40)
+  slot4       at oklch(78% 0.15 100)
+  slot5       at oklch(78% 0.15 160)
+  slot6       at oklch(78% 0.15 220)
+  clock       at oklch(78% 0.15 25)
+  mole        at oklch(78% 0.15 115)
+}
+
+theme newGame {
+  var canvasL = 0.94
+  var canvasC = 0.025
+  var canvasH = 250
+  var brandL  = 0.44
+  var brandC  = 0.17
+  var brandH  = 252
+  var stepL   = -0.055
+  var textL   = 0.20
+  var mutedL  = 0.40
+  var borderL = 0.50
+  var focalL  = 0.22
+  canvas      at oklch(94% 0.025 250)
+  brand       at oklch(44% 0.17 252)
+  readingGray at oklch(26% 0.025 255)
+  dangerRef   at oklch(44% 0.16 25)
+  warningRef  at oklch(44% 0.14 70)
+  successRef  at oklch(44% 0.14 148)
+  surface1    at oklch(88.5% 0.025 260)
+  surface2    at oklch(83% 0.025 270)
+  text        at oklch(20% 0.025 255)
+  textMuted   at oklch(40% 0.025 255)
+  border      at oklch(50% 0.11 252)
+  brandHover  at oklch(38.5% 0.12 252)
+  link        at oklch(44% 0.17 252)
+  accent      at oklch(44% 0.14 67)
+  onAccent    at oklch(94% 0.025 250)
+  playerX     at oklch(22% 0.10 252)
+  aiO         at oklch(22% 0.09 67)
+  slot1       at oklch(44% 0.15 282)
+  slot2       at oklch(44% 0.15 342)
+  slot3       at oklch(44% 0.14 42)
+  slot4       at oklch(44% 0.14 102)
+  slot5       at oklch(44% 0.14 162)
+  slot6       at oklch(44% 0.14 222)
+  clock       at oklch(44% 0.14 27)
+  mole        at oklch(44% 0.14 117)
+  danger      at oklch(44% 0.16 25)
+  warning     at oklch(44% 0.14 70)
+  success     at oklch(44% 0.14 148)
+}
+
+theme hardcoreMode {
+  var canvasL = 0.18
+  var canvasC = 0.07
+  var canvasH = 265
+  var brandL  = 0.86
+  var brandC  = 0.17
+  var brandH  = 100
+  var textL   = 0.97
+  var mutedL  = 0.84
+  var borderL = 0.72
+  var focalL  = 0.95
+  canvas      at oklch(18% 0.07 265)
+  brand       at oklch(86% 0.17 100)
+  readingGray at oklch(96% 0.025 230)
+  surface1    at oklch(24% 0.07 275)
+  surface2    at oklch(30% 0.07 285)
+  text        at oklch(97% 0.025 230)
+  textMuted   at oklch(84% 0.025 230)
+  border      at oklch(72% 0.12 100)
+  brandHover  at oklch(92% 0.12 100)
+  link        at oklch(86% 0.17 100)
+  accent      at oklch(86% 0.16 275)
+  onAccent    at oklch(18% 0.07 265)
+  playerX     at oklch(95% 0.10 100)
+  aiO         at oklch(95% 0.09 275)
+  slot1       at oklch(86% 0.15 130)
+  slot2       at oklch(86% 0.15 190)
+  slot3       at oklch(86% 0.15 250)
+  slot4       at oklch(86% 0.15 310)
+  slot5       at oklch(86% 0.15 10)
+  slot6       at oklch(86% 0.15 70)
+  clock       at oklch(86% 0.15 235)
+  mole        at oklch(86% 0.15 325)
+}
 
 theme synthwave {
   var canvasL = 0.27
@@ -208,8 +339,10 @@ theme synthwave {
   text        at oklch(94% 0.04 315)
   textMuted   at oklch(80% 0.04 315)
   border      at oklch(68% 0.11 340)
+  brandHover  at oklch(86% 0.12 340)
   link        at oklch(80% 0.17 340)
   accent      at oklch(80% 0.16 155)
+  onAccent    at oklch(27% 0.13 305)
   playerX     at oklch(93% 0.10 340)
   aiO         at oklch(93% 0.09 155)
   slot1       at oklch(80% 0.15 10)
@@ -222,7 +355,7 @@ theme synthwave {
   mole        at oklch(80% 0.15 205)
 }
 
-theme blueprint {
+theme hydroZone {
   var canvasL = 0.28
   var canvasC = 0.135
   var canvasH = 262
@@ -237,8 +370,10 @@ theme blueprint {
   text        at oklch(95% 0.04 220)
   textMuted   at oklch(82% 0.04 220)
   border      at oklch(70% 0.11 78)
+  brandHover  at oklch(88% 0.12 78)
   link        at oklch(82% 0.16 78)
   accent      at oklch(82% 0.15 253)
+  onAccent    at oklch(28% 0.135 262)
   playerX     at oklch(93% 0.10 78)
   aiO         at oklch(93% 0.09 253)
   slot1       at oklch(82% 0.15 108)
@@ -251,7 +386,7 @@ theme blueprint {
   mole        at oklch(82% 0.15 303)
 }
 
-theme forest {
+theme jungleBiome {
   var canvasL = 0.27
   var canvasC = 0.075
   var canvasH = 165
@@ -266,8 +401,10 @@ theme forest {
   text        at oklch(95% 0.04 145)
   textMuted   at oklch(82% 0.04 145)
   border      at oklch(70% 0.11 128)
+  brandHover  at oklch(88% 0.12 128)
   link        at oklch(82% 0.16 128)
   accent      at oklch(82% 0.15 303)
+  onAccent    at oklch(27% 0.075 165)
   playerX     at oklch(93% 0.10 128)
   aiO         at oklch(93% 0.09 303)
   slot1       at oklch(82% 0.15 158)
@@ -279,6 +416,92 @@ theme forest {
   clock       at oklch(82% 0.15 263)
   mole        at oklch(82% 0.15 353)
 }
+
+theme questLog {
+  var canvasL = 0.87
+  var canvasC = 0.11
+  var canvasH = 76
+  var brandL  = 0.42
+  var brandC  = 0.17
+  var brandH  = 264
+  var stepL   = -0.055
+  var textL   = 0.20
+  var mutedL  = 0.36
+  var borderL = 0.46
+  var focalL  = 0.22
+  canvas      at oklch(87% 0.11 76)
+  brand       at oklch(42% 0.17 264)
+  readingGray at oklch(26% 0.05 268)
+  dangerRef   at oklch(42% 0.16 25)
+  warningRef  at oklch(42% 0.14 70)
+  successRef  at oklch(42% 0.14 148)
+  surface1    at oklch(81.5% 0.11 86)
+  surface2    at oklch(76% 0.11 96)
+  text        at oklch(20% 0.05 268)
+  textMuted   at oklch(36% 0.05 268)
+  border      at oklch(46% 0.12 264)
+  brandHover  at oklch(36.5% 0.12 264)
+  link        at oklch(42% 0.17 264)
+  accent      at oklch(42% 0.14 79)
+  onAccent    at oklch(87% 0.11 76)
+  playerX     at oklch(22% 0.11 264)
+  aiO         at oklch(22% 0.09 79)
+  slot1       at oklch(42% 0.15 294)
+  slot2       at oklch(42% 0.15 354)
+  slot3       at oklch(42% 0.14 54)
+  slot4       at oklch(42% 0.14 114)
+  slot5       at oklch(42% 0.14 174)
+  slot6       at oklch(42% 0.14 234)
+  clock       at oklch(42% 0.14 39)
+  mole        at oklch(42% 0.14 129)
+  danger      at oklch(42% 0.16 25)
+  warning     at oklch(42% 0.14 70)
+  success     at oklch(42% 0.14 148)
+}
+
+theme powerUp {
+  var canvasL = 0.88
+  var canvasC = 0.12
+  var canvasH = 132
+  var brandL  = 0.42
+  var brandC  = 0.17
+  var brandH  = 330
+  var stepL   = -0.055
+  var textL   = 0.20
+  var mutedL  = 0.36
+  var borderL = 0.46
+  var focalL  = 0.22
+  canvas      at oklch(88% 0.12 132)
+  brand       at oklch(42% 0.17 330)
+  readingGray at oklch(26% 0.05 322)
+  dangerRef   at oklch(42% 0.16 25)
+  warningRef  at oklch(42% 0.14 70)
+  successRef  at oklch(42% 0.14 148)
+  surface1    at oklch(82.5% 0.12 142)
+  surface2    at oklch(77% 0.12 152)
+  text        at oklch(20% 0.05 322)
+  textMuted   at oklch(36% 0.05 322)
+  border      at oklch(46% 0.12 330)
+  brandHover  at oklch(36.5% 0.12 330)
+  link        at oklch(42% 0.17 330)
+  accent      at oklch(42% 0.14 145)
+  onAccent    at oklch(88% 0.12 132)
+  playerX     at oklch(22% 0.11 330)
+  aiO         at oklch(22% 0.09 145)
+  slot1       at oklch(42% 0.15 0)
+  slot2       at oklch(42% 0.14 60)
+  slot3       at oklch(42% 0.14 120)
+  slot4       at oklch(42% 0.14 180)
+  slot5       at oklch(42% 0.15 240)
+  slot6       at oklch(42% 0.15 300)
+  clock       at oklch(42% 0.14 105)
+  mole        at oklch(42% 0.14 195)
+  danger      at oklch(42% 0.16 25)
+  warning     at oklch(42% 0.14 70)
+  success     at oklch(42% 0.14 148)
+}
+
+# ---- Tier C game-specific signature themes -----------------------------
 
 theme rosewood {
   var canvasL = 0.26
@@ -295,8 +518,10 @@ theme rosewood {
   text        at oklch(95% 0.04 42)
   textMuted   at oklch(82% 0.04 42)
   border      at oklch(70% 0.11 34)
+  brandHover  at oklch(87% 0.12 34)
   link        at oklch(81% 0.16 34)
   accent      at oklch(81% 0.15 209)
+  onAccent    at oklch(26% 0.105 18)
   playerX     at oklch(93% 0.10 34)
   aiO         at oklch(93% 0.09 209)
   slot1       at oklch(81% 0.15 64)
@@ -324,8 +549,10 @@ theme amberCrt {
   text        at oklch(95% 0.045 82)
   textMuted   at oklch(82% 0.045 82)
   border      at oklch(70% 0.11 86)
+  brandHover  at oklch(89% 0.12 86)
   link        at oklch(83% 0.16 86)
   accent      at oklch(83% 0.15 261)
+  onAccent    at oklch(26% 0.072 58)
   playerX     at oklch(93% 0.10 86)
   aiO         at oklch(93% 0.09 261)
   slot1       at oklch(83% 0.15 116)
@@ -353,8 +580,10 @@ theme solstice {
   text        at oklch(95% 0.04 195)
   textMuted   at oklch(82% 0.04 195)
   border      at oklch(70% 0.11 48)
+  brandHover  at oklch(87% 0.12 48)
   link        at oklch(81% 0.16 48)
   accent      at oklch(81% 0.15 223)
+  onAccent    at oklch(28% 0.078 212)
   playerX     at oklch(93% 0.10 48)
   aiO         at oklch(93% 0.09 223)
   slot1       at oklch(81% 0.15 78)
@@ -365,115 +594,6 @@ theme solstice {
   slot6       at oklch(81% 0.15 18)
   clock       at oklch(81% 0.15 183)
   mole        at oklch(81% 0.15 273)
-}
-
-theme terracotta {
-  var canvasL = 0.87
-  var canvasC = 0.11
-  var canvasH = 76
-  var brandL  = 0.42
-  var brandC  = 0.17
-  var brandH  = 264
-  var stepL   = -0.055
-  var textL   = 0.20
-  var mutedL  = 0.36
-  var borderL = 0.46
-  var focalL  = 0.22
-  canvas      at oklch(87% 0.11 76)
-  brand       at oklch(42% 0.17 264)
-  readingGray at oklch(26% 0.05 268)
-  dangerRef   at oklch(42% 0.16 25)
-  successRef  at oklch(42% 0.14 148)
-  surface1    at oklch(81.5% 0.11 86)
-  surface2    at oklch(76% 0.11 96)
-  text        at oklch(20% 0.05 268)
-  textMuted   at oklch(36% 0.05 268)
-  border      at oklch(46% 0.12 264)
-  link        at oklch(42% 0.17 264)
-  accent      at oklch(42% 0.14 79)
-  playerX     at oklch(22% 0.11 264)
-  aiO         at oklch(22% 0.09 79)
-  slot1       at oklch(42% 0.15 294)
-  slot2       at oklch(42% 0.15 354)
-  slot3       at oklch(42% 0.14 54)
-  slot4       at oklch(42% 0.14 114)
-  slot5       at oklch(42% 0.14 174)
-  slot6       at oklch(42% 0.14 234)
-  clock       at oklch(42% 0.14 39)
-  mole        at oklch(42% 0.14 129)
-  danger      at oklch(42% 0.16 25)
-  success     at oklch(42% 0.14 148)
-}
-
-theme matcha {
-  var canvasL = 0.88
-  var canvasC = 0.12
-  var canvasH = 132
-  var brandL  = 0.42
-  var brandC  = 0.17
-  var brandH  = 330
-  var stepL   = -0.055
-  var textL   = 0.20
-  var mutedL  = 0.36
-  var borderL = 0.46
-  var focalL  = 0.22
-  canvas      at oklch(88% 0.12 132)
-  brand       at oklch(42% 0.17 330)
-  readingGray at oklch(26% 0.05 322)
-  dangerRef   at oklch(42% 0.16 25)
-  successRef  at oklch(42% 0.14 148)
-  surface1    at oklch(82.5% 0.12 142)
-  surface2    at oklch(77% 0.12 152)
-  text        at oklch(20% 0.05 322)
-  textMuted   at oklch(36% 0.05 322)
-  border      at oklch(46% 0.12 330)
-  link        at oklch(42% 0.17 330)
-  accent      at oklch(42% 0.14 145)
-  playerX     at oklch(22% 0.11 330)
-  aiO         at oklch(22% 0.09 145)
-  slot1       at oklch(42% 0.15 0)
-  slot2       at oklch(42% 0.14 60)
-  slot3       at oklch(42% 0.14 120)
-  slot4       at oklch(42% 0.14 180)
-  slot5       at oklch(42% 0.15 240)
-  slot6       at oklch(42% 0.15 300)
-  clock       at oklch(42% 0.14 105)
-  mole        at oklch(42% 0.14 195)
-  danger      at oklch(42% 0.16 25)
-  success     at oklch(42% 0.14 148)
-}
-
-theme highContrast {
-  var canvasL = 0.18
-  var canvasC = 0.07
-  var canvasH = 265
-  var brandL  = 0.86
-  var brandC  = 0.17
-  var brandH  = 100
-  var textL   = 0.97
-  var mutedL  = 0.84
-  var borderL = 0.72
-  var focalL  = 0.95
-  canvas      at oklch(18% 0.07 265)
-  brand       at oklch(86% 0.17 100)
-  readingGray at oklch(96% 0.025 230)
-  surface1    at oklch(24% 0.07 275)
-  surface2    at oklch(30% 0.07 285)
-  text        at oklch(97% 0.025 230)
-  textMuted   at oklch(84% 0.025 230)
-  border      at oklch(72% 0.12 100)
-  link        at oklch(86% 0.17 100)
-  accent      at oklch(86% 0.16 275)
-  playerX     at oklch(95% 0.10 100)
-  aiO         at oklch(95% 0.09 275)
-  slot1       at oklch(86% 0.15 130)
-  slot2       at oklch(86% 0.15 190)
-  slot3       at oklch(86% 0.15 250)
-  slot4       at oklch(86% 0.15 310)
-  slot5       at oklch(86% 0.15 10)
-  slot6       at oklch(86% 0.15 70)
-  clock       at oklch(86% 0.15 235)
-  mole        at oklch(86% 0.15 325)
 }
 
 solver gauss-newton iterations 200 tolerance 1e-6`,

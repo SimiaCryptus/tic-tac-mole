@@ -19,8 +19,10 @@ const TOKEN_MAP = {
   textMuted: '--color-text-muted',
   border: '--color-border',
   brand: '--color-brand',
+  brandHover: '--color-brand-hover',
   link: '--color-link',
   accent: '--color-accent',
+  onAccent: '--color-on-accent',
   playerX: '--color-player-x',
   aiO: '--color-ai-o',
   slot1: '--color-slot-1',
@@ -32,21 +34,24 @@ const TOKEN_MAP = {
   clock: '--color-clock',
   mole: '--color-mole',
   danger: '--color-danger',
+  warning: '--color-warning',
   success: '--color-success',
 };
 
 const TOKEN_KEYS = Object.keys(TOKEN_MAP);
 
 const GRAPH_EDGES = {
-  synthwave: ['blueprint', 'solstice', 'forest', 'rosewood'],
-  blueprint: ['synthwave', 'solstice', 'amberCrt', 'forest'],
-  forest: ['synthwave', 'solstice', 'blueprint', 'amberCrt'],
+  mainMenu: ['hydroZone', 'synthwave', 'jungleBiome', 'solstice'],
+  newGame: ['questLog', 'powerUp'],
+  hardcoreMode: ['mainMenu', 'synthwave', 'hydroZone'],
+  synthwave: ['hydroZone', 'solstice', 'jungleBiome', 'rosewood', 'mainMenu'],
+  hydroZone: ['mainMenu', 'synthwave', 'solstice', 'amberCrt', 'jungleBiome'],
+  jungleBiome: ['mainMenu', 'synthwave', 'solstice', 'hydroZone', 'amberCrt'],
+  questLog: ['powerUp', 'newGame'],
+  powerUp: ['questLog', 'newGame'],
   rosewood: ['synthwave', 'amberCrt', 'solstice'],
-  amberCrt: ['rosewood', 'blueprint', 'forest', 'solstice'],
-  solstice: ['synthwave', 'blueprint', 'forest', 'rosewood', 'amberCrt'],
-  terracotta: ['matcha'],
-  matcha: ['terracotta'],
-  highContrast: ['synthwave', 'blueprint'],
+  amberCrt: ['rosewood', 'hydroZone', 'jungleBiome', 'solstice'],
+  solstice: ['mainMenu', 'synthwave', 'hydroZone', 'jungleBiome', 'rosewood', 'amberCrt'],
 };
 
 const MAX_SMOOTH_KEYFRAME_STEP = 0.25;
@@ -104,7 +109,7 @@ export class ChromaticGraph {
 
     this.locked = false;
     this.lockedThemeId = defaultTheme;
-    this.biomeNodes = ['synthwave', 'blueprint', 'solstice'];
+    this.biomeNodes = ['mainMenu', 'hydroZone', 'synthwave'];
     this.activeVertex = defaultTheme;
     this.targetVertex = this.biomeNodes[1] || defaultTheme;
     this.edgeProgress = 0;
@@ -161,8 +166,17 @@ export class ChromaticGraph {
   setBiome(nodeIds) {
     const existing = (nodeIds || []).filter((id) => this.nodes.has(id));
     if (existing.length === 0) return;
-    const anchor = existing[0];
-    const compatible = existing.filter((id) => this.isTransitionAllowed(anchor, id));
+    const currentNode = this.nodes.get(this.activeVertex);
+    const activeScheme = currentNode?.colorScheme || 'dark';
+    const samePolarity = existing.filter((id) => this.nodes.get(id)?.colorScheme === activeScheme);
+    if (samePolarity.length === 0) {
+      // Preserve the user's current polarity (e.g. light themes like newGame/questLog/powerUp)
+      const neighbors = this.getAllowedNeighbors(this.activeVertex);
+      this.biomeNodes = [this.activeVertex, ...neighbors];
+      return;
+    }
+    const anchor = samePolarity[0];
+    const compatible = samePolarity.filter((id) => this.isTransitionAllowed(anchor, id));
     if (compatible.length < 2) {
       const neighbors = this.getAllowedNeighbors(anchor);
       if (neighbors.length > 0) compatible.push(neighbors[0]);
@@ -185,11 +199,9 @@ export class ChromaticGraph {
     this.targetVertex = neighbors[0] || id;
     this.edgeProgress = 0;
     this._fromPalette = null;
+    this._clearInlineOverrides();
     applyTheme(id);
     this._setPaletteFromNode(id);
-    if (this.locked) {
-      this._clearInlineOverrides();
-    }
   }
 
   setLocked(locked) {
@@ -248,7 +260,7 @@ export class ChromaticGraph {
     this.dangerFlash = 1.0;
     if (this.locked) return false;
     const isLight = this.current.canvas.L > 0.55;
-    const target = isLight ? 'terracotta' : 'rosewood';
+    const target = isLight ? 'questLog' : 'rosewood';
     if (this.isTransitionAllowed(this.activeVertex, target)) {
       return this._beginSmoothShift(target, { boost: 0.55 });
     }
@@ -373,8 +385,8 @@ export class ChromaticGraph {
     }
 
     const isLight = basePalette.canvas.L > 0.55;
-    const dangerNode = this.nodes.get(isLight ? 'terracotta' : 'rosewood') || this.nodes.get(defaultTheme);
-    const highEnergyNode = this.nodes.get(isLight ? 'matcha' : 'synthwave') || dangerNode;
+    const dangerNode = this.nodes.get(isLight ? 'questLog' : 'rosewood') || this.nodes.get(defaultTheme);
+    const highEnergyNode = this.nodes.get(isLight ? 'powerUp' : 'synthwave') || dangerNode;
 
     const wUrgency = this.urgencyWeight * 0.52;
     const wStreak = this.streakEnergy * 0.28;

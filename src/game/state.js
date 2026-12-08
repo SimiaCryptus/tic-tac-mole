@@ -12,8 +12,8 @@ import { EffectsSystem } from '../render/effects.js';
 export const WORLD_SIZE = 800;
 
 export const GRID_MODES = {
-  4: { size: 4, cols: 2, label: '2×2 · 4 Boards', biome: ['synthwave', 'blueprint', 'solstice'] },
-  9: { size: 9, cols: 3, label: '3×3 · 9 Boards', biome: ['blueprint', 'solstice', 'forest'] },
+  4: { size: 4, cols: 2, label: '2×2 · 4 Boards', biome: ['mainMenu', 'hydroZone', 'synthwave'] },
+  9: { size: 9, cols: 3, label: '3×3 · 9 Boards', biome: ['hydroZone', 'solstice', 'jungleBiome'] },
   16: { size: 16, cols: 4, label: '4×4 · 16 Boards', biome: ['amberCrt', 'rosewood', 'synthwave'] },
 };
 

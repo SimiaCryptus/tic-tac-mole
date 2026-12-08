@@ -1,5 +1,6 @@
-import { themes, defaultTheme } from '../themes.js';
+import { themes } from '../themes.js';
 import { ChromaticGraph } from './color/chromaticGraph.js';
+import { createThemeSync } from './color/themeSync.js';
 import { AudioManager } from './audio/audioManager.js';
 import { GameLoop } from './engine/loop.js';
 import { GameRenderer } from './render/renderer.js?v=2';
@@ -61,17 +62,20 @@ motionMedia.addEventListener('change', (e) => {
 audio.loadSoundtrack('./audio/soundtrack.tartlet');
 
 // Build extensible theme picker dynamically from ThemeCAD manifest
-function buildThemePicker() {
-  const saved = localStorage.getItem('tic-tac-mole-theme') || defaultTheme;
-  colorGraph.selectTheme(saved);
+function updateActiveThemeOption(activeId) {
+  for (const el of themeMenu.querySelectorAll('.theme-option')) {
+    el.classList.toggle('active', el.dataset.themeId === activeId);
+  }
+}
 
+let themeSync;
+function buildThemePicker() {
   themeMenu.innerHTML = '';
   for (const t of themes) {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'theme-option';
     btn.dataset.themeId = t.id;
-    if (t.id === saved) btn.classList.add('active');
 
     const chips = document.createElement('span');
     chips.className = 'theme-chips';
@@ -86,14 +90,22 @@ function buildThemePicker() {
 
     btn.append(chips, label);
     btn.addEventListener('click', () => {
-      localStorage.setItem('tic-tac-mole-theme', t.id);
-      colorGraph.selectTheme(t.id);
-      for (const el of themeMenu.querySelectorAll('.theme-option')) {
-        el.classList.toggle('active', el.dataset.themeId === t.id);
-      }
+      themeSync.select(t.id);
     });
     themeMenu.append(btn);
   }
+
+  themeSync = createThemeSync({
+    gameId: 'tic-tac-mole',
+    themes,
+    legacyStorageKeys: ['tic-tac-mole-theme'],
+    onApply(themeId) {
+      colorGraph.selectTheme(themeId);
+      updateActiveThemeOption(themeId);
+      pillSpectrum.textContent = colorGraph.getStatusLabel();
+      renderer.render(game);
+    },
+  });
 }
 buildThemePicker();
 
@@ -346,6 +358,7 @@ loop.start();
 window.__ticTacMole = {
   game,
   colorGraph,
+  themeSync,
   audio,
   renderer,
 };

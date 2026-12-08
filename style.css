@@ -1,3 +1,23 @@
+:root,
+[data-theme-scheme='dark'],
+[data-theme='mainMenu'],
+[data-theme='hardcoreMode'],
+[data-theme='synthwave'],
+[data-theme='hydroZone'],
+[data-theme='jungleBiome'],
+[data-theme='rosewood'],
+[data-theme='amberCrt'],
+[data-theme='solstice'] {
+  color-scheme: dark;
+}
+
+[data-theme-scheme='light'],
+[data-theme='newGame'],
+[data-theme='questLog'],
+[data-theme='powerUp'] {
+  color-scheme: light;
+}
+
 *,
 *::before,
 *::after {
@@ -124,14 +144,14 @@ body {
   padding: 11px 24px;
   font-size: 14px;
   background: var(--color-brand);
-  color: var(--color-canvas);
+  color: var(--color-on-accent, var(--color-canvas));
   border: 1px solid var(--color-brand);
 }
 
 .btn-primary:hover {
   transform: translateY(-1px);
-  background: var(--color-accent);
-  border-color: var(--color-accent);
+  background: var(--color-brand-hover, var(--color-accent));
+  border-color: var(--color-brand-hover, var(--color-accent));
 }
 
 .theme-dropdown {

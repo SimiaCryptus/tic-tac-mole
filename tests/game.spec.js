@@ -51,29 +51,33 @@ test.describe('Tic-Tac-Mole E2E Suite', () => {
     expect(failedResponses).toEqual([]);
   });
 
-  test('Spectrum theme picker lists all 9 ThemeCAD themes, locks, and persists', async ({ page }) => {
+  test('Spectrum theme picker lists all 11 ThemeCAD themes, locks, and persists', async ({ page }) => {
     const { pageErrors } = attachErrorTrackers(page);
     await page.goto('/');
 
     await page.locator('.theme-dropdown summary').click();
     const options = page.locator('#theme-list .theme-option');
-    await expect(options).toHaveCount(9);
+    await expect(options).toHaveCount(11);
 
     await page.locator('#toggle-lock-theme').check();
-    await page.locator('.theme-option[data-theme-id="terracotta"]').click();
+    await page.locator('.theme-option[data-theme-id="questLog"]').click();
 
     const statusLabel = await page.evaluate(() => window.__ticTacMole.colorGraph.getStatusLabel());
-    expect(statusLabel).toContain('Terracotta');
+    expect(statusLabel).toContain('Quest Log');
     expect(statusLabel).toContain('Locked');
 
     await page.locator('#toggle-lock-theme').uncheck();
     const unlockedLabel = await page.evaluate(() => window.__ticTacMole.colorGraph.getStatusLabel());
     expect(unlockedLabel).not.toContain('Locked');
 
-    // Reload and verify theme persistence
+    // Reload and verify theme persistence via cognotik:theme
     await page.reload();
-    const persisted = await page.evaluate(() => window.__ticTacMole.colorGraph.lockedThemeId);
-    expect(persisted).toBe('terracotta');
+    const persisted = await page.evaluate(() => ({
+      lockedThemeId: window.__ticTacMole.colorGraph.lockedThemeId,
+      siteTheme: localStorage.getItem('cognotik:theme'),
+    }));
+    expect(persisted.lockedThemeId).toBe('questLog');
+    expect(persisted.siteTheme).toBe('questLog');
 
     expect(pageErrors).toEqual([]);
   });
