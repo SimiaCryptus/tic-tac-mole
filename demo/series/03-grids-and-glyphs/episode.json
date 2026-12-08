@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "slug": "03-grids-and-glyphs",
+  "title": "Episode 3 — Parallel Grids & Opponent Glyphs",
+  "projectName": "Tic-Tac-Mole",
+  "generatedAt": "2026-12-08T16:33:49.918Z",
+  "theme": "mainMenu",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 3
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "ttsProvider": "elevenlabs",
+    "ttsVoice": "eVbXsk380msCd98VvvmQ",
+    "ttsModel": "eleven_v4",
+    "durationSec": 56.72,
+    "cueCount": 5
+  },
+  "timelineRelPath": "timeline.json",
+  "sections": [
+    {
+      "title": "Episode 3: 4-board sprint, 16-board arena, and Random Opponent Glyph mode",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "screenshot",
+          "text": "2x2 four-board sprint layout in live play with large tiles and classic circle opponent marks.",
+          "imageRelPath": "screenshots/01-grid-4-boards.png",
+          "alt": "2x2 four-board sprint layout in live play with large tiles and classic circle opponent marks."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Title configuration set to 16 (4x4) parallel boards with Random Opponent Glyphs enabled.",
+          "imageRelPath": "screenshots/02-grid-16-config.png",
+          "alt": "Title configuration set to 16 (4x4) parallel boards with Random Opponent Glyphs enabled."
+        },
+        {
+          "kind": "screenshot",
+          "text": "16-board 4x4 arena populated with random circle, triangle, and square AI opponent glyphs.",
+          "imageRelPath": "screenshots/03-grid-16-random-glyphs.png",
+          "alt": "16-board 4x4 arena populated with random circle, triangle, and square AI opponent glyphs."
+        }
+      ],
+      "durationMs": 55347
+    }
+  ]
+}

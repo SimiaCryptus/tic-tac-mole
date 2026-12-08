@@ -99,6 +99,15 @@ export class SfxEngine {
     }
   }
 
+  setVolume(volume) {
+    const n = Number(volume);
+    if (!Number.isFinite(n)) return;
+    this.volume = Math.max(0, Math.min(1, n));
+    if (this.volume <= 0.01) {
+      this.stopTimerHum();
+    }
+  }
+
   _nowMs() {
     return typeof performance !== 'undefined' ? performance.now() : Date.now();
   }

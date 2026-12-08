@@ -1,0 +1,67 @@
+{
+  "projectName": "Tic-Tac-Mole",
+  "tagline": "Tic-Tac-Toe meets Whack-a-Mole and Speed Chess against a 100% perfect minimax AI.",
+  "repoUrl": "games.cognotik.com/games/tic-tac-mole/",
+  "outputPath": "../demo.mp4",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "theme": {
+    "canvas": "#101932",
+    "surface": "#222641",
+    "brand": "#5aadff",
+    "accent": "#e8922b",
+    "text": "#e2ecf9",
+    "textMuted": "#b0c4de"
+  },
+  "intro": {
+    "durationSec": 3.2,
+    "eyebrow": "Cognotik Games",
+    "title": "Tic-Tac-Mole",
+    "subtitle": "Parallel Tic-Tac-Toe meets Whack-a-Mole and Speed Chess.",
+    "badges": ["Perfect Minimax AI", "ThemeCAD OKLab", "Tartlet Adaptive Audio"]
+  },
+  "outro": {
+    "durationSec": 3.8,
+    "heading": "Play Tic-Tac-Mole",
+    "subtitle": "Play free in your browser — zero installs, open source on GitHub.",
+    "url": "games.cognotik.com/games/tic-tac-mole/",
+    "cta": "Play Now"
+  },
+  "defaults": {
+    "trimMode": "gameplay",
+    "maxDurationSec": 12,
+    "playbackRate": 1.0,
+    "hasAudio": true,
+    "showChapterBanner": true,
+    "chapterBannerDurationSec": 3.0,
+    "showCallouts": true,
+    "maxCalloutsPerClip": 2
+  },
+  "clips": [
+    {
+      "slug": "01-core-gameplay",
+      "label": "First Whack & Core Gameplay",
+      "offsetSec": 20.9,
+      "maxDurationSec": 12.1
+    },
+    {
+      "slug": "02-speed-clock-and-minimax",
+      "label": "Speed Clock & Perfect Hold",
+      "offsetSec": 41.3,
+      "maxDurationSec": 11.8
+    },
+    {
+      "slug": "03-grids-and-glyphs",
+      "label": "16 Parallel Boards & Random Glyphs",
+      "offsetSec": 30.7,
+      "maxDurationSec": 9.8
+    },
+    {
+      "slug": "04-spectrum-and-synth",
+      "label": "ThemeCAD Spectrum & Tartlet Synth",
+      "offsetSec": 34.5,
+      "maxDurationSec": 11.8
+    }
+  ]
+}

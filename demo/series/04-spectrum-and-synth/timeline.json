@@ -1,0 +1,677 @@
+{
+  "schemaVersion": 1,
+  "slug": "04-spectrum-and-synth",
+  "title": "Episode 4 — Chromatic Spectrum & Tartlet Synth",
+  "projectName": "Tic-Tac-Mole",
+  "generatedAt": "2026-12-08T16:35:09.995Z",
+  "clockOriginEpochMs": 1796747643369,
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "durationMs": 62680,
+    "rawVideoDurationMs": 62160
+  },
+  "segments": {
+    "introSplash": {
+      "startMs": 2,
+      "endMs": 2508,
+      "durationMs": 2506,
+      "label": "Chromatic Spectrum & Tartlet Synth"
+    },
+    "gameplay": {
+      "startMs": 2508,
+      "endMs": 56800,
+      "durationMs": 54292,
+      "label": "gameplay"
+    },
+    "outroSplash": {
+      "startMs": 56800,
+      "endMs": 60757,
+      "durationMs": 3957,
+      "label": "Explore Tic-Tac-Mole"
+    },
+    "sections": [
+      {
+        "title": "Episode 4: 11 ThemeCAD themes, Lock Theme, live drift, Synth drawer, and mute",
+        "status": "passed",
+        "startMs": 0,
+        "endMs": 60758,
+        "durationMs": 60826
+      }
+    ]
+  },
+  "events": [
+    {
+      "kind": "splash_intro",
+      "label": "Chromatic Spectrum & Tartlet Synth",
+      "startMs": 2,
+      "endMs": 2508,
+      "box": {
+        "x": 166.1,
+        "y": 311,
+        "width": 1107.7,
+        "height": 404.3,
+        "normX": 0.1154,
+        "normY": 0.311,
+        "normWidth": 0.7693,
+        "normHeight": 0.4043
+      },
+      "data": {
+        "badge": "Episode 4",
+        "title": "Chromatic Spectrum & Tartlet Synth",
+        "subtitle": "Switch between 11 ThemeCAD palettes, lock or drift live colors, and explore the Tartlet adaptive soundtrack.",
+        "commands": [
+          "11 Palettes",
+          "Lock Theme",
+          "Tartlet Synth",
+          "Mute Toggle"
+        ],
+        "theme": "system"
+      },
+      "id": 1,
+      "durationMs": 2506
+    },
+    {
+      "kind": "narration",
+      "label": "cue-1",
+      "startMs": 2734,
+      "endMs": 11854,
+      "durationMs": 9120,
+      "data": {
+        "cueIndex": 1,
+        "text": "Beneath the gameplay, Tic-Tac-Mole is powered by a live perceptual color graph and a procedural adaptive synthesizer that react to every single move.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 2
+    },
+    {
+      "kind": "narration",
+      "label": "cue-2",
+      "startMs": 12310,
+      "endMs": 23750,
+      "durationMs": 11440,
+      "data": {
+        "cueIndex": 2,
+        "text": "Open the Spectrum menu to browse eleven constraint-solved ThemeCAD palettes, from neon Synthwave to bright Quest Log. Check Lock Theme whenever you want to freeze automatic chromatic drift.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 3
+    },
+    {
+      "kind": "click",
+      "label": "Spectrum",
+      "startMs": 13251,
+      "endMs": 13670,
+      "point": {
+        "x": 1138.3,
+        "y": 30.1,
+        "normX": 0.7905,
+        "normY": 0.0301
+      },
+      "box": {
+        "x": 1094.5,
+        "y": 13,
+        "width": 87.5,
+        "height": 34.3,
+        "normX": 0.7601,
+        "normY": 0.013,
+        "normWidth": 0.0608,
+        "normHeight": 0.0343
+      },
+      "target": {
+        "tag": "summary",
+        "className": "btn-subtle",
+        "text": "Spectrum"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 12334
+      },
+      "id": 4,
+      "durationMs": 419
+    },
+    {
+      "kind": "click",
+      "label": "Synthwave",
+      "startMs": 14596,
+      "endMs": 15041,
+      "point": {
+        "x": 1067,
+        "y": 204.8,
+        "normX": 0.741,
+        "normY": 0.2048
+      },
+      "box": {
+        "x": 961,
+        "y": 191.3,
+        "width": 212,
+        "height": 27,
+        "normX": 0.6674,
+        "normY": 0.1913,
+        "normWidth": 0.1472,
+        "normHeight": 0.027
+      },
+      "target": {
+        "tag": "button",
+        "className": "theme-option",
+        "text": "Synthwave"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 13670
+      },
+      "id": 5,
+      "durationMs": 445
+    },
+    {
+      "kind": "screenshot",
+      "label": "spectrum-synthwave",
+      "startMs": 24212,
+      "endMs": 24384,
+      "data": {
+        "slug": "spectrum-synthwave",
+        "narrative": "Spectrum picker open displaying all 11 ThemeCAD palettes with Synthwave active.",
+        "imageRelPath": "screenshots/01-spectrum-synthwave.png",
+        "index": 1
+      },
+      "id": 6,
+      "durationMs": 172
+    },
+    {
+      "kind": "click",
+      "label": "toggle-lock-theme",
+      "startMs": 25243,
+      "endMs": 25668,
+      "point": {
+        "x": 979.5,
+        "y": 77.8,
+        "normX": 0.6802,
+        "normY": 0.0778
+      },
+      "box": {
+        "x": 973,
+        "y": 71.3,
+        "width": 13,
+        "height": 13,
+        "normX": 0.6757,
+        "normY": 0.0713,
+        "normWidth": 0.009,
+        "normHeight": 0.013
+      },
+      "target": {
+        "tag": "input",
+        "id": "toggle-lock-theme"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 24384
+      },
+      "id": 7,
+      "durationMs": 425
+    },
+    {
+      "kind": "click",
+      "label": "Quest Log",
+      "startMs": 26551,
+      "endMs": 26969,
+      "point": {
+        "x": 1067,
+        "y": 291.8,
+        "normX": 0.741,
+        "normY": 0.2918
+      },
+      "box": {
+        "x": 961,
+        "y": 278.3,
+        "width": 212,
+        "height": 27,
+        "normX": 0.6674,
+        "normY": 0.2783,
+        "normWidth": 0.1472,
+        "normHeight": 0.027
+      },
+      "target": {
+        "tag": "button",
+        "className": "theme-option",
+        "text": "Quest Log"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 25677
+      },
+      "id": 8,
+      "durationMs": 418
+    },
+    {
+      "kind": "screenshot",
+      "label": "spectrum-quest-log",
+      "startMs": 26986,
+      "endMs": 27167,
+      "data": {
+        "slug": "spectrum-quest-log",
+        "narrative": "Light-mode Quest Log palette selected with Lock Theme enabled to pause chromatic drift.",
+        "imageRelPath": "screenshots/02-spectrum-quest-log.png",
+        "index": 2
+      },
+      "id": 9,
+      "durationMs": 181
+    },
+    {
+      "kind": "narration",
+      "label": "cue-3",
+      "startMs": 27167,
+      "endMs": 35967,
+      "durationMs": 8800,
+      "data": {
+        "cueIndex": 3,
+        "text": "Unlock drift and jump into a match — as you chain optimal replies, the color graph interpolates smoothly through neighboring palettes in real time.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 10
+    },
+    {
+      "kind": "click",
+      "label": "toggle-lock-theme",
+      "startMs": 28032,
+      "endMs": 28434,
+      "point": {
+        "x": 979.5,
+        "y": 77.8,
+        "normX": 0.6802,
+        "normY": 0.0778
+      },
+      "box": {
+        "x": 973,
+        "y": 71.3,
+        "width": 13,
+        "height": 13,
+        "normX": 0.6757,
+        "normY": 0.0713,
+        "normWidth": 0.009,
+        "normHeight": 0.013
+      },
+      "target": {
+        "tag": "input",
+        "id": "toggle-lock-theme"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 27167
+      },
+      "id": 11,
+      "durationMs": 402
+    },
+    {
+      "kind": "click",
+      "label": "Hardcore Mode",
+      "startMs": 29329,
+      "endMs": 29752,
+      "point": {
+        "x": 1067,
+        "y": 175.8,
+        "normX": 0.741,
+        "normY": 0.1758
+      },
+      "box": {
+        "x": 961,
+        "y": 162.3,
+        "width": 212,
+        "height": 27,
+        "normX": 0.6674,
+        "normY": 0.1623,
+        "normWidth": 0.1472,
+        "normHeight": 0.027
+      },
+      "target": {
+        "tag": "button",
+        "className": "theme-option",
+        "text": "Hardcore Mode"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 28445
+      },
+      "id": 12,
+      "durationMs": 423
+    },
+    {
+      "kind": "click",
+      "label": "Spectrum",
+      "startMs": 30681,
+      "endMs": 31015,
+      "point": {
+        "x": 1138.3,
+        "y": 30.1,
+        "normX": 0.7905,
+        "normY": 0.0301
+      },
+      "box": {
+        "x": 1094.5,
+        "y": 13,
+        "width": 87.5,
+        "height": 34.3,
+        "normX": 0.7601,
+        "normY": 0.013,
+        "normWidth": 0.0608,
+        "normHeight": 0.0343
+      },
+      "target": {
+        "tag": "summary",
+        "className": "btn-subtle",
+        "text": "Spectrum"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 29752
+      },
+      "id": 13,
+      "durationMs": 334
+    },
+    {
+      "kind": "click",
+      "label": "btn-primary",
+      "startMs": 31947,
+      "endMs": 32403,
+      "point": {
+        "x": 720,
+        "y": 621.5,
+        "normX": 0.5,
+        "normY": 0.6215
+      },
+      "box": {
+        "x": 659.2,
+        "y": 601.5,
+        "width": 121.6,
+        "height": 40,
+        "normX": 0.4578,
+        "normY": 0.6015,
+        "normWidth": 0.0844,
+        "normHeight": 0.04
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-primary",
+        "className": "btn-primary",
+        "text": "Start Match"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 31015
+      },
+      "id": 14,
+      "durationMs": 456
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 32977,
+      "endMs": 33317,
+      "point": {
+        "x": 504.7,
+        "y": 612.4,
+        "normX": 0.3505,
+        "normY": 0.6124
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 32506
+      },
+      "id": 15,
+      "durationMs": 340
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 34134,
+      "endMs": 34494,
+      "point": {
+        "x": 883.3,
+        "y": 233.9,
+        "normX": 0.6134,
+        "normY": 0.2339
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 33669
+      },
+      "id": 16,
+      "durationMs": 360
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 35313,
+      "endMs": 35681,
+      "point": {
+        "x": 452.7,
+        "y": 716.5,
+        "normX": 0.3144,
+        "normY": 0.7165
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 34860
+      },
+      "id": 17,
+      "durationMs": 368
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 36485,
+      "endMs": 36859,
+      "point": {
+        "x": 504.7,
+        "y": 181.9,
+        "normX": 0.3505,
+        "normY": 0.1819
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 36017
+      },
+      "id": 18,
+      "durationMs": 374
+    },
+    {
+      "kind": "screenshot",
+      "label": "live-chromatic-drift",
+      "startMs": 37159,
+      "endMs": 37249,
+      "data": {
+        "slug": "live-chromatic-drift",
+        "narrative": "Active match in Hardcore Mode with chromatic drift reacting to consecutive optimal replies.",
+        "imageRelPath": "screenshots/03-live-chromatic-drift.png",
+        "index": 3
+      },
+      "id": 19,
+      "durationMs": 90
+    },
+    {
+      "kind": "narration",
+      "label": "cue-4",
+      "startMs": 37249,
+      "endMs": 48529,
+      "durationMs": 11280,
+      "data": {
+        "cueIndex": 4,
+        "text": "Open the Synth drawer to inspect the live Tartlet adaptive soundtrack. Stereo pan follows the active board, clock tension morphs the timbre, and the Sound button toggles audio cleanly.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 20
+    },
+    {
+      "kind": "click",
+      "label": "btn-audio-drawer",
+      "startMs": 38053,
+      "endMs": 38564,
+      "point": {
+        "x": 1057.5,
+        "y": 30.1,
+        "normX": 0.7343,
+        "normY": 0.0301
+      },
+      "box": {
+        "x": 1028.4,
+        "y": 15.6,
+        "width": 58.1,
+        "height": 29,
+        "normX": 0.7142,
+        "normY": 0.0156,
+        "normWidth": 0.0403,
+        "normHeight": 0.029
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-audio-drawer",
+        "className": "btn-subtle",
+        "text": "Synth"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 37250
+      },
+      "id": 21,
+      "durationMs": 511
+    },
+    {
+      "kind": "click",
+      "label": "btn-mute",
+      "startMs": 40028,
+      "endMs": 40437,
+      "point": {
+        "x": 976.5,
+        "y": 30.1,
+        "normX": 0.6782,
+        "normY": 0.0301
+      },
+      "box": {
+        "x": 932.7,
+        "y": 15.6,
+        "width": 87.7,
+        "height": 29,
+        "normX": 0.6477,
+        "normY": 0.0156,
+        "normWidth": 0.0609,
+        "normHeight": 0.029
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-mute",
+        "className": "btn-subtle",
+        "text": "Sound: On"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 39241
+      },
+      "id": 22,
+      "durationMs": 409
+    },
+    {
+      "kind": "click",
+      "label": "btn-mute",
+      "startMs": 41664,
+      "endMs": 42073,
+      "point": {
+        "x": 976.7,
+        "y": 30.1,
+        "normX": 0.6782,
+        "normY": 0.0301
+      },
+      "box": {
+        "x": 932.9,
+        "y": 15.6,
+        "width": 87.5,
+        "height": 29,
+        "normX": 0.6479,
+        "normY": 0.0156,
+        "normWidth": 0.0608,
+        "normHeight": 0.029
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-mute",
+        "className": "btn-subtle",
+        "text": "Sound: Off"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 40861
+      },
+      "id": 23,
+      "durationMs": 409
+    },
+    {
+      "kind": "screenshot",
+      "label": "tartlet-synth-drawer",
+      "startMs": 48995,
+      "endMs": 49128,
+      "data": {
+        "slug": "tartlet-synth-drawer",
+        "narrative": "Tartlet Adaptive Soundtrack drawer expanded below the playfield with live pattern source loaded.",
+        "imageRelPath": "screenshots/04-tartlet-synth-drawer.png",
+        "index": 4
+      },
+      "id": 24,
+      "durationMs": 133
+    },
+    {
+      "kind": "narration",
+      "label": "cue-5",
+      "startMs": 49128,
+      "endMs": 56328,
+      "durationMs": 7200,
+      "data": {
+        "cueIndex": 5,
+        "text": "Thanks for watching Tic-Tac-Mole! Jump in, pick your grid size, and see how many boards you can hold against a perfect mind.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 25
+    },
+    {
+      "kind": "splash_outro",
+      "label": "Explore Tic-Tac-Mole",
+      "startMs": 56800,
+      "endMs": 60757,
+      "box": {
+        "x": 165.1,
+        "y": 268.4,
+        "width": 1109.7,
+        "height": 485.3,
+        "normX": 0.1147,
+        "normY": 0.2684,
+        "normWidth": 0.7706,
+        "normHeight": 0.4853
+      },
+      "data": {
+        "heading": "Explore Tic-Tac-Mole",
+        "repoUrl": "https://games.cognotik.com/games/tic-tac-mole/",
+        "installCmd": "python3 -m http.server 8766",
+        "theme": "hardcoreMode",
+        "qrBox": {
+          "x": 949.9,
+          "y": 370.8,
+          "width": 253.6,
+          "height": 280.4,
+          "normX": 0.6596,
+          "normY": 0.3708,
+          "normWidth": 0.1761,
+          "normHeight": 0.2804
+        }
+      },
+      "id": 26,
+      "durationMs": 3957
+    }
+  ]
+}

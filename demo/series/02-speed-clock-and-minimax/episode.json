@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "slug": "02-speed-clock-and-minimax",
+  "title": "Episode 2 — Speed Clock & Minimax Pressure",
+  "projectName": "Tic-Tac-Mole",
+  "generatedAt": "2026-12-08T16:32:34.262Z",
+  "theme": "mainMenu",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 4
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "ttsProvider": "elevenlabs",
+    "ttsVoice": "eVbXsk380msCd98VvvmQ",
+    "ttsModel": "eleven_v4",
+    "durationSec": 67.24,
+    "cueCount": 6
+  },
+  "timelineRelPath": "timeline.json",
+  "sections": [
+    {
+      "title": "Episode 2: Timing slider, timeout auto-move, blunder breach, and Perfect Hold",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "screenshot",
+          "text": "2x2 sprint configured with the Timing Difficulty slider updating the HUD rule pill live.",
+          "imageRelPath": "screenshots/01-clock-config.png",
+          "alt": "2x2 sprint configured with the Timing Difficulty slider updating the HUD rule pill live."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Expired turn fuse triggering an automatic random reply (AUTO!) with danger flash feedback.",
+          "imageRelPath": "screenshots/02-timeout-auto.png",
+          "alt": "Expired turn fuse triggering an automatic random reply (AUTO!) with danger flash feedback."
+        },
+        {
+          "kind": "screenshot",
+          "text": "A blundered board breached by the perfect minimax AI with winning strike line highlighted.",
+          "imageRelPath": "screenshots/03-board-breached.png",
+          "alt": "A blundered board breached by the perfect minimax AI with winning strike line highlighted."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Perfect Hold! match-complete screen after holding all four boards to a draw with 100% accuracy.",
+          "imageRelPath": "screenshots/04-perfect-hold.png",
+          "alt": "Perfect Hold! match-complete screen after holding all four boards to a draw with 100% accuracy."
+        }
+      ],
+      "durationMs": 65899
+    }
+  ]
+}

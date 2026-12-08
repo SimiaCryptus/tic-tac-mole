@@ -49,6 +49,8 @@ body {
   justify-content: space-between;
   gap: 12px;
   padding: 12px 18px;
+  padding-left: max(18px, var(--cognotik-safe-left, 0px));
+  padding-right: max(18px, env(safe-area-inset-right, 0px));
   background: var(--color-surface-1);
   border-bottom: 1px solid var(--color-border);
 }
@@ -57,14 +59,6 @@ body {
   display: flex;
   align-items: center;
   gap: 10px;
-}
-
-.brand-group h1 {
-  margin: 0;
-  font-size: 16px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  color: var(--color-brand);
 }
 
 .level-badge {
@@ -284,7 +278,8 @@ body {
 
 .stage-wrap {
   position: relative;
-  width: min(100%, calc(100vh - 165px));
+  width: min(100%, calc(100vh - 165px - var(--cognotik-bar-height, 0px)));
+  width: min(100%, calc(100dvh - 165px - var(--cognotik-bar-height, 0px)));
   max-width: 680px;
   aspect-ratio: 1 / 1;
   border-radius: 14px;
@@ -472,4 +467,17 @@ tartlet-player {
   --tt-error: var(--color-danger);
   --tt-warning: var(--color-clock);
   --tt-info: var(--color-mole);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-subtle,
+  .btn-primary,
+  .seg-btn {
+    transition: none;
+  }
 }

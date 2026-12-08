@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "projectName": "Tic-Tac-Mole",
+  "generatedAt": "2026-12-08T16:35:10.247Z",
+  "episodes": [
+    {
+      "slug": "01-core-gameplay",
+      "title": "Episode 1 — First Whack & Core Gameplay",
+      "duration": "60.3s",
+      "durationSec": 60.32,
+      "provider": "elevenlabs",
+      "cueCount": 5,
+      "hasVideo": true,
+      "hasSrt": true,
+      "hasVtt": true,
+      "hasReport": true,
+      "hasManifest": true,
+      "hasTimeline": true
+    },
+    {
+      "slug": "02-speed-clock-and-minimax",
+      "title": "Episode 2 — Speed Clock & Minimax Pressure",
+      "duration": "67.2s",
+      "durationSec": 67.24,
+      "provider": "elevenlabs",
+      "cueCount": 6,
+      "hasVideo": true,
+      "hasSrt": true,
+      "hasVtt": true,
+      "hasReport": true,
+      "hasManifest": true,
+      "hasTimeline": true
+    },
+    {
+      "slug": "03-grids-and-glyphs",
+      "title": "Episode 3 — Parallel Grids & Opponent Glyphs",
+      "duration": "56.7s",
+      "durationSec": 56.72,
+      "provider": "elevenlabs",
+      "cueCount": 5,
+      "hasVideo": true,
+      "hasSrt": true,
+      "hasVtt": true,
+      "hasReport": true,
+      "hasManifest": true,
+      "hasTimeline": true
+    },
+    {
+      "slug": "04-spectrum-and-synth",
+      "title": "Episode 4 — Chromatic Spectrum & Tartlet Synth",
+      "duration": "62.7s",
+      "durationSec": 62.68,
+      "provider": "elevenlabs",
+      "cueCount": 5,
+      "hasVideo": true,
+      "hasSrt": true,
+      "hasVtt": true,
+      "hasReport": true,
+      "hasManifest": true,
+      "hasTimeline": true
+    }
+  ]
+}

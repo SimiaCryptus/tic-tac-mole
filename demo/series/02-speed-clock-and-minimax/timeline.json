@@ -1,0 +1,559 @@
+{
+  "schemaVersion": 1,
+  "slug": "02-speed-clock-and-minimax",
+  "title": "Episode 2 — Speed Clock & Minimax Pressure",
+  "projectName": "Tic-Tac-Mole",
+  "generatedAt": "2026-12-08T16:32:34.260Z",
+  "clockOriginEpochMs": 1796747482037,
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "durationMs": 67240,
+    "rawVideoDurationMs": 66720
+  },
+  "segments": {
+    "introSplash": {
+      "startMs": 2,
+      "endMs": 2507,
+      "durationMs": 2505,
+      "label": "Speed Clock & Minimax Pressure"
+    },
+    "gameplay": {
+      "startMs": 2507,
+      "endMs": 61966,
+      "durationMs": 59459,
+      "label": "gameplay"
+    },
+    "outroSplash": {
+      "startMs": 61966,
+      "endMs": 65830,
+      "durationMs": 3864,
+      "label": "Explore Tic-Tac-Mole"
+    },
+    "sections": [
+      {
+        "title": "Episode 2: Timing slider, timeout auto-move, blunder breach, and Perfect Hold",
+        "status": "passed",
+        "startMs": 0,
+        "endMs": 65831,
+        "durationMs": 65899
+      }
+    ]
+  },
+  "events": [
+    {
+      "kind": "splash_intro",
+      "label": "Speed Clock & Minimax Pressure",
+      "startMs": 2,
+      "endMs": 2507,
+      "box": {
+        "x": 165.1,
+        "y": 308.5,
+        "width": 1109.7,
+        "height": 405,
+        "normX": 0.1147,
+        "normY": 0.3085,
+        "normWidth": 0.7706,
+        "normHeight": 0.405
+      },
+      "data": {
+        "badge": "Episode 2",
+        "title": "Speed Clock & Minimax Pressure",
+        "subtitle": "Dial the turn fuse from 10.0s to 1.0s, witness AUTO! timeouts and AI breaches, then achieve a Perfect Hold.",
+        "commands": [
+          "10s–1s Slider",
+          "Timeout AUTO!",
+          "AI Breach",
+          "Perfect Hold"
+        ],
+        "theme": "system"
+      },
+      "id": 1,
+      "durationMs": 2505
+    },
+    {
+      "kind": "narration",
+      "label": "cue-1",
+      "startMs": 2734,
+      "endMs": 12414,
+      "durationMs": 9680,
+      "data": {
+        "cueIndex": 1,
+        "text": "Speed Chess meets Whack-a-Mole on the countdown fuse. Every board is defended against a one-hundred-percent perfect minimax AI that punishes the slightest slip.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 2
+    },
+    {
+      "kind": "narration",
+      "label": "cue-2",
+      "startMs": 12871,
+      "endMs": 23031,
+      "durationMs": 10160,
+      "data": {
+        "cueIndex": 2,
+        "text": "Slide Timing Difficulty from a relaxed ten seconds all the way down to a one-second Blitz. Let's configure a brisk two-by-two sprint and put the clock to the test.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 3
+    },
+    {
+      "kind": "click",
+      "label": "4 (2×2)",
+      "startMs": 13806,
+      "endMs": 14238,
+      "point": {
+        "x": 643.7,
+        "y": 430.3,
+        "normX": 0.447,
+        "normY": 0.4303
+      },
+      "box": {
+        "x": 610.4,
+        "y": 415.8,
+        "width": 66.6,
+        "height": 29,
+        "normX": 0.4239,
+        "normY": 0.4158,
+        "normWidth": 0.0463,
+        "normHeight": 0.029
+      },
+      "target": {
+        "tag": "button",
+        "className": "seg-btn",
+        "text": "4 (2×2)"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 12871
+      },
+      "id": 4,
+      "durationMs": 432
+    },
+    {
+      "kind": "range",
+      "label": "clock-slider",
+      "startMs": 14238,
+      "endMs": 15489,
+      "point": {
+        "x": 720,
+        "y": 485.2,
+        "normX": 0.5,
+        "normY": 0.4852
+      },
+      "box": {
+        "x": 616,
+        "y": 482.2,
+        "width": 208,
+        "height": 6,
+        "normX": 0.4278,
+        "normY": 0.4822,
+        "normWidth": 0.1444,
+        "normHeight": 0.006
+      },
+      "target": {
+        "tag": "input",
+        "id": "clock-slider",
+        "className": "clock-slider",
+        "ariaLabel": "Timing Difficulty (10s to 1s)"
+      },
+      "data": {
+        "value": 1
+      },
+      "id": 5,
+      "durationMs": 1251
+    },
+    {
+      "kind": "range",
+      "label": "clock-slider",
+      "startMs": 15856,
+      "endMs": 17050,
+      "point": {
+        "x": 720,
+        "y": 485.2,
+        "normX": 0.5,
+        "normY": 0.4852
+      },
+      "box": {
+        "x": 616,
+        "y": 482.2,
+        "width": 208,
+        "height": 6,
+        "normX": 0.4278,
+        "normY": 0.4822,
+        "normWidth": 0.1444,
+        "normHeight": 0.006
+      },
+      "target": {
+        "tag": "input",
+        "id": "clock-slider",
+        "className": "clock-slider",
+        "ariaLabel": "Timing Difficulty (10s to 1s)"
+      },
+      "data": {
+        "value": 9.2
+      },
+      "id": 6,
+      "durationMs": 1194
+    },
+    {
+      "kind": "range",
+      "label": "clock-slider",
+      "startMs": 17412,
+      "endMs": 18678,
+      "point": {
+        "x": 720,
+        "y": 485.2,
+        "normX": 0.5,
+        "normY": 0.4852
+      },
+      "box": {
+        "x": 616,
+        "y": 482.2,
+        "width": 208,
+        "height": 6,
+        "normX": 0.4278,
+        "normY": 0.4822,
+        "normWidth": 0.1444,
+        "normHeight": 0.006
+      },
+      "target": {
+        "tag": "input",
+        "id": "clock-slider",
+        "className": "clock-slider",
+        "ariaLabel": "Timing Difficulty (10s to 1s)"
+      },
+      "data": {
+        "value": 8
+      },
+      "id": 7,
+      "durationMs": 1266
+    },
+    {
+      "kind": "screenshot",
+      "label": "clock-config",
+      "startMs": 23492,
+      "endMs": 23665,
+      "data": {
+        "slug": "clock-config",
+        "narrative": "2x2 sprint configured with the Timing Difficulty slider updating the HUD rule pill live.",
+        "imageRelPath": "screenshots/01-clock-config.png",
+        "index": 1
+      },
+      "id": 8,
+      "durationMs": 173
+    },
+    {
+      "kind": "click",
+      "label": "btn-primary",
+      "startMs": 24529,
+      "endMs": 24991,
+      "point": {
+        "x": 720,
+        "y": 621.5,
+        "normX": 0.5,
+        "normY": 0.6215
+      },
+      "box": {
+        "x": 659.2,
+        "y": 601.5,
+        "width": 121.6,
+        "height": 40,
+        "normX": 0.4578,
+        "normY": 0.6015,
+        "normWidth": 0.0844,
+        "normHeight": 0.04
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-primary",
+        "className": "btn-primary",
+        "text": "Start Match"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 23666
+      },
+      "id": 9,
+      "durationMs": 462
+    },
+    {
+      "kind": "narration",
+      "label": "cue-3",
+      "startMs": 25000,
+      "endMs": 34440,
+      "durationMs": 9440,
+      "data": {
+        "cueIndex": 3,
+        "text": "Watch what happens when the perimeter fuse hits zero — an automatic random reply fires immediately, flashing danger and snapping your streak back to zero.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 10
+    },
+    {
+      "kind": "screenshot",
+      "label": "timeout-auto",
+      "startMs": 34908,
+      "endMs": 35045,
+      "data": {
+        "slug": "timeout-auto",
+        "narrative": "Expired turn fuse triggering an automatic random reply (AUTO!) with danger flash feedback.",
+        "imageRelPath": "screenshots/02-timeout-auto.png",
+        "index": 2
+      },
+      "id": 11,
+      "durationMs": 137
+    },
+    {
+      "kind": "narration",
+      "label": "cue-4",
+      "startMs": 35046,
+      "endMs": 43366,
+      "durationMs": 8320,
+      "data": {
+        "cueIndex": 4,
+        "text": "Play a suboptimal square and a Blunder callout warns you immediately. The minimax AI spots the forced win and breaches the board.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 12
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 35554,
+      "endMs": 35889,
+      "point": {
+        "x": 803.4,
+        "y": 611.9,
+        "normX": 0.5579,
+        "normY": 0.6119
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 35118
+      },
+      "id": 13,
+      "durationMs": 335
+    },
+    {
+      "kind": "screenshot",
+      "label": "board-breached",
+      "startMs": 43851,
+      "endMs": 44009,
+      "data": {
+        "slug": "board-breached",
+        "narrative": "A blundered board breached by the perfect minimax AI with winning strike line highlighted.",
+        "imageRelPath": "screenshots/03-board-breached.png",
+        "index": 3
+      },
+      "id": 14,
+      "durationMs": 158
+    },
+    {
+      "kind": "narration",
+      "label": "cue-5",
+      "startMs": 44035,
+      "endMs": 54995,
+      "durationMs": 10960,
+      "data": {
+        "cueIndex": 5,
+        "text": "Because the AI never loses, holding every board to a draw is the game-theoretic victory. Answer every mole optimally across all four boards to earn a Perfect Hold bonus.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 15
+    },
+    {
+      "kind": "click",
+      "label": "4 (2×2)",
+      "startMs": 44942,
+      "endMs": 45342,
+      "point": {
+        "x": 643.7,
+        "y": 430.3,
+        "normX": 0.447,
+        "normY": 0.4303
+      },
+      "box": {
+        "x": 610.4,
+        "y": 415.8,
+        "width": 66.6,
+        "height": 29,
+        "normX": 0.4239,
+        "normY": 0.4158,
+        "normWidth": 0.0463,
+        "normHeight": 0.029
+      },
+      "target": {
+        "tag": "button",
+        "className": "seg-btn active",
+        "text": "4 (2×2)"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 44035
+      },
+      "id": 16,
+      "durationMs": 400
+    },
+    {
+      "kind": "click",
+      "label": "btn-primary",
+      "startMs": 46231,
+      "endMs": 46641,
+      "point": {
+        "x": 720,
+        "y": 621.5,
+        "normX": 0.5,
+        "normY": 0.6215
+      },
+      "box": {
+        "x": 659.2,
+        "y": 601.5,
+        "width": 121.6,
+        "height": 40,
+        "normX": 0.4578,
+        "normY": 0.6015,
+        "normWidth": 0.0844,
+        "normHeight": 0.04
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-primary",
+        "className": "btn-primary",
+        "text": "Start Match"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 45342
+      },
+      "id": 17,
+      "durationMs": 410
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 47163,
+      "endMs": 47517,
+      "point": {
+        "x": 803.4,
+        "y": 207.1,
+        "normX": 0.5579,
+        "normY": 0.2071
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 46721
+      },
+      "id": 18,
+      "durationMs": 354
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 48336,
+      "endMs": 48688,
+      "point": {
+        "x": 478,
+        "y": 207.1,
+        "normX": 0.3319,
+        "normY": 0.2071
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 47890
+      },
+      "id": 19,
+      "durationMs": 352
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 49474,
+      "endMs": 49827,
+      "point": {
+        "x": 962,
+        "y": 286.5,
+        "normX": 0.6681,
+        "normY": 0.2865
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 49021
+      },
+      "id": 20,
+      "durationMs": 353
+    },
+    {
+      "kind": "screenshot",
+      "label": "perfect-hold",
+      "startMs": 55468,
+      "endMs": 55665,
+      "data": {
+        "slug": "perfect-hold",
+        "narrative": "Perfect Hold! match-complete screen after holding all four boards to a draw with 100% accuracy.",
+        "imageRelPath": "screenshots/04-perfect-hold.png",
+        "index": 4
+      },
+      "id": 21,
+      "durationMs": 197
+    },
+    {
+      "kind": "narration",
+      "label": "cue-6",
+      "startMs": 55665,
+      "endMs": 61505,
+      "durationMs": 5840,
+      "data": {
+        "cueIndex": 6,
+        "text": "Master the fuse and memorize the forks, and even a perfect opponent cannot break your defense.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 22
+    },
+    {
+      "kind": "splash_outro",
+      "label": "Explore Tic-Tac-Mole",
+      "startMs": 61966,
+      "endMs": 65830,
+      "box": {
+        "x": 168.4,
+        "y": 276.8,
+        "width": 1103.2,
+        "height": 482.4,
+        "normX": 0.1169,
+        "normY": 0.2768,
+        "normWidth": 0.7661,
+        "normHeight": 0.4824
+      },
+      "data": {
+        "heading": "Explore Tic-Tac-Mole",
+        "repoUrl": "https://games.cognotik.com/games/tic-tac-mole/",
+        "installCmd": "python3 -m http.server 8766",
+        "theme": "newGame",
+        "qrBox": {
+          "x": 948.5,
+          "y": 378.6,
+          "width": 252.2,
+          "height": 278.8,
+          "normX": 0.6587,
+          "normY": 0.3786,
+          "normWidth": 0.1751,
+          "normHeight": 0.2788
+        }
+      },
+      "id": 23,
+      "durationMs": 3864
+    }
+  ]
+}

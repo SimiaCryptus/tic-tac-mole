@@ -1,5 +1,6 @@
 import { defineTartletPlayer } from '../../vendor/tartlet-player.mjs';
 import { SfxEngine } from './sfxEngine.js';
+import { createAudioSync } from './audioSync.js';
 
 /**
  * Coordinates the adaptive Tartlet soundtrack (`<tartlet-player>`) and procedural SfxEngine
@@ -23,13 +24,16 @@ function quantize(val, step) {
 }
 
 export class AudioManager {
-  constructor(playerElement) {
+  constructor(playerElement, { onPrefsChange } = {}) {
     defineTartletPlayer();
     this.player = playerElement;
     this.sfx = new SfxEngine(playerElement);
+    this._onPrefsChange = typeof onPrefsChange === 'function' ? onPrefsChange : null;
     this.unlocked = false;
     this.muted = false;
     this.musicEnabled = true;
+    this.sfxMuted = false;
+    this.volume = 1;
     this._sourceLoaded = false;
 
     this._paramAccum = 0;
@@ -65,6 +69,32 @@ export class AudioManager {
     this._moleDelayFb = 0.24;
     this._moleVoices = [0.34, 0, 0, 0];
     this._streakGain = 0;
+
+    this.audioSync = createAudioSync({
+      onApply: (prefs, meta) => this._applyAudioPrefs(prefs, meta),
+    });
+  }
+
+  _applyAudioPrefs(prefs, meta) {
+    this.muted = Boolean(prefs.muted);
+    this.musicEnabled = !(prefs.muted || prefs.musicMuted);
+    this.sfxMuted = Boolean(prefs.muted || prefs.sfxMuted);
+    this.volume = prefs.volume;
+
+    this.sfx.setMuted(this.sfxMuted);
+    this.sfx.setVolume(0.85 * this.volume);
+
+    if (this.player) {
+      if (!this.musicEnabled || this.volume <= 0.01) {
+        if (this.player.playing) this.player.stop();
+      } else if (this.unlocked && !this.player.playing) {
+        this.player.play().catch(() => {});
+      }
+    }
+
+    if (this._onPrefsChange) {
+      this._onPrefsChange(prefs, meta);
+    }
   }
 
   get voiceIndex() {
@@ -114,7 +144,12 @@ export class AudioManager {
     if (!this._sourceLoaded) {
       await this.loadSoundtrack();
     }
-    if (!this.muted && this.musicEnabled && this.player && !this.player.playing) {
+    if (
+      !this.audioSync.isMusicMuted() &&
+      this.audioSync.getVolume() > 0.01 &&
+      this.player &&
+      !this.player.playing
+    ) {
       try {
         await this.player.play();
       } catch (err) {
@@ -124,19 +159,12 @@ export class AudioManager {
   }
 
   toggleMute() {
-    this.setMuted(!this.muted);
-    return this.muted;
+    const next = this.audioSync.toggleMute();
+    return next.muted;
   }
 
   setMuted(muted) {
-    this.muted = Boolean(muted);
-    this.sfx.setMuted(this.muted);
-    if (!this.player) return;
-    if (this.muted) {
-      if (this.player.playing) this.player.stop();
-    } else if (this.unlocked && this.musicEnabled && !this.player.playing) {
-      this.player.play().catch(() => {});
-    }
+    this.audioSync.set({ muted: Boolean(muted) });
   }
 
   update(

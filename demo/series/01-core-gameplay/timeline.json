@@ -1,0 +1,418 @@
+{
+  "schemaVersion": 1,
+  "slug": "01-core-gameplay",
+  "title": "Episode 1 — First Whack & Core Gameplay",
+  "projectName": "Tic-Tac-Mole",
+  "generatedAt": "2026-12-08T16:31:06.048Z",
+  "clockOriginEpochMs": 1796747401529,
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "durationMs": 60320,
+    "rawVideoDurationMs": 59800
+  },
+  "segments": {
+    "introSplash": {
+      "startMs": 10,
+      "endMs": 2552,
+      "durationMs": 2542,
+      "label": "First Whack & Core Gameplay"
+    },
+    "gameplay": {
+      "startMs": 2552,
+      "endMs": 54659,
+      "durationMs": 52107,
+      "label": "gameplay"
+    },
+    "outroSplash": {
+      "startMs": 54659,
+      "endMs": 58584,
+      "durationMs": 3925,
+      "label": "Explore Tic-Tac-Mole"
+    },
+    "sections": [
+      {
+        "title": "Episode 1: Title screen, 9-board launch, click & keyboard replies, and pause",
+        "status": "passed",
+        "startMs": 0,
+        "endMs": 58585,
+        "durationMs": 58695
+      }
+    ]
+  },
+  "events": [
+    {
+      "kind": "splash_intro",
+      "label": "First Whack & Core Gameplay",
+      "startMs": 10,
+      "endMs": 2552,
+      "box": {
+        "x": 164.3,
+        "y": 306.3,
+        "width": 1111.5,
+        "height": 405.6,
+        "normX": 0.1141,
+        "normY": 0.3063,
+        "normWidth": 0.7718,
+        "normHeight": 0.4056
+      },
+      "data": {
+        "badge": "Episode 1",
+        "title": "First Whack & Core Gameplay",
+        "subtitle": "Launch a 9-board match, answer popping AI moles by mouse or keyboard, build a streak, and pause on demand.",
+        "commands": [
+          "Start Match",
+          "Click & 1-9 Keys",
+          "Optimal Streak",
+          "Pause & Resume"
+        ],
+        "theme": "system"
+      },
+      "id": 1,
+      "durationMs": 2542
+    },
+    {
+      "kind": "narration",
+      "label": "cue-1",
+      "startMs": 2834,
+      "endMs": 11634,
+      "durationMs": 8800,
+      "data": {
+        "cueIndex": 1,
+        "text": "Welcome to Tic-Tac-Mole — a high-speed mashup of Tic-Tac-Toe, Whack-a-Mole, and Speed Chess against a mathematically perfect minimax opponent.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 2
+    },
+    {
+      "kind": "screenshot",
+      "label": "title-screen",
+      "startMs": 12104,
+      "endMs": 12279,
+      "data": {
+        "slug": "title-screen",
+        "narrative": "Title overlay with parallel-board config, timing slider, glyph selector, and live preview grid.",
+        "imageRelPath": "screenshots/01-title-screen.png",
+        "index": 1
+      },
+      "id": 3,
+      "durationMs": 175
+    },
+    {
+      "kind": "narration",
+      "label": "cue-2",
+      "startMs": 12280,
+      "endMs": 23000,
+      "durationMs": 10720,
+      "data": {
+        "cueIndex": 2,
+        "text": "Click Start Match to launch the default three-by-three arena. Your opening X lands automatically on all nine boards, and the first AI mole pops up with a live perimeter fuse.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 4
+    },
+    {
+      "kind": "click",
+      "label": "btn-primary",
+      "startMs": 13212,
+      "endMs": 13788,
+      "point": {
+        "x": 720,
+        "y": 621.5,
+        "normX": 0.5,
+        "normY": 0.6215
+      },
+      "box": {
+        "x": 659.2,
+        "y": 601.5,
+        "width": 121.6,
+        "height": 40,
+        "normX": 0.4578,
+        "normY": 0.6015,
+        "normWidth": 0.0844,
+        "normHeight": 0.04
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-primary",
+        "className": "btn-primary",
+        "text": "Start Match"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 12280
+      },
+      "id": 5,
+      "durationMs": 576
+    },
+    {
+      "kind": "screenshot",
+      "label": "opening-mole",
+      "startMs": 23461,
+      "endMs": 23604,
+      "data": {
+        "slug": "opening-mole",
+        "narrative": "Nine parallel boards initialized with automatic opening X marks and the first active AI mole.",
+        "imageRelPath": "screenshots/02-opening-mole.png",
+        "index": 2
+      },
+      "id": 6,
+      "durationMs": 143
+    },
+    {
+      "kind": "narration",
+      "label": "cue-3",
+      "startMs": 23604,
+      "endMs": 35124,
+      "durationMs": 11520,
+      "data": {
+        "cueIndex": 3,
+        "text": "Respond directly by clicking any empty cell on the highlighted board, or tap keys one through nine. Optimal replies chain into a streak multiplier and trigger crisp chromatic pulses.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 7
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 24130,
+      "endMs": 24495,
+      "point": {
+        "x": 668,
+        "y": 181.9,
+        "normX": 0.4639,
+        "normY": 0.1819
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 23668
+      },
+      "id": 8,
+      "durationMs": 365
+    },
+    {
+      "kind": "key",
+      "label": "1",
+      "startMs": 24822,
+      "endMs": 25130,
+      "data": {
+        "key": "1"
+      },
+      "id": 9,
+      "durationMs": 308
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 25923,
+      "endMs": 26277,
+      "point": {
+        "x": 987.3,
+        "y": 612.4,
+        "normX": 0.6856,
+        "normY": 0.6124
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 25473
+      },
+      "id": 10,
+      "durationMs": 354
+    },
+    {
+      "kind": "key",
+      "label": "7",
+      "startMs": 26616,
+      "endMs": 26924,
+      "data": {
+        "key": "7"
+      },
+      "id": 11,
+      "durationMs": 308
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 27770,
+      "endMs": 28140,
+      "point": {
+        "x": 883.3,
+        "y": 397.2,
+        "normX": 0.6134,
+        "normY": 0.3972
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 27281
+      },
+      "id": 12,
+      "durationMs": 370
+    },
+    {
+      "kind": "screenshot",
+      "label": "live-streak",
+      "startMs": 35604,
+      "endMs": 35744,
+      "data": {
+        "slug": "live-streak",
+        "narrative": "Mid-match 3x3 arena with active score, streak multiplier, and live countdown clock in the HUD.",
+        "imageRelPath": "screenshots/03-live-streak.png",
+        "index": 3
+      },
+      "id": 13,
+      "durationMs": 140
+    },
+    {
+      "kind": "narration",
+      "label": "cue-4",
+      "startMs": 35745,
+      "endMs": 43745,
+      "durationMs": 8000,
+      "data": {
+        "cueIndex": 4,
+        "text": "Press P or click Pause at any moment to freeze the countdown clock, review your score and accuracy, and jump right back into the fray.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 14
+    },
+    {
+      "kind": "click",
+      "label": "btn-pause",
+      "startMs": 36522,
+      "endMs": 37013,
+      "point": {
+        "x": 893.8,
+        "y": 30.1,
+        "normX": 0.6207,
+        "normY": 0.0301
+      },
+      "box": {
+        "x": 862.9,
+        "y": 15.6,
+        "width": 61.8,
+        "height": 29,
+        "normX": 0.5992,
+        "normY": 0.0156,
+        "normWidth": 0.0429,
+        "normHeight": 0.029
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-pause",
+        "className": "btn-subtle",
+        "text": "Pause"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 35745
+      },
+      "id": 15,
+      "durationMs": 491
+    },
+    {
+      "kind": "screenshot",
+      "label": "paused-overlay",
+      "startMs": 44223,
+      "endMs": 44376,
+      "data": {
+        "slug": "paused-overlay",
+        "narrative": "Paused overlay displaying live score, held boards, and move accuracy while the clock is frozen.",
+        "imageRelPath": "screenshots/04-paused-overlay.png",
+        "index": 4
+      },
+      "id": 16,
+      "durationMs": 153
+    },
+    {
+      "kind": "click",
+      "label": "btn-primary",
+      "startMs": 45267,
+      "endMs": 45700,
+      "point": {
+        "x": 720,
+        "y": 501.4,
+        "normX": 0.5,
+        "normY": 0.5014
+      },
+      "box": {
+        "x": 668.9,
+        "y": 481.4,
+        "width": 102.1,
+        "height": 40,
+        "normX": 0.4645,
+        "normY": 0.4814,
+        "normWidth": 0.0709,
+        "normHeight": 0.04
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-primary",
+        "className": "btn-primary",
+        "text": "Resume"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 44376
+      },
+      "id": 17,
+      "durationMs": 433
+    },
+    {
+      "kind": "narration",
+      "label": "cue-5",
+      "startMs": 45709,
+      "endMs": 54189,
+      "durationMs": 8480,
+      "data": {
+        "cueIndex": 5,
+        "text": "That is the core rhythm of Tic-Tac-Mole. Next up, we crank the speed-chess clock and test the perfect minimax AI under pressure.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 18
+    },
+    {
+      "kind": "splash_outro",
+      "label": "Explore Tic-Tac-Mole",
+      "startMs": 54659,
+      "endMs": 58584,
+      "box": {
+        "x": 167.2,
+        "y": 273.7,
+        "width": 1105.6,
+        "height": 483.4,
+        "normX": 0.1161,
+        "normY": 0.2737,
+        "normWidth": 0.7678,
+        "normHeight": 0.4834
+      },
+      "data": {
+        "heading": "Explore Tic-Tac-Mole",
+        "repoUrl": "https://games.cognotik.com/games/tic-tac-mole/",
+        "installCmd": "python3 -m http.server 8766",
+        "theme": "newGame",
+        "qrBox": {
+          "x": 949,
+          "y": 375.8,
+          "width": 252.7,
+          "height": 279.4,
+          "normX": 0.659,
+          "normY": 0.3758,
+          "normWidth": 0.1755,
+          "normHeight": 0.2794
+        }
+      },
+      "id": 19,
+      "durationMs": 3925
+    }
+  ]
+}

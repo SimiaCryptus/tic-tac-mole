@@ -4,11 +4,13 @@ import { createThemeSync } from './color/themeSync.js';
 import { AudioManager } from './audio/audioManager.js';
 import { GameLoop } from './engine/loop.js';
 import { GameRenderer } from './render/renderer.js?v=2';
+import { createUrlSettings, parsers } from './urlSettings.js';
 import {
   GameState,
   WORLD_SIZE,
   MIN_TURN_SECONDS,
   MAX_TURN_SECONDS,
+  DEFAULT_TURN_SECONDS,
 } from './game/state.js?v=2';
 
 const canvas = document.getElementById('game-canvas');
@@ -42,9 +44,17 @@ const audioDrawer = document.getElementById('audio-drawer');
 const themeMenu = document.getElementById('theme-list');
 const lockThemeToggle = document.getElementById('toggle-lock-theme');
 
+function syncMuteButton(muted) {
+  muteBtn.textContent = muted ? 'Sound: Off' : 'Sound: On';
+  muteBtn.setAttribute('aria-pressed', String(muted));
+}
+
 // Initialize core systems
 const colorGraph = new ChromaticGraph();
-const audio = new AudioManager(tartletPlayer);
+const audio = new AudioManager(tartletPlayer, {
+  onPrefsChange: (prefs) => syncMuteButton(prefs.muted),
+});
+syncMuteButton(audio.muted);
 const renderer = new GameRenderer(canvas);
 
 const motionMedia = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -109,8 +119,63 @@ function buildThemePicker() {
 }
 buildThemePicker();
 
+const urlSettings = createUrlSettings({
+  schema: {
+    grid: {
+      default: 9,
+      parse: (raw) => {
+        const n = Number.parseInt(raw, 10);
+        return n === 4 || n === 9 || n === 16 ? n : 9;
+      },
+      serialize: (v) => String(v),
+    },
+    clock: {
+      default: DEFAULT_TURN_SECONDS,
+      parse: (raw) => {
+        const n = Number.parseFloat(raw);
+        if (!Number.isFinite(n)) return DEFAULT_TURN_SECONDS;
+        return Math.max(MIN_TURN_SECONDS, Math.min(MAX_TURN_SECONDS, Math.round(n * 10) / 10));
+      },
+      serialize: (v) => Number(v).toFixed(1),
+      equals: (a, b) => Math.abs(Number(a) - Number(b)) < 0.05,
+    },
+    glyphs: {
+      default: 'classic',
+      parse: parsers.enumOf(['classic', 'random'], 'classic'),
+    },
+    lockTheme: {
+      key: 'lock',
+      default: false,
+      parse: parsers.bool,
+      serialize: (v) => (v ? '1' : null),
+    },
+  },
+});
+
+function persistUrlSettings() {
+  urlSettings.write({
+    grid: game.gridSize,
+    clock: game.turnSeconds,
+    glyphs: game.glyphMode,
+    lockTheme: Boolean(lockThemeToggle.checked),
+  });
+}
+
+function applyUrlSettings(cfg) {
+  game.setGridSize(cfg.grid);
+  game.setTurnSeconds(cfg.clock);
+  game.setGlyphMode(cfg.glyphs);
+  colorGraph.setLocked(cfg.lockTheme);
+  lockThemeToggle.checked = Boolean(cfg.lockTheme);
+  pillSpectrum.textContent = colorGraph.getStatusLabel();
+}
+
+applyUrlSettings(urlSettings.read());
+urlSettings.onNavigate(applyUrlSettings);
+
 lockThemeToggle.addEventListener('change', (e) => {
   colorGraph.setLocked(e.target.checked);
+  persistUrlSettings();
 });
 
 // Grid size & speed selector buttons
@@ -121,6 +186,7 @@ for (const btn of document.querySelectorAll('[data-grid]')) {
     for (const b of document.querySelectorAll('[data-grid]')) {
       b.classList.toggle('active', Number(b.dataset.grid) === size);
     }
+    persistUrlSettings();
   });
 }
 
@@ -136,6 +202,7 @@ function secondsToSliderValue(seconds) {
 function handleClockSliderUpdate() {
   const secs = sliderValueToSeconds(clockSlider.value);
   game.setTurnSeconds(secs);
+  persistUrlSettings();
 }
 
 clockSlider.addEventListener('input', handleClockSliderUpdate);
@@ -149,6 +216,7 @@ for (const btn of document.querySelectorAll('[data-glyph-mode]')) {
     for (const b of document.querySelectorAll('[data-glyph-mode]')) {
       b.classList.toggle('active', b.dataset.glyphMode === mode);
     }
+    persistUrlSettings();
   });
 }
 
@@ -165,6 +233,9 @@ function syncOverlay(state = game) {
   }
   clockSlider.setAttribute('aria-valuetext', `${state.turnSeconds.toFixed(1)}s`);
   clockReadout.textContent = state.clockConfig.label;
+  for (const b of document.querySelectorAll('[data-grid]')) {
+    b.classList.toggle('active', Number(b.dataset.grid) === state.gridSize);
+  }
   for (const b of document.querySelectorAll('[data-glyph-mode]')) {
     b.classList.toggle('active', b.dataset.glyphMode === state.glyphMode);
   }
@@ -220,12 +291,10 @@ pauseBtn.addEventListener('click', () => {
 });
 
 muteBtn.addEventListener('click', async () => {
-  if (!audio.unlocked) {
+  const muted = audio.toggleMute();
+  if (!muted && !audio.unlocked) {
     await audio.unlockAndStartMusic();
   }
-  const muted = audio.toggleMute();
-  muteBtn.textContent = muted ? 'Sound: Off' : 'Sound: On';
-  muteBtn.setAttribute('aria-pressed', String(muted));
 });
 
 audioDrawerBtn.addEventListener('click', async () => {
@@ -360,5 +429,6 @@ window.__ticTacMole = {
   colorGraph,
   themeSync,
   audio,
+  urlSettings,
   renderer,
 };

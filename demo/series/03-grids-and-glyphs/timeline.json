@@ -1,0 +1,487 @@
+{
+  "schemaVersion": 1,
+  "slug": "03-grids-and-glyphs",
+  "title": "Episode 3 — Parallel Grids & Opponent Glyphs",
+  "projectName": "Tic-Tac-Mole",
+  "generatedAt": "2026-12-08T16:33:49.916Z",
+  "clockOriginEpochMs": 1796747569230,
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "durationMs": 56720,
+    "rawVideoDurationMs": 56200
+  },
+  "segments": {
+    "introSplash": {
+      "startMs": 2,
+      "endMs": 2495,
+      "durationMs": 2493,
+      "label": "Parallel Grids & Opponent Glyphs"
+    },
+    "gameplay": {
+      "startMs": 2495,
+      "endMs": 51318,
+      "durationMs": 48823,
+      "label": "gameplay"
+    },
+    "outroSplash": {
+      "startMs": 51318,
+      "endMs": 55277,
+      "durationMs": 3959,
+      "label": "Explore Tic-Tac-Mole"
+    },
+    "sections": [
+      {
+        "title": "Episode 3: 4-board sprint, 16-board arena, and Random Opponent Glyph mode",
+        "status": "passed",
+        "startMs": 0,
+        "endMs": 55278,
+        "durationMs": 55347
+      }
+    ]
+  },
+  "events": [
+    {
+      "kind": "splash_intro",
+      "label": "Parallel Grids & Opponent Glyphs",
+      "startMs": 2,
+      "endMs": 2495,
+      "box": {
+        "x": 168.4,
+        "y": 316.7,
+        "width": 1103.2,
+        "height": 402.6,
+        "normX": 0.1169,
+        "normY": 0.3167,
+        "normWidth": 0.7661,
+        "normHeight": 0.4026
+      },
+      "data": {
+        "badge": "Episode 3",
+        "title": "Parallel Grids & Opponent Glyphs",
+        "subtitle": "Scale from 4 to 16 parallel boards and toggle Random opponent glyphs (circle, triangle, square).",
+        "commands": [
+          "4 (2×2) Sprint",
+          "16 (4×4) Arena",
+          "Random ○ △ □",
+          "Multi-Board Flow"
+        ],
+        "theme": "system"
+      },
+      "id": 1,
+      "durationMs": 2493
+    },
+    {
+      "kind": "narration",
+      "label": "cue-1",
+      "startMs": 2701,
+      "endMs": 13021,
+      "durationMs": 10320,
+      "data": {
+        "cueIndex": 1,
+        "text": "When nine boards are not enough, Tic-Tac-Mole scales from a focused two-by-two sprint all the way up to a sprawling four-by-four arena of sixteen simultaneous games.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 2
+    },
+    {
+      "kind": "narration",
+      "label": "cue-2",
+      "startMs": 13483,
+      "endMs": 21643,
+      "durationMs": 8160,
+      "data": {
+        "cueIndex": 2,
+        "text": "Starting with four boards gives you large, readable tiles and a Hydro Zone color biome — ideal for warming up your pattern recognition.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 3
+    },
+    {
+      "kind": "click",
+      "label": "4 (2×2)",
+      "startMs": 14429,
+      "endMs": 14871,
+      "point": {
+        "x": 643.7,
+        "y": 430.3,
+        "normX": 0.447,
+        "normY": 0.4303
+      },
+      "box": {
+        "x": 610.4,
+        "y": 415.8,
+        "width": 66.6,
+        "height": 29,
+        "normX": 0.4239,
+        "normY": 0.4158,
+        "normWidth": 0.0463,
+        "normHeight": 0.029
+      },
+      "target": {
+        "tag": "button",
+        "className": "seg-btn",
+        "text": "4 (2×2)"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 13483
+      },
+      "id": 4,
+      "durationMs": 442
+    },
+    {
+      "kind": "click",
+      "label": "btn-primary",
+      "startMs": 15874,
+      "endMs": 16358,
+      "point": {
+        "x": 720,
+        "y": 621.5,
+        "normX": 0.5,
+        "normY": 0.6215
+      },
+      "box": {
+        "x": 659.2,
+        "y": 601.5,
+        "width": 121.6,
+        "height": 40,
+        "normX": 0.4578,
+        "normY": 0.6015,
+        "normWidth": 0.0844,
+        "normHeight": 0.04
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-primary",
+        "className": "btn-primary",
+        "text": "Start Match"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 14879
+      },
+      "id": 5,
+      "durationMs": 484
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 16956,
+      "endMs": 17300,
+      "point": {
+        "x": 557.3,
+        "y": 532.6,
+        "normX": 0.387,
+        "normY": 0.5326
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 16467
+      },
+      "id": 6,
+      "durationMs": 344
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 18077,
+      "endMs": 18418,
+      "point": {
+        "x": 962,
+        "y": 207.1,
+        "normX": 0.6681,
+        "normY": 0.2071
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 17611
+      },
+      "id": 7,
+      "durationMs": 341
+    },
+    {
+      "kind": "screenshot",
+      "label": "grid-4-boards",
+      "startMs": 22115,
+      "endMs": 22228,
+      "data": {
+        "slug": "grid-4-boards",
+        "narrative": "2x2 four-board sprint layout in live play with large tiles and classic circle opponent marks.",
+        "imageRelPath": "screenshots/01-grid-4-boards.png",
+        "index": 1
+      },
+      "id": 8,
+      "durationMs": 113
+    },
+    {
+      "kind": "narration",
+      "label": "cue-3",
+      "startMs": 22265,
+      "endMs": 32745,
+      "durationMs": 10480,
+      "data": {
+        "cueIndex": 3,
+        "text": "Now let's crank it up to sixteen parallel boards and switch Opponent Glyph mode from Classic circles to Random shapes — rolling circles, triangles, and squares per tile.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 9
+    },
+    {
+      "kind": "click",
+      "label": "16 (4×4)",
+      "startMs": 23185,
+      "endMs": 23634,
+      "point": {
+        "x": 792.6,
+        "y": 430.3,
+        "normX": 0.5504,
+        "normY": 0.4303
+      },
+      "box": {
+        "x": 755.6,
+        "y": 415.8,
+        "width": 74,
+        "height": 29,
+        "normX": 0.5247,
+        "normY": 0.4158,
+        "normWidth": 0.0514,
+        "normHeight": 0.029
+      },
+      "target": {
+        "tag": "button",
+        "className": "seg-btn",
+        "text": "16 (4×4)"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 22265
+      },
+      "id": 10,
+      "durationMs": 449
+    },
+    {
+      "kind": "click",
+      "label": "Random (○ △ □)",
+      "startMs": 24540,
+      "endMs": 24990,
+      "point": {
+        "x": 766.8,
+        "y": 541.1,
+        "normX": 0.5325,
+        "normY": 0.5411
+      },
+      "box": {
+        "x": 705.5,
+        "y": 524.1,
+        "width": 122.6,
+        "height": 34,
+        "normX": 0.4899,
+        "normY": 0.5241,
+        "normWidth": 0.0851,
+        "normHeight": 0.034
+      },
+      "target": {
+        "tag": "button",
+        "className": "seg-btn",
+        "text": "Random (○ △ □)"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 23641
+      },
+      "id": 11,
+      "durationMs": 450
+    },
+    {
+      "kind": "screenshot",
+      "label": "grid-16-config",
+      "startMs": 33210,
+      "endMs": 33390,
+      "data": {
+        "slug": "grid-16-config",
+        "narrative": "Title configuration set to 16 (4x4) parallel boards with Random Opponent Glyphs enabled.",
+        "imageRelPath": "screenshots/02-grid-16-config.png",
+        "index": 2
+      },
+      "id": 12,
+      "durationMs": 180
+    },
+    {
+      "kind": "narration",
+      "label": "cue-4",
+      "startMs": 33390,
+      "endMs": 42030,
+      "durationMs": 8640,
+      "data": {
+        "cueIndex": 4,
+        "text": "With sixteen boards active at once, the AI jumps unpredictably across the grid while varied geometric glyphs keep your visual scanning sharp.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 13
+    },
+    {
+      "kind": "click",
+      "label": "btn-primary",
+      "startMs": 34248,
+      "endMs": 34718,
+      "point": {
+        "x": 720,
+        "y": 621.5,
+        "normX": 0.5,
+        "normY": 0.6215
+      },
+      "box": {
+        "x": 659.2,
+        "y": 601.5,
+        "width": 121.6,
+        "height": 40,
+        "normX": 0.4578,
+        "normY": 0.6015,
+        "normWidth": 0.0844,
+        "normHeight": 0.04
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-primary",
+        "className": "btn-primary",
+        "text": "Start Match"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 33390
+      },
+      "id": 14,
+      "durationMs": 470
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 35347,
+      "endMs": 35704,
+      "point": {
+        "x": 960.9,
+        "y": 651.4,
+        "normX": 0.6673,
+        "normY": 0.6514
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 34842
+      },
+      "id": 15,
+      "durationMs": 357
+    },
+    {
+      "kind": "key",
+      "label": "5",
+      "startMs": 36027,
+      "endMs": 36322,
+      "data": {
+        "key": "5"
+      },
+      "id": 16,
+      "durationMs": 295
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 37137,
+      "endMs": 37499,
+      "point": {
+        "x": 440.4,
+        "y": 169.6,
+        "normX": 0.3059,
+        "normY": 0.1696
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 36695
+      },
+      "id": 17,
+      "durationMs": 362
+    },
+    {
+      "kind": "key",
+      "label": "1",
+      "startMs": 37830,
+      "endMs": 38133,
+      "data": {
+        "key": "1"
+      },
+      "id": 18,
+      "durationMs": 303
+    },
+    {
+      "kind": "screenshot",
+      "label": "grid-16-random-glyphs",
+      "startMs": 42521,
+      "endMs": 42675,
+      "data": {
+        "slug": "grid-16-random-glyphs",
+        "narrative": "16-board 4x4 arena populated with random circle, triangle, and square AI opponent glyphs.",
+        "imageRelPath": "screenshots/03-grid-16-random-glyphs.png",
+        "index": 3
+      },
+      "id": 19,
+      "durationMs": 154
+    },
+    {
+      "kind": "narration",
+      "label": "cue-5",
+      "startMs": 42675,
+      "endMs": 50835,
+      "durationMs": 8160,
+      "data": {
+        "cueIndex": 5,
+        "text": "Whether you prefer a tight four-board sprint or a sixteen-board marathon, every grid size delivers its own tempo and visual rhythm.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 20
+    },
+    {
+      "kind": "splash_outro",
+      "label": "Explore Tic-Tac-Mole",
+      "startMs": 51318,
+      "endMs": 55277,
+      "box": {
+        "x": 164.3,
+        "y": 266.1,
+        "width": 1111.5,
+        "height": 486,
+        "normX": 0.1141,
+        "normY": 0.2661,
+        "normWidth": 0.7718,
+        "normHeight": 0.486
+      },
+      "data": {
+        "heading": "Explore Tic-Tac-Mole",
+        "repoUrl": "https://games.cognotik.com/games/tic-tac-mole/",
+        "installCmd": "python3 -m http.server 8766",
+        "theme": "newGame",
+        "qrBox": {
+          "x": 950.5,
+          "y": 366.9,
+          "width": 254.4,
+          "height": 281.2,
+          "normX": 0.6601,
+          "normY": 0.3669,
+          "normWidth": 0.1767,
+          "normHeight": 0.2812
+        }
+      },
+      "id": 21,
+      "durationMs": 3959
+    }
+  ]
+}
