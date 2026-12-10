@@ -4,6 +4,7 @@
   "category": "game",
   "href": "index.html",
   "readme": "README.md",
+  "thumbnail": "logo.svg",
   "section": "games",
   "icon": "TM",
   "launchLabel": "Play Tic-Tac-Mole",
