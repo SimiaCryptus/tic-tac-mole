@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; script-src 'self' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; connect-src 'self'; object-src 'none'; base-uri 'self'"
@@ -23,6 +23,7 @@
     <header class="topbar">
       <div class="brand-group">
         <span id="hud-mode" class="level-badge">3×3 · 9 Boards</span>
+        <span id="hud-classic-badge" class="classic-badge" hidden>CLASSIC</span>
       </div>
 
       <div class="stats-bar" aria-live="polite">
@@ -61,7 +62,7 @@
         >
           Synth
         </button>
-        <details class="theme-dropdown">
+        <details id="theme-dropdown" class="theme-dropdown">
           <summary class="btn-subtle">Spectrum</summary>
           <div class="theme-panel">
             <label class="lock-row">
@@ -71,6 +72,15 @@
             <div id="theme-list" class="theme-list"></div>
           </div>
         </details>
+        <button
+          id="btn-help"
+          type="button"
+          class="btn-subtle btn-icon"
+          aria-label="Help and Keyboard Shortcuts"
+          title="Help &amp; Shortcuts (?)"
+        >
+          ?
+        </button>
       </div>
     </header>
 
@@ -91,12 +101,43 @@
           aria-label="Tic-Tac-Mole Parallel Boards Playfield"
         ></canvas>
 
-        <section id="game-overlay" class="overlay" aria-live="assertive">
+        <section
+          id="game-overlay"
+          class="overlay"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="overlay-title"
+          aria-live="assertive"
+        >
           <div class="overlay-card">
             <h2 id="overlay-title">Tic-Tac-Mole</h2>
             <p id="overlay-subtitle"></p>
             <div id="overlay-config" class="config-block">
               <div class="config-group">
+                <span class="config-label">Game Mode</span>
+                <div class="seg-row" role="group" aria-label="Game Mode">
+                  <button
+                    id="btn-mode-signature"
+                    type="button"
+                    class="seg-btn active"
+                    data-classic="false"
+                  >
+                    Signature
+                  </button>
+                  <button
+                    id="btn-mode-classic"
+                    type="button"
+                    class="seg-btn"
+                    data-classic="true"
+                  >
+                    Classic
+                  </button>
+                </div>
+                <span id="mode-hint" class="mode-hint">
+                  4–16 parallel timed boards vs perfect AI
+                </span>
+              </div>
+              <div id="config-signature-grid" class="config-group">
                 <span class="config-label">Parallel Boards</span>
                 <div class="seg-row" role="group" aria-label="Grid Size">
                   <button type="button" class="seg-btn" data-grid="4">4 (2×2)</button>
@@ -104,7 +145,28 @@
                   <button type="button" class="seg-btn" data-grid="16">16 (4×4)</button>
                 </div>
               </div>
-              <div class="config-group">
+              <div id="config-classic-diff" class="config-group" hidden>
+                <span class="config-label">AI Difficulty</span>
+                <div class="seg-row" role="group" aria-label="Classic AI Difficulty">
+                  <button type="button" class="seg-btn" data-classic-diff="easy">Easy</button>
+                  <button type="button" class="seg-btn active" data-classic-diff="normal">
+                    Normal
+                  </button>
+                  <button type="button" class="seg-btn" data-classic-diff="unbeatable">
+                    Unbeatable
+                  </button>
+                </div>
+              </div>
+              <div id="config-classic-timer" class="config-group" hidden>
+                <span class="config-label">Turn Clock</span>
+                <div class="seg-row" role="group" aria-label="Classic Turn Clock">
+                  <button type="button" class="seg-btn active" data-classic-timed="false">
+                    Relaxed (No Clock)
+                  </button>
+                  <button type="button" class="seg-btn" data-classic-timed="true">Timed</button>
+                </div>
+              </div>
+              <div id="config-clock" class="config-group">
                 <div class="config-label-row">
                   <label class="config-label" for="clock-slider">Timing Difficulty</label>
                   <span id="clock-readout" class="clock-readout">Standard · 3.0s</span>
@@ -138,9 +200,14 @@
               </div>
             </div>
             <p id="overlay-meta" class="overlay-meta"></p>
-            <button id="btn-primary" type="button" class="btn-primary">
-              Start Match
-            </button>
+            <div class="overlay-actions">
+              <button id="btn-primary" type="button" class="btn-primary">
+                Start Match
+              </button>
+              <button id="btn-menu" type="button" class="btn-subtle" hidden>
+                Main Menu
+              </button>
+            </div>
           </div>
         </section>
       </div>
@@ -159,6 +226,63 @@
         ></tartlet-player>
       </section>
     </main>
+
+    <section
+      id="help-modal"
+      class="modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="help-modal-title"
+      hidden
+    >
+      <div class="overlay-card help-card">
+        <div class="help-header">
+          <h2 id="help-modal-title">How to Play &amp; Shortcuts</h2>
+          <button
+            id="btn-help-close"
+            type="button"
+            class="btn-subtle btn-icon"
+            aria-label="Close Help"
+          >
+            ✕
+          </button>
+        </div>
+        <p class="help-summary">
+          <strong>Signature Mode:</strong> Defend 4, 9, or 16 parallel Tic-Tac-Toe boards against a
+          perfect AI before the speed clock expires.
+          <br />
+          <strong>Classic Mode:</strong> Single-board 3×3 Tic-Tac-Toe vs Easy, Normal, or Unbeatable
+          AI with an optional relaxed clock.
+        </p>
+        <dl class="shortcut-list">
+          <div class="shortcut-row">
+            <dt><kbd>1</kbd>–<kbd>9</kbd></dt>
+            <dd>Play cell 1–9 on active board</dd>
+          </div>
+          <div class="shortcut-row">
+            <dt><kbd>QWE</kbd> <kbd>ASD</kbd> <kbd>ZXC</kbd></dt>
+            <dd>Grid-mapped keys for active board</dd>
+          </div>
+          <div class="shortcut-row">
+            <dt><kbd>Esc</kbd> / <kbd>P</kbd></dt>
+            <dd>Close modal or toggle Pause</dd>
+          </div>
+          <div class="shortcut-row">
+            <dt><kbd>Enter</kbd> / <kbd>Space</kbd></dt>
+            <dd>Start match, Resume, or Play Again</dd>
+          </div>
+          <div class="shortcut-row">
+            <dt><kbd>M</kbd></dt>
+            <dd>Toggle sound mute</dd>
+          </div>
+          <div class="shortcut-row">
+            <dt><kbd>?</kbd></dt>
+            <dd>Toggle Help &amp; Shortcuts</dd>
+          </div>
+        </dl>
+        <button id="btn-help-ok" type="button" class="btn-primary">Got It</button>
+      </div>
+    </section>
 
     <script type="module" src="./src/main.js?v=2"></script>
   </body>

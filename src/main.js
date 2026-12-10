@@ -18,6 +18,7 @@ const tartletPlayer = document.getElementById('soundtrack-player');
 
 // HUD elements
 const modeEl = document.getElementById('hud-mode');
+const classicBadge = document.getElementById('hud-classic-badge');
 const scoreEl = document.getElementById('hud-score');
 const highEl = document.getElementById('hud-high');
 const streakEl = document.getElementById('hud-streak');
@@ -26,6 +27,7 @@ const clockEl = document.getElementById('hud-clock');
 const pillGrid = document.getElementById('pill-grid');
 const pillSpeed = document.getElementById('pill-speed');
 const pillGlyph = document.getElementById('pill-glyph');
+const pillAi = document.getElementById('pill-ai');
 const pillSpectrum = document.getElementById('pill-spectrum');
 const clockSlider = document.getElementById('clock-slider');
 const clockReadout = document.getElementById('clock-readout');
@@ -36,13 +38,24 @@ const overlayTitle = document.getElementById('overlay-title');
 const overlaySubtitle = document.getElementById('overlay-subtitle');
 const overlayConfig = document.getElementById('overlay-config');
 const overlayMeta = document.getElementById('overlay-meta');
+const modeHint = document.getElementById('mode-hint');
+const configSignatureGrid = document.getElementById('config-signature-grid');
+const configClassicDiff = document.getElementById('config-classic-diff');
+const configClassicTimer = document.getElementById('config-classic-timer');
+const configClock = document.getElementById('config-clock');
 const primaryBtn = document.getElementById('btn-primary');
+const menuBtn = document.getElementById('btn-menu');
 const pauseBtn = document.getElementById('btn-pause');
 const muteBtn = document.getElementById('btn-mute');
 const audioDrawerBtn = document.getElementById('btn-audio-drawer');
 const audioDrawer = document.getElementById('audio-drawer');
+const themeDropdown = document.getElementById('theme-dropdown');
 const themeMenu = document.getElementById('theme-list');
 const lockThemeToggle = document.getElementById('toggle-lock-theme');
+const helpBtn = document.getElementById('btn-help');
+const helpModal = document.getElementById('help-modal');
+const helpCloseBtn = document.getElementById('btn-help-close');
+const helpOkBtn = document.getElementById('btn-help-ok');
 
 function syncMuteButton(muted) {
   muteBtn.textContent = muted ? 'Sound: Off' : 'Sound: On';
@@ -121,6 +134,20 @@ buildThemePicker();
 
 const urlSettings = createUrlSettings({
   schema: {
+    classic: {
+      default: false,
+      parse: parsers.bool,
+      serialize: (v) => (v ? '1' : null),
+    },
+    diff: {
+      default: 'normal',
+      parse: parsers.enumOf(['easy', 'normal', 'unbeatable'], 'normal'),
+    },
+    timed: {
+      default: false,
+      parse: parsers.bool,
+      serialize: (v) => (v ? '1' : null),
+    },
     grid: {
       default: 9,
       parse: (raw) => {
@@ -152,9 +179,21 @@ const urlSettings = createUrlSettings({
   },
 });
 
+function readUrlWithAliases() {
+  const cfg = urlSettings.read();
+  const rawParams = new URLSearchParams(window.location.search);
+  if (!cfg.classic && rawParams.get('mode') === 'classic') {
+    cfg.classic = true;
+  }
+  return cfg;
+}
+
 function persistUrlSettings() {
   urlSettings.write({
-    grid: game.gridSize,
+    classic: game.classicMode,
+    diff: game.classicMode ? game.classicDifficulty : 'normal',
+    timed: game.classicMode ? game.classicTimed : false,
+    grid: game.signatureGridSize,
     clock: game.turnSeconds,
     glyphs: game.glyphMode,
     lockTheme: Boolean(lockThemeToggle.checked),
@@ -163,6 +202,9 @@ function persistUrlSettings() {
 
 function applyUrlSettings(cfg) {
   game.setGridSize(cfg.grid);
+  game.setClassicDifficulty(cfg.diff);
+  game.setClassicTimed(cfg.timed);
+  game.setClassicMode(cfg.classic);
   game.setTurnSeconds(cfg.clock);
   game.setGlyphMode(cfg.glyphs);
   colorGraph.setLocked(cfg.lockTheme);
@@ -170,22 +212,42 @@ function applyUrlSettings(cfg) {
   pillSpectrum.textContent = colorGraph.getStatusLabel();
 }
 
-applyUrlSettings(urlSettings.read());
-urlSettings.onNavigate(applyUrlSettings);
+applyUrlSettings(readUrlWithAliases());
+urlSettings.onNavigate(() => applyUrlSettings(readUrlWithAliases()));
 
 lockThemeToggle.addEventListener('change', (e) => {
   colorGraph.setLocked(e.target.checked);
   persistUrlSettings();
 });
 
+// Classic Mode selector buttons
+for (const btn of document.querySelectorAll('[data-classic]')) {
+  btn.addEventListener('click', () => {
+    const isClassic = btn.dataset.classic === 'true';
+    game.setClassicMode(isClassic);
+    persistUrlSettings();
+  });
+}
+
+for (const btn of document.querySelectorAll('[data-classic-diff]')) {
+  btn.addEventListener('click', () => {
+    game.setClassicDifficulty(btn.dataset.classicDiff);
+    persistUrlSettings();
+  });
+}
+
+for (const btn of document.querySelectorAll('[data-classic-timed]')) {
+  btn.addEventListener('click', () => {
+    game.setClassicTimed(btn.dataset.classicTimed === 'true');
+    persistUrlSettings();
+  });
+}
+
 // Grid size & speed selector buttons
 for (const btn of document.querySelectorAll('[data-grid]')) {
   btn.addEventListener('click', () => {
     const size = Number(btn.dataset.grid);
     game.setGridSize(size);
-    for (const b of document.querySelectorAll('[data-grid]')) {
-      b.classList.toggle('active', Number(b.dataset.grid) === size);
-    }
     persistUrlSettings();
   });
 }
@@ -224,17 +286,40 @@ for (const btn of document.querySelectorAll('[data-glyph-mode]')) {
 function syncOverlay(state = game) {
   const { phase } = state;
   modeEl.textContent = state.gridConfig.label;
+  classicBadge.hidden = !state.classicMode;
   pillGrid.textContent = state.gridConfig.label.toUpperCase();
-  pillSpeed.textContent = state.clockConfig.label.toUpperCase();
+  pillSpeed.textContent = state.isTimed ? state.clockConfig.label.toUpperCase() : 'RELAXED · NO CLOCK';
   pillGlyph.textContent = state.glyphConfig.pillLabel;
+  pillAi.textContent = state.classicMode
+    ? state.classicDifficultyConfig.pillLabel
+    : 'PERFECT MINIMAX AI';
+
   const targetSliderVal = String(secondsToSliderValue(state.turnSeconds));
   if (clockSlider.value !== targetSliderVal) {
     clockSlider.value = targetSliderVal;
   }
   clockSlider.setAttribute('aria-valuetext', `${state.turnSeconds.toFixed(1)}s`);
   clockReadout.textContent = state.clockConfig.label;
+
+  configSignatureGrid.hidden = state.classicMode;
+  configClassicDiff.hidden = !state.classicMode;
+  configClassicTimer.hidden = !state.classicMode;
+  configClock.hidden = state.classicMode && !state.classicTimed;
+  modeHint.textContent = state.classicMode
+    ? 'Single 3×3 board · Classic Tic-Tac-Toe vs AI'
+    : '4–16 parallel timed boards vs perfect AI';
+
+  for (const b of document.querySelectorAll('[data-classic]')) {
+    b.classList.toggle('active', (b.dataset.classic === 'true') === state.classicMode);
+  }
+  for (const b of document.querySelectorAll('[data-classic-diff]')) {
+    b.classList.toggle('active', b.dataset.classicDiff === state.classicDifficulty);
+  }
+  for (const b of document.querySelectorAll('[data-classic-timed]')) {
+    b.classList.toggle('active', (b.dataset.classicTimed === 'true') === state.classicTimed);
+  }
   for (const b of document.querySelectorAll('[data-grid]')) {
-    b.classList.toggle('active', Number(b.dataset.grid) === state.gridSize);
+    b.classList.toggle('active', Number(b.dataset.grid) === state.signatureGridSize);
   }
   for (const b of document.querySelectorAll('[data-glyph-mode]')) {
     b.classList.toggle('active', b.dataset.glyphMode === state.glyphMode);
@@ -249,31 +334,77 @@ function syncOverlay(state = game) {
   overlay.hidden = false;
   if (phase === 'title') {
     overlayTitle.textContent = 'Tic-Tac-Mole';
-    overlaySubtitle.textContent =
-      'Defend parallel Tic-Tac-Toe boards against a perfect minimax AI. Your opening X is random & automatic — whack the highlighted board before the clock expires or an auto-move fires!';
+    overlaySubtitle.textContent = state.classicMode
+      ? 'Play pure single-board 3×3 Tic-Tac-Toe against Easy, Normal, or Unbeatable AI — relaxed or timed.'
+      : 'Defend parallel Tic-Tac-Toe boards against a perfect minimax AI. Your opening X is random & automatic — whack the highlighted board before the clock expires or an auto-move fires!';
     overlayConfig.hidden = false;
-    overlayMeta.textContent = 'Click cell or press 1–9 / QWE·ASD·ZXC  •  Pause: P';
+    overlayMeta.textContent = 'Click cell or press 1–9 / QWE·ASD·ZXC  •  Pause: Esc/P  •  Help: ?';
     primaryBtn.textContent = 'Start Match';
     primaryBtn.hidden = false;
+    menuBtn.hidden = true;
   } else if (phase === 'paused') {
     overlayTitle.textContent = 'Paused';
-    overlaySubtitle.textContent = `Score ${state.score.toLocaleString()} · Held ${state.boardsHeld}/${state.gridSize} · Accuracy ${state.accuracyPct}%`;
+    overlaySubtitle.textContent = `Score ${state.score.toLocaleString()} · Held ${state.boardsHeld + state.boardsWon}/${state.gridSize} · Accuracy ${state.accuracyPct}%`;
     overlayConfig.hidden = true;
-    overlayMeta.textContent = 'Press P or click Resume to continue.';
+    overlayMeta.textContent = 'Press Esc, P, or click Resume to continue.';
     primaryBtn.textContent = 'Resume';
     primaryBtn.hidden = false;
+    menuBtn.hidden = false;
     pauseBtn.textContent = 'Resume';
   } else if (phase === 'matchOver') {
     const heldTotal = state.boardsHeld + state.boardsWon;
     const perfect = state.boardsLost === 0 && heldTotal === state.gridSize;
-    overlayTitle.textContent = perfect ? 'Perfect Hold!' : 'Match Complete';
-    overlaySubtitle.textContent = `Held ${heldTotal}/${state.gridSize} boards · Breached ${state.boardsLost} · Score ${state.score.toLocaleString()}`;
+    if (state.classicMode) {
+      overlayTitle.textContent =
+        state.boardsWon > 0 ? 'You Win!' : state.boardsHeld > 0 ? 'Draw!' : 'AI Wins';
+      overlaySubtitle.textContent = `Classic 3×3 (${state.classicDifficultyConfig.label} AI) · Score ${state.score.toLocaleString()}`;
+    } else {
+      overlayTitle.textContent = perfect ? 'Perfect Hold!' : 'Match Complete';
+      overlaySubtitle.textContent = `Held ${heldTotal}/${state.gridSize} boards · Breached ${state.boardsLost} · Score ${state.score.toLocaleString()}`;
+    }
     overlayConfig.hidden = false;
-    overlayMeta.textContent = `Accuracy ${state.accuracyPct}% · Best Streak ${state.bestStreak}× · Avg Reaction ${state.avgReactionMs}ms · Timeouts ${state.timeouts}`;
+    overlayMeta.textContent = state.isTimed
+      ? `Accuracy ${state.accuracyPct}% · Best Streak ${state.bestStreak}× · Avg Reaction ${state.avgReactionMs}ms · Timeouts ${state.timeouts}`
+      : `Accuracy ${state.accuracyPct}% · Best Streak ${state.bestStreak}× · Moves ${state.movesPlayed}`;
     primaryBtn.textContent = 'Play Again';
     primaryBtn.hidden = false;
+    menuBtn.hidden = true;
   }
 }
+
+menuBtn.addEventListener('click', () => {
+  game.returnToMenu();
+});
+
+// Help & Shortcuts modal
+let helpReturnFocusEl = null;
+function openHelpModal(triggerEl = null) {
+  helpReturnFocusEl = triggerEl || document.activeElement;
+  if (game.phase === 'playing') {
+    game.togglePause();
+  }
+  helpModal.hidden = false;
+  helpCloseBtn.focus();
+}
+
+function closeHelpModal() {
+  if (helpModal.hidden) return;
+  helpModal.hidden = true;
+  if (helpReturnFocusEl && typeof helpReturnFocusEl.focus === 'function') {
+    helpReturnFocusEl.focus();
+  }
+  helpReturnFocusEl = null;
+}
+
+helpBtn.addEventListener('click', () => {
+  if (helpModal.hidden) openHelpModal(helpBtn);
+  else closeHelpModal();
+});
+helpCloseBtn.addEventListener('click', closeHelpModal);
+helpOkBtn.addEventListener('click', closeHelpModal);
+helpModal.addEventListener('click', (e) => {
+  if (e.target === helpModal) closeHelpModal();
+});
 
 primaryBtn.addEventListener('click', () => {
   audio.unlockAndStartMusic();
@@ -361,18 +492,76 @@ const KEY_TO_CELL = {
   c: 8,
 };
 
+function isEditableTarget(el) {
+  if (!el) return false;
+  const tag = el.tagName;
+  return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || el.isContentEditable;
+}
+
 window.addEventListener('keydown', (e) => {
-  if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+  // Always handle Escape first (closes topmost modal/drawer, blurs inputs, or toggles Pause)
+  if (e.key === 'Escape') {
+    if (isEditableTarget(e.target)) {
+      e.target.blur();
+      return;
+    }
+    if (!helpModal.hidden) {
+      e.preventDefault();
+      closeHelpModal();
+      return;
+    }
+    if (themeDropdown && themeDropdown.open) {
+      e.preventDefault();
+      themeDropdown.open = false;
+      return;
+    }
+    if (!audioDrawer.hidden) {
+      e.preventDefault();
+      audioDrawer.hidden = true;
+      audioDrawerBtn.setAttribute('aria-expanded', 'false');
+      return;
+    }
+    if (game.phase === 'playing' || game.phase === 'paused') {
+      e.preventDefault();
+      game.togglePause();
+    }
+    return;
+  }
+
+  // Never swallow browser/OS shortcuts (Ctrl/Cmd/Alt) or fire inside form fields
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (isEditableTarget(e.target)) return;
+
+  if (e.key === '?' || e.key === 'F1') {
+    e.preventDefault();
+    if (helpModal.hidden) openHelpModal();
+    else closeHelpModal();
+    return;
+  }
+
+  if (!helpModal.hidden) return;
+
   const k = e.key.toLowerCase();
 
-  if (k === 'p' || k === 'escape') {
+  if (k === 'm') {
+    e.preventDefault();
+    const muted = audio.toggleMute();
+    if (!muted && !audio.unlocked) {
+      audio.unlockAndStartMusic();
+    }
+    return;
+  }
+
+  if (k === 'p') {
     if (game.phase === 'playing' || game.phase === 'paused') {
+      e.preventDefault();
       game.togglePause();
     }
     return;
   }
 
   if ((k === 'enter' || k === ' ') && (game.phase === 'title' || game.phase === 'matchOver')) {
+    if (e.target && e.target.tagName === 'BUTTON') return;
     e.preventDefault();
     audio.unlockAndStartMusic();
     game.startMatch();
@@ -383,6 +572,13 @@ window.addEventListener('keydown', (e) => {
     e.preventDefault();
     if (!audio.unlocked) audio.unlockAndStartMusic();
     game.handleActiveCellKey(KEY_TO_CELL[k]);
+  }
+});
+
+// Auto-pause active gameplay when the browser tab becomes hidden
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && game.phase === 'playing') {
+    game.togglePause();
   }
 });
 
@@ -400,8 +596,13 @@ function syncHud(dt) {
   heldEl.textContent = `${game.boardsHeld + game.boardsWon}/${game.gridSize}`;
 
   if (game.phase === 'playing' && game.activeBoardIndex >= 0) {
-    clockEl.textContent = `${(Math.max(0, game.turnRemainingMs) / 1000).toFixed(2)}s`;
-    clockEl.classList.toggle('urgent', game.urgency > 0.65);
+    if (game.isTimed) {
+      clockEl.textContent = `${(Math.max(0, game.turnRemainingMs) / 1000).toFixed(2)}s`;
+      clockEl.classList.toggle('urgent', game.urgency > 0.65);
+    } else {
+      clockEl.textContent = 'Relaxed';
+      clockEl.classList.remove('urgent');
+    }
   } else {
     clockEl.textContent = '—';
     clockEl.classList.remove('urgent');
@@ -410,8 +611,14 @@ function syncHud(dt) {
   pillSpectrum.textContent = colorGraph.getStatusLabel();
 }
 
-// Initial overlay & main loop
-syncOverlay(game);
+// Initial overlay (or deep-link autostart bypass) & main loop
+const bootParams = new URLSearchParams(window.location.search);
+if (bootParams.get('autostart') === '1' || bootParams.has('room')) {
+  game.startMatch();
+} else {
+  syncOverlay(game);
+  primaryBtn.focus();
+}
 const loop = new GameLoop(
   (dt) => {
     game.update(dt);

@@ -1,20 +1,27 @@
-import { checkWinner, pickPerfectAiMove, evaluatePlayerMove } from './ai.js';
+import { checkWinner, pickAiMove, evaluatePlayerMove } from './ai.js';
 import { EffectsSystem } from '../render/effects.js';
 
 /**
  * Core game state for Tic-Tac-Mole:
- *  - Grid of 4 (2x2), 9 (3x3), or 16 (4x4) parallel Tic-Tac-Toe boards
- *  - Player (X) always gets the first turn on every board, placed randomly & automatically
- *  - Whack-a-Mole loop: Perfect AI (O) pops up on a random active board
- *  - Speed-Chess clock: Player must respond within X ms or a random empty cell is played automatically
+ *  - Signature Mode: Grid of 4 (2x2), 9 (3x3), or 16 (4x4) parallel Tic-Tac-Toe boards
+ *    with automatic random opening X, whack-a-mole Perfect AI (O), and Speed-Chess clock.
+ *  - Classic Mode (?classic=1): Single 3x3 board (1x1 grid) vs selectable AI (Easy / Normal / Unbeatable)
+ *    with optional relaxed/no countdown.
  */
 
 export const WORLD_SIZE = 800;
 
 export const GRID_MODES = {
+  1: { size: 1, cols: 1, label: 'Classic · 3×3', biome: ['mainMenu', 'hydroZone', 'solstice'] },
   4: { size: 4, cols: 2, label: '2×2 · 4 Boards', biome: ['mainMenu', 'hydroZone', 'synthwave'] },
   9: { size: 9, cols: 3, label: '3×3 · 9 Boards', biome: ['hydroZone', 'solstice', 'jungleBiome'] },
   16: { size: 16, cols: 4, label: '4×4 · 16 Boards', biome: ['amberCrt', 'rosewood', 'synthwave'] },
+};
+
+export const CLASSIC_DIFFICULTIES = {
+  easy: { id: 'easy', label: 'Easy', pillLabel: 'CLASSIC · EASY AI' },
+  normal: { id: 'normal', label: 'Normal', pillLabel: 'CLASSIC · NORMAL AI' },
+  unbeatable: { id: 'unbeatable', label: 'Unbeatable', pillLabel: 'CLASSIC · UNBEATABLE AI' },
 };
 
 export const MIN_TURN_SECONDS = 1.0;
@@ -76,6 +83,10 @@ export class GameState {
     this.effects = new EffectsSystem();
 
     this.phase = 'title'; // 'title' | 'playing' | 'paused' | 'matchOver'
+    this.classicMode = false;
+    this.classicDifficulty = 'normal'; // 'easy' | 'normal' | 'unbeatable'
+    this.classicTimed = false;
+    this.signatureGridSize = 9;
     this.gridSize = 9;
     this.turnSeconds = DEFAULT_TURN_SECONDS;
     this.glyphMode = 'classic'; // 'classic' | 'random'
@@ -87,9 +98,10 @@ export class GameState {
     this.turnRemainingMs = 0;
     this.nextMoleDelay = 0;
 
-    // Score & telemetry
+    // Score & telemetry (Classic Mode high score stored separately from Signature Mode)
     this.score = 0;
-    this.highScore = Number(localStorage.getItem('tic-tac-mole-high') || '0');
+    this.signatureHighScore = Number(localStorage.getItem('tic-tac-mole-high') || '0');
+    this.classicHighScore = Number(localStorage.getItem('tic-tac-mole-high-classic') || '0');
     this.streak = 0;
     this.bestStreak = 0;
     this.movesPlayed = 0;
@@ -108,6 +120,26 @@ export class GameState {
     this.hoverCellIndex = -1;
 
     this._initPreviewGrid();
+  }
+
+  get highScore() {
+    return this.classicMode ? this.classicHighScore : this.signatureHighScore;
+  }
+
+  set highScore(val) {
+    if (this.classicMode) {
+      this.classicHighScore = val;
+    } else {
+      this.signatureHighScore = val;
+    }
+  }
+
+  get isTimed() {
+    return !this.classicMode || this.classicTimed;
+  }
+
+  get classicDifficultyConfig() {
+    return CLASSIC_DIFFICULTIES[this.classicDifficulty] || CLASSIC_DIFFICULTIES.normal;
   }
 
   get cols() {
@@ -143,19 +175,49 @@ export class GameState {
   }
 
   get urgency() {
-    if (this.phase !== 'playing' || this.activeBoardIndex < 0 || this.turnDurationMs <= 0) {
+    if (
+      !this.isTimed ||
+      this.phase !== 'playing' ||
+      this.activeBoardIndex < 0 ||
+      this.turnDurationMs <= 0
+    ) {
       return 0;
     }
     return Math.max(0, Math.min(1, 1 - this.turnRemainingMs / this.turnDurationMs));
   }
 
-  setGridSize(size) {
-    const num = Number(size);
-    if (!GRID_MODES[num]) return;
-    this.gridSize = num;
-    this.colorGraph.setBiome(GRID_MODES[num].biome);
+  setClassicMode(enabled) {
+    const next = Boolean(enabled);
+    this.classicMode = next;
+    this.gridSize = next ? 1 : this.signatureGridSize;
+    this.colorGraph.setBiome(this.gridConfig.biome);
     if (this.phase === 'title' || this.phase === 'matchOver') {
       this._initPreviewGrid();
+    }
+    this.onStateChange(this);
+  }
+
+  setClassicDifficulty(diff) {
+    if (!CLASSIC_DIFFICULTIES[diff]) return;
+    this.classicDifficulty = diff;
+    this.onStateChange(this);
+  }
+
+  setClassicTimed(timed) {
+    this.classicTimed = Boolean(timed);
+    this.onStateChange(this);
+  }
+
+  setGridSize(size) {
+    const num = Number(size);
+    if (num !== 4 && num !== 9 && num !== 16) return;
+    this.signatureGridSize = num;
+    if (!this.classicMode) {
+      this.gridSize = num;
+      this.colorGraph.setBiome(GRID_MODES[num].biome);
+      if (this.phase === 'title' || this.phase === 'matchOver') {
+        this._initPreviewGrid();
+      }
     }
     this.onStateChange(this);
   }
@@ -187,9 +249,11 @@ export class GameState {
     this.boards = [];
     for (let i = 0; i < this.gridSize; i++) {
       const b = createBoard(i, cols);
-      const cell = Math.floor(Math.random() * 9);
-      b.cells[cell] = 1;
-      b.openingCell = cell;
+      if (!this.classicMode) {
+        const cell = Math.floor(Math.random() * 9);
+        b.cells[cell] = 1;
+        b.openingCell = cell;
+      }
       this.boards.push(b);
     }
     this.activeBoardIndex = -1;
@@ -219,10 +283,23 @@ export class GameState {
 
     this.activeBoardIndex = -1;
     this.lastBoardIndex = -1;
-    this.turnDurationMs = this.speedConfig.baseMs;
+    this.turnDurationMs = this.isTimed ? this.speedConfig.baseMs : 0;
     this.turnRemainingMs = 0;
 
-    // Player always gets the first turn on every board, randomly and automatically
+    if (this.classicMode) {
+      // Classic Mode: single empty 3x3 board, player (X) moves first
+      const b = createBoard(0, 1);
+      this.boards.push(b);
+      this.audio.sfx.playOpeningPing({ index: 0, colNorm: 0.5 });
+      this.phase = 'playing';
+      this.activeBoardIndex = 0;
+      this.turnRemainingMs = this.isTimed ? this.turnDurationMs : 0;
+      this.nextMoleDelay = 0;
+      this.onStateChange(this);
+      return;
+    }
+
+    // Signature Mode: player always gets the first turn on every board, randomly and automatically
     for (let i = 0; i < this.gridSize; i++) {
       const b = createBoard(i, cols);
       const firstCell = Math.floor(Math.random() * 9);
@@ -240,6 +317,15 @@ export class GameState {
     this.onStateChange(this);
   }
 
+  returnToMenu() {
+    this.phase = 'title';
+    this.activeBoardIndex = -1;
+    this.turnRemainingMs = 0;
+    this.audio.sfx.stopTimerHum();
+    this._initPreviewGrid();
+    this.onStateChange(this);
+  }
+
   togglePause() {
     if (this.phase === 'playing') {
       this.phase = 'paused';
@@ -253,8 +339,8 @@ export class GameState {
 
   getBoardCenter(boardIndex) {
     const cols = this.cols;
-    const pad = 28;
-    const gap = cols === 4 ? 14 : cols === 3 ? 18 : 24;
+    const pad = cols === 1 ? 48 : 28;
+    const gap = cols === 4 ? 14 : cols === 3 ? 18 : cols === 2 ? 24 : 0;
     const size = (WORLD_SIZE - pad * 2 - gap * (cols - 1)) / cols;
     const row = Math.floor(boardIndex / cols);
     const col = boardIndex % cols;
@@ -285,8 +371,8 @@ export class GameState {
    */
   hitTest(wx, wy) {
     const cols = this.cols;
-    const pad = 28;
-    const gap = cols === 4 ? 14 : cols === 3 ? 18 : 24;
+    const pad = cols === 1 ? 48 : 28;
+    const gap = cols === 4 ? 14 : cols === 3 ? 18 : cols === 2 ? 24 : 0;
     const size = (WORLD_SIZE - pad * 2 - gap * (cols - 1)) / cols;
 
     for (let i = 0; i < this.boards.length; i++) {
@@ -329,7 +415,8 @@ export class GameState {
       pool = activeBoards.filter((b) => b.index !== this.lastBoardIndex);
     }
     const chosen = pool[Math.floor(Math.random() * pool.length)];
-    const aiCell = pickPerfectAiMove(chosen.cells);
+    const aiDiff = this.classicMode ? this.classicDifficulty : 'unbeatable';
+    const aiCell = pickAiMove(chosen.cells, aiDiff);
     if (aiCell < 0) {
       // Defensive: no empty cells left
       this._resolveBoard(chosen, 'draw', null);
@@ -360,9 +447,9 @@ export class GameState {
       return;
     }
 
-    // Activate whack-a-mole countdown on this board
+    // Activate whack-a-mole countdown on this board (or relaxed turn in untimed Classic Mode)
     this.activeBoardIndex = chosen.index;
-    this.turnDurationMs = this._computeNextTurnDurationMs();
+    this.turnDurationMs = this.isTimed ? this._computeNextTurnDurationMs() : 0;
     this.turnRemainingMs = this.turnDurationMs;
     this.colorGraph.triggerMolePop();
     this.audio.sfx.playMolePop({
@@ -386,10 +473,14 @@ export class GameState {
     const evaluation = evaluatePlayerMove(board.cells, cellIndex);
     const speedRatio = isAuto
       ? 0
-      : Math.max(0, Math.min(1, this.turnRemainingMs / Math.max(1, this.turnDurationMs)));
+      : this.isTimed
+        ? Math.max(0, Math.min(1, this.turnRemainingMs / Math.max(1, this.turnDurationMs)))
+        : 0.5;
     const reactionMs = isAuto
       ? this.turnDurationMs
-      : Math.max(0, Math.round(this.turnDurationMs - this.turnRemainingMs));
+      : this.isTimed
+        ? Math.max(0, Math.round(this.turnDurationMs - this.turnRemainingMs))
+        : 0;
 
     board.cells[cellIndex] = 1;
     board.cellAnims[cellIndex] = 0;
@@ -552,8 +643,9 @@ export class GameState {
   _saveHighScore() {
     if (this.score > this.highScore) {
       this.highScore = this.score;
+      const key = this.classicMode ? 'tic-tac-mole-high-classic' : 'tic-tac-mole-high';
       try {
-        localStorage.setItem('tic-tac-mole-high', String(this.highScore));
+        localStorage.setItem(key, String(this.highScore));
       } catch {
         // Ignore storage errors
       }
@@ -579,10 +671,12 @@ export class GameState {
       this.elapsedTime += dt;
 
       if (this.activeBoardIndex >= 0) {
-        this.turnRemainingMs -= dt * 1000;
-        if (this.turnRemainingMs <= 0) {
-          this.turnRemainingMs = 0;
-          this._handleTimeout();
+        if (this.isTimed) {
+          this.turnRemainingMs -= dt * 1000;
+          if (this.turnRemainingMs <= 0) {
+            this.turnRemainingMs = 0;
+            this._handleTimeout();
+          }
         }
       } else {
         this.nextMoleDelay -= dt;

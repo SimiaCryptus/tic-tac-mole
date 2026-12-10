@@ -160,6 +160,41 @@ export function pickPerfectAiMove(cells, rng = Math.random) {
 }
 
 /**
+ * Pick an AI (O) move for a given difficulty ('easy' | 'normal' | 'unbeatable').
+ * Signature mode always uses 'unbeatable'; Classic mode lets players choose.
+ */
+export function pickAiMove(cells, difficulty = 'unbeatable', rng = Math.random) {
+  if (difficulty === 'unbeatable') {
+    return pickPerfectAiMove(cells, rng);
+  }
+  const empties = [];
+  for (let i = 0; i < 9; i++) {
+    if (cells[i] === 0) empties.push(i);
+  }
+  if (empties.length === 0) return -1;
+
+  if (difficulty === 'normal') {
+    // Always take an immediate winning move if available
+    const work = cells.slice();
+    for (const idx of empties) {
+      work[idx] = 2;
+      if (checkWinner(work).winner === 2) return idx;
+      work[idx] = 0;
+    }
+    if (rng() < 0.65) {
+      return pickPerfectAiMove(cells, rng);
+    }
+    return empties[Math.floor(rng() * empties.length)];
+  }
+
+  // 'easy': mostly random with occasional optimal play
+  if (rng() < 0.25) {
+    return pickPerfectAiMove(cells, rng);
+  }
+  return empties[Math.floor(rng() * empties.length)];
+}
+
+/**
  * Evaluate whether the player's move (X) preserves the optimal game-theoretic outcome.
  */
 export function evaluatePlayerMove(cells, cellIndex) {

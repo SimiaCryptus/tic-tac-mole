@@ -4,9 +4,10 @@
   "category": "game",
   "href": "index.html",
   "readme": "README.md",
+  "video": "demo/demo.mp4",
   "thumbnail": "logo.svg",
   "section": "games",
   "icon": "TM",
   "launchLabel": "Play Tic-Tac-Mole",
-  "pitch": "Defend 4, 9, or 16 parallel Tic-Tac-Toe boards against a perfect minimax AI that pops up like Whack-a-Mole. Beat the countdown clock on each highlighted board or suffer a random auto-move."
+  "pitch": "Defend 4, 9, or 16 Tic-Tac-Toe boards at once as an unbeatable computer opponent pops up on a random board each turn. Block three-in-a-row before the countdown runs out, or the game plays a random square for you."
 }

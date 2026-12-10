@@ -3,7 +3,7 @@
   "slug": "03-grids-and-glyphs",
   "title": "Episode 3 — Parallel Grids & Opponent Glyphs",
   "projectName": "Tic-Tac-Mole",
-  "generatedAt": "2026-12-08T16:33:49.918Z",
+  "generatedAt": "2026-12-10T20:21:54.787Z",
   "theme": "mainMenu",
   "stats": {
     "sectionsTotal": 1,
@@ -18,7 +18,7 @@
     "ttsProvider": "elevenlabs",
     "ttsVoice": "eVbXsk380msCd98VvvmQ",
     "ttsModel": "eleven_v4",
-    "durationSec": 56.72,
+    "durationSec": 56.8,
     "cueCount": 5
   },
   "timelineRelPath": "timeline.json",
@@ -46,7 +46,7 @@
           "alt": "16-board 4x4 arena populated with random circle, triangle, and square AI opponent glyphs."
         }
       ],
-      "durationMs": 55347
+      "durationMs": 55379
     }
   ]
 }

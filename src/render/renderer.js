@@ -65,10 +65,10 @@ export class GameRenderer {
     // Apply screen shake
     ctx.translate(game.effects.shakeX, game.effects.shakeY);
 
-    const pad = 28;
-    const gap = cols === 4 ? 14 : cols === 3 ? 18 : 24;
+    const pad = cols === 1 ? 48 : 28;
+    const gap = cols === 4 ? 14 : cols === 3 ? 18 : cols === 2 ? 24 : 0;
     const size = (WORLD_SIZE - pad * 2 - gap * (cols - 1)) / cols;
-    const radius = cols === 4 ? 10 : cols === 3 ? 13 : 16;
+    const radius = cols === 4 ? 10 : cols === 3 ? 13 : cols === 2 ? 16 : 22;
 
     for (let i = 0; i < game.boards.length; i++) {
       const b = game.boards[i];
@@ -127,8 +127,8 @@ export class GameRenderer {
     }
     ctx.stroke();
 
-    // Active mole glowing countdown fuse around board perimeter
-    if (isActive) {
+    // Active mole glowing countdown fuse around board perimeter (only when timed)
+    if (isActive && game.isTimed) {
       const frac = Math.max(0, Math.min(1, game.turnRemainingMs / Math.max(1, game.turnDurationMs)));
       const fuseColor =
         frac < 0.3 ? cg.get('danger') : frac < 0.6 ? cg.get('clock') : cg.get('mole');
@@ -150,7 +150,7 @@ export class GameRenderer {
     const gy = by + innerPad;
 
     ctx.strokeStyle = isActive ? cg.get('border', 0.72) : cg.get('border', 0.35);
-    ctx.lineWidth = cols === 4 ? 1.5 : 2;
+    ctx.lineWidth = cols === 4 ? 1.5 : cols === 1 ? 4 : 2;
     ctx.lineCap = 'round';
     ctx.beginPath();
     for (let k = 1; k <= 2; k++) {
@@ -193,7 +193,7 @@ export class GameRenderer {
       // Subtle keyboard shortcut digit (1-9) on active board's empty cells
       if (isActive && val === 0) {
         ctx.fillStyle = cg.get('textMuted', 0.48);
-        ctx.font = `700 ${cols === 4 ? 10 : 12}px system-ui, -apple-system, sans-serif`;
+        ctx.font = `700 ${cols === 4 ? 10 : cols === 1 ? 18 : 12}px system-ui, -apple-system, sans-serif`;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillText(String(c + 1), cx, cy);
@@ -204,7 +204,7 @@ export class GameRenderer {
         const markR = cellSpan * 0.28 * (0.4 + 0.6 * anim);
         const isAutoCell = board.lastWasAuto && board.lastPlayerCell === c;
         ctx.strokeStyle = isAutoCell ? cg.get('danger') : cg.get('playerX');
-        ctx.lineWidth = cols === 4 ? 3 : cols === 3 ? 4 : 5;
+        ctx.lineWidth = cols === 4 ? 3 : cols === 3 ? 4 : cols === 2 ? 5 : 9;
         ctx.lineCap = 'round';
         ctx.beginPath();
         ctx.moveTo(cx - markR, cy - markR);
@@ -223,7 +223,7 @@ export class GameRenderer {
           ctx.fill();
         }
         ctx.strokeStyle = isFreshMole ? cg.get('mole') : cg.get('aiO');
-        ctx.lineWidth = cols === 4 ? 3 : cols === 3 ? 4 : 5;
+        ctx.lineWidth = cols === 4 ? 3 : cols === 3 ? 4 : cols === 2 ? 5 : 9;
         ctx.lineJoin = 'round';
         ctx.lineCap = 'round';
         const glyph = (board.cellGlyphs && board.cellGlyphs[c]) || 'circle';
@@ -239,7 +239,7 @@ export class GameRenderer {
       const cr = Math.floor(c / 3);
       const cc = c % 3;
       ctx.strokeStyle = board.status === 'ai_win' ? cg.get('danger') : cg.get('success');
-      ctx.lineWidth = cols === 4 ? 4 : 6;
+      ctx.lineWidth = cols === 4 ? 4 : cols === 1 ? 10 : 6;
       ctx.lineCap = 'round';
       ctx.beginPath();
       ctx.moveTo(gx + (ac + 0.5) * cellSpan, gy + (ar + 0.5) * cellSpan);
@@ -273,7 +273,7 @@ export class GameRenderer {
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText(label, rx + bw * 0.5, ry + bh * 0.5 + 0.5);
-    } else if (isActive) {
+    } else if (isActive && game.isTimed) {
       // Live countdown milliseconds pill at bottom of active mole board
       const secs = (Math.max(0, game.turnRemainingMs) / 1000).toFixed(1) + 's';
       const frac = game.turnRemainingMs / Math.max(1, game.turnDurationMs);

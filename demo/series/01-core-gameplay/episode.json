@@ -3,7 +3,7 @@
   "slug": "01-core-gameplay",
   "title": "Episode 1 — First Whack & Core Gameplay",
   "projectName": "Tic-Tac-Mole",
-  "generatedAt": "2026-12-08T16:31:06.050Z",
+  "generatedAt": "2026-12-10T20:19:41.967Z",
   "theme": "mainMenu",
   "stats": {
     "sectionsTotal": 1,
@@ -18,7 +18,7 @@
     "ttsProvider": "elevenlabs",
     "ttsVoice": "eVbXsk380msCd98VvvmQ",
     "ttsModel": "eleven_v4",
-    "durationSec": 60.32,
+    "durationSec": 60.24,
     "cueCount": 5
   },
   "timelineRelPath": "timeline.json",
@@ -52,7 +52,7 @@
           "alt": "Paused overlay displaying live score, held boards, and move accuracy while the clock is frozen."
         }
       ],
-      "durationMs": 58695
+      "durationMs": 58846
     }
   ]
 }

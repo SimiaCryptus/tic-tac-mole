@@ -3,8 +3,8 @@
   "slug": "03-grids-and-glyphs",
   "title": "Episode 3 — Parallel Grids & Opponent Glyphs",
   "projectName": "Tic-Tac-Mole",
-  "generatedAt": "2026-12-08T16:33:49.916Z",
-  "clockOriginEpochMs": 1796747569230,
+  "generatedAt": "2026-12-10T20:21:54.785Z",
+  "clockOriginEpochMs": 1796934054154,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 56720,
-    "rawVideoDurationMs": 56200
+    "durationMs": 56800,
+    "rawVideoDurationMs": 56280
   },
   "segments": {
     "introSplash": {
       "startMs": 2,
-      "endMs": 2495,
-      "durationMs": 2493,
+      "endMs": 2502,
+      "durationMs": 2500,
       "label": "Parallel Grids & Opponent Glyphs"
     },
     "gameplay": {
-      "startMs": 2495,
-      "endMs": 51318,
-      "durationMs": 48823,
+      "startMs": 2502,
+      "endMs": 51354,
+      "durationMs": 48852,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 51318,
-      "endMs": 55277,
-      "durationMs": 3959,
+      "startMs": 51354,
+      "endMs": 55309,
+      "durationMs": 3955,
       "label": "Explore Tic-Tac-Mole"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 3: 4-board sprint, 16-board arena, and Random Opponent Glyph mode",
         "status": "passed",
         "startMs": 0,
-        "endMs": 55278,
-        "durationMs": 55347
+        "endMs": 55310,
+        "durationMs": 55379
       }
     ]
   },
@@ -50,16 +50,16 @@
       "kind": "splash_intro",
       "label": "Parallel Grids & Opponent Glyphs",
       "startMs": 2,
-      "endMs": 2495,
+      "endMs": 2502,
       "box": {
-        "x": 168.4,
-        "y": 316.7,
-        "width": 1103.2,
-        "height": 402.6,
-        "normX": 0.1169,
-        "normY": 0.3167,
-        "normWidth": 0.7661,
-        "normHeight": 0.4026
+        "x": 166.1,
+        "y": 311,
+        "width": 1107.7,
+        "height": 404.3,
+        "normX": 0.1154,
+        "normY": 0.311,
+        "normWidth": 0.7693,
+        "normHeight": 0.4043
       },
       "data": {
         "badge": "Episode 3",
@@ -74,13 +74,13 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2493
+      "durationMs": 2500
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 2701,
-      "endMs": 13021,
+      "startMs": 2742,
+      "endMs": 13062,
       "durationMs": 10320,
       "data": {
         "cueIndex": 1,
@@ -93,8 +93,8 @@
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 13483,
-      "endMs": 21643,
+      "startMs": 13524,
+      "endMs": 21684,
       "durationMs": 8160,
       "data": {
         "cueIndex": 2,
@@ -107,8 +107,8 @@
     {
       "kind": "click",
       "label": "4 (2×2)",
-      "startMs": 14429,
-      "endMs": 14871,
+      "startMs": 14498,
+      "endMs": 14929,
       "point": {
         "x": 643.7,
         "y": 430.3,
@@ -132,16 +132,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 13483
+        "glideStartMs": 13524
       },
       "id": 4,
-      "durationMs": 442
+      "durationMs": 431
     },
     {
       "kind": "click",
       "label": "btn-primary",
-      "startMs": 15874,
-      "endMs": 16358,
+      "startMs": 15877,
+      "endMs": 16319,
       "point": {
         "x": 720,
         "y": 621.5,
@@ -166,52 +166,52 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 14879
+        "glideStartMs": 14937
       },
       "id": 5,
-      "durationMs": 484
+      "durationMs": 442
     },
     {
       "kind": "click",
       "label": "point-click",
-      "startMs": 16956,
-      "endMs": 17300,
+      "startMs": 16828,
+      "endMs": 17186,
       "point": {
-        "x": 557.3,
+        "x": 803.4,
         "y": 532.6,
-        "normX": 0.387,
+        "normX": 0.5579,
         "normY": 0.5326
       },
       "data": {
         "button": "left",
-        "glideStartMs": 16467
+        "glideStartMs": 16399
       },
       "id": 6,
-      "durationMs": 344
+      "durationMs": 358
     },
     {
       "kind": "click",
       "label": "point-click",
-      "startMs": 18077,
-      "endMs": 18418,
+      "startMs": 17959,
+      "endMs": 18305,
       "point": {
-        "x": 962,
+        "x": 478,
         "y": 207.1,
-        "normX": 0.6681,
+        "normX": 0.3319,
         "normY": 0.2071
       },
       "data": {
         "button": "left",
-        "glideStartMs": 17611
+        "glideStartMs": 17528
       },
       "id": 7,
-      "durationMs": 341
+      "durationMs": 346
     },
     {
       "kind": "screenshot",
       "label": "grid-4-boards",
-      "startMs": 22115,
-      "endMs": 22228,
+      "startMs": 22154,
+      "endMs": 22294,
       "data": {
         "slug": "grid-4-boards",
         "narrative": "2x2 four-board sprint layout in live play with large tiles and classic circle opponent marks.",
@@ -219,13 +219,13 @@
         "index": 1
       },
       "id": 8,
-      "durationMs": 113
+      "durationMs": 140
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 22265,
-      "endMs": 32745,
+      "startMs": 22326,
+      "endMs": 32806,
       "durationMs": 10480,
       "data": {
         "cueIndex": 3,
@@ -238,8 +238,8 @@
     {
       "kind": "click",
       "label": "16 (4×4)",
-      "startMs": 23185,
-      "endMs": 23634,
+      "startMs": 23248,
+      "endMs": 23699,
       "point": {
         "x": 792.6,
         "y": 430.3,
@@ -263,16 +263,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 22265
+        "glideStartMs": 22326
       },
       "id": 10,
-      "durationMs": 449
+      "durationMs": 451
     },
     {
       "kind": "click",
       "label": "Random (○ △ □)",
-      "startMs": 24540,
-      "endMs": 24990,
+      "startMs": 24603,
+      "endMs": 25061,
       "point": {
         "x": 766.8,
         "y": 541.1,
@@ -296,16 +296,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 23641
+        "glideStartMs": 23707
       },
       "id": 11,
-      "durationMs": 450
+      "durationMs": 458
     },
     {
       "kind": "screenshot",
       "label": "grid-16-config",
-      "startMs": 33210,
-      "endMs": 33390,
+      "startMs": 33272,
+      "endMs": 33445,
       "data": {
         "slug": "grid-16-config",
         "narrative": "Title configuration set to 16 (4x4) parallel boards with Random Opponent Glyphs enabled.",
@@ -313,13 +313,13 @@
         "index": 2
       },
       "id": 12,
-      "durationMs": 180
+      "durationMs": 173
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 33390,
-      "endMs": 42030,
+      "startMs": 33445,
+      "endMs": 42085,
       "durationMs": 8640,
       "data": {
         "cueIndex": 4,
@@ -332,8 +332,8 @@
     {
       "kind": "click",
       "label": "btn-primary",
-      "startMs": 34248,
-      "endMs": 34718,
+      "startMs": 34321,
+      "endMs": 34809,
       "point": {
         "x": 720,
         "y": 621.5,
@@ -358,74 +358,74 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 33390
+        "glideStartMs": 33446
       },
       "id": 14,
-      "durationMs": 470
+      "durationMs": 488
     },
     {
       "kind": "click",
       "label": "point-click",
-      "startMs": 35347,
-      "endMs": 35704,
+      "startMs": 35394,
+      "endMs": 35746,
       "point": {
-        "x": 960.9,
-        "y": 651.4,
-        "normX": 0.6673,
-        "normY": 0.6514
+        "x": 601,
+        "y": 490.8,
+        "normX": 0.4174,
+        "normY": 0.4908
       },
       "data": {
         "button": "left",
-        "glideStartMs": 34842
+        "glideStartMs": 34920
       },
       "id": 15,
-      "durationMs": 357
-    },
-    {
-      "kind": "key",
-      "label": "5",
-      "startMs": 36027,
-      "endMs": 36322,
-      "data": {
-        "key": "5"
-      },
-      "id": 16,
-      "durationMs": 295
-    },
-    {
-      "kind": "click",
-      "label": "point-click",
-      "startMs": 37137,
-      "endMs": 37499,
-      "point": {
-        "x": 440.4,
-        "y": 169.6,
-        "normX": 0.3059,
-        "normY": 0.1696
-      },
-      "data": {
-        "button": "left",
-        "glideStartMs": 36695
-      },
-      "id": 17,
-      "durationMs": 362
+      "durationMs": 352
     },
     {
       "kind": "key",
       "label": "1",
-      "startMs": 37830,
-      "endMs": 38133,
+      "startMs": 36070,
+      "endMs": 36364,
+      "data": {
+        "key": "1"
+      },
+      "id": 16,
+      "durationMs": 294
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 37196,
+      "endMs": 37557,
+      "point": {
+        "x": 440.4,
+        "y": 490.8,
+        "normX": 0.3059,
+        "normY": 0.4908
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 36738
+      },
+      "id": 17,
+      "durationMs": 361
+    },
+    {
+      "kind": "key",
+      "label": "1",
+      "startMs": 37871,
+      "endMs": 38166,
       "data": {
         "key": "1"
       },
       "id": 18,
-      "durationMs": 303
+      "durationMs": 295
     },
     {
       "kind": "screenshot",
       "label": "grid-16-random-glyphs",
-      "startMs": 42521,
-      "endMs": 42675,
+      "startMs": 42560,
+      "endMs": 42709,
       "data": {
         "slug": "grid-16-random-glyphs",
         "narrative": "16-board 4x4 arena populated with random circle, triangle, and square AI opponent glyphs.",
@@ -433,13 +433,13 @@
         "index": 3
       },
       "id": 19,
-      "durationMs": 154
+      "durationMs": 149
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 42675,
-      "endMs": 50835,
+      "startMs": 42709,
+      "endMs": 50869,
       "durationMs": 8160,
       "data": {
         "cueIndex": 5,
@@ -452,8 +452,8 @@
     {
       "kind": "splash_outro",
       "label": "Explore Tic-Tac-Mole",
-      "startMs": 51318,
-      "endMs": 55277,
+      "startMs": 51354,
+      "endMs": 55309,
       "box": {
         "x": 164.3,
         "y": 266.1,
@@ -470,18 +470,18 @@
         "installCmd": "python3 -m http.server 8766",
         "theme": "newGame",
         "qrBox": {
-          "x": 950.5,
-          "y": 366.9,
-          "width": 254.4,
-          "height": 281.2,
-          "normX": 0.6601,
-          "normY": 0.3669,
-          "normWidth": 0.1767,
-          "normHeight": 0.2812
+          "x": 950.2,
+          "y": 368.7,
+          "width": 254,
+          "height": 280.8,
+          "normX": 0.6599,
+          "normY": 0.3687,
+          "normWidth": 0.1764,
+          "normHeight": 0.2808
         }
       },
       "id": 21,
-      "durationMs": 3959
+      "durationMs": 3955
     }
   ]
 }

@@ -353,4 +353,84 @@ test.describe('Tic-Tac-Mole E2E Suite', () => {
     expect(pageErrors).toEqual([]);
     expect(consoleErrors).toEqual([]);
   });
+
+  test('Classic Mode (?classic=1) plays single 3x3 board with relaxed clock, URL persistence, and separate high score', async ({
+    page,
+  }) => {
+    const { pageErrors, consoleErrors } = attachErrorTrackers(page);
+    await page.goto('/');
+
+    // Toggle Classic Mode on welcome screen
+    await page.locator('#btn-mode-classic').click();
+    await expect(page.locator('#hud-classic-badge')).toBeVisible();
+    await expect(page.locator('#hud-classic-badge')).toHaveText('CLASSIC');
+    await expect(page.locator('#pill-speed')).toHaveText('RELAXED · NO CLOCK');
+    expect(page.url()).toContain('classic=1');
+
+    // Reload and confirm ?classic=1 persists
+    await page.reload();
+    await expect(page.locator('#hud-classic-badge')).toBeVisible();
+
+    // Start Classic match: single empty 3x3 board, player moves first, no timeout
+    await page.locator('#btn-primary').click();
+    await expect(page.locator('#game-overlay')).toBeHidden();
+
+    const stateCheck = await page.evaluate(() => {
+      const g = window.__ticTacMole.game;
+      // Advance 10 seconds with relaxed clock -> should not timeout
+      g.update(10);
+      return {
+        classicMode: g.classicMode,
+        boardCount: g.boards.length,
+        activeBoardIndex: g.activeBoardIndex,
+        isTimed: g.isTimed,
+        timeouts: g.timeouts,
+        emptyCells: g.boards[0].cells.filter((c) => c === 0).length,
+      };
+    });
+    expect(stateCheck.classicMode).toBe(true);
+    expect(stateCheck.boardCount).toBe(1);
+    expect(stateCheck.activeBoardIndex).toBe(0);
+    expect(stateCheck.isTimed).toBe(false);
+    expect(stateCheck.timeouts).toBe(0);
+    expect(stateCheck.emptyCells).toBe(9);
+
+    // Play a move and confirm separate classic localStorage high score
+    await page.keyboard.press('5');
+    const storageCheck = await page.evaluate(() => ({
+      classicHigh: Number(localStorage.getItem('tic-tac-mole-high-classic') || '0'),
+      signatureHigh: Number(localStorage.getItem('tic-tac-mole-high') || '0'),
+    }));
+    expect(storageCheck.classicHigh).toBeGreaterThan(0);
+    expect(storageCheck.signatureHigh).toBe(0);
+
+    expect(pageErrors).toEqual([]);
+    expect(consoleErrors).toEqual([]);
+  });
+
+  test('Help modal (?), Escape dismiss/pause, and autostart deep-link work cleanly', async ({
+    page,
+  }) => {
+    const { pageErrors, consoleErrors } = attachErrorTrackers(page);
+    await page.goto('/?autostart=1');
+
+    // ?autostart=1 bypasses welcome screen
+    await expect(page.locator('#game-overlay')).toBeHidden();
+
+    // ? opens Help modal and auto-pauses; Escape closes Help modal
+    await page.keyboard.press('?');
+    await expect(page.locator('#help-modal')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#help-modal')).toBeHidden();
+
+    // Resume via Escape, then pause again via Escape
+    await expect(page.locator('#overlay-title')).toHaveText('Paused');
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#game-overlay')).toBeHidden();
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#overlay-title')).toHaveText('Paused');
+
+    expect(pageErrors).toEqual([]);
+    expect(consoleErrors).toEqual([]);
+  });
 });
