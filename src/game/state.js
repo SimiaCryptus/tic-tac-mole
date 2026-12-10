@@ -1,5 +1,6 @@
 import { checkWinner, pickAiMove, evaluatePlayerMove } from './ai.js';
 import { EffectsSystem } from '../render/effects.js';
+import { createSeededRng, deriveSubSeed } from '../rng.js';
 
 /**
  * Core game state for Tic-Tac-Mole:
@@ -76,11 +77,23 @@ function createBoard(index, cols) {
 }
 
 export class GameState {
-  constructor({ colorGraph, audio, onStateChange }) {
+  constructor({ colorGraph, audio, onStateChange, onEvent }) {
     this.colorGraph = colorGraph;
     this.audio = audio;
     this.onStateChange = onStateChange || (() => {});
+    this.onEvent = onEvent || (() => {});
     this.effects = new EffectsSystem();
+
+    this.multiplayerActive = false;
+    this.mpSeed = null;
+    this.mpMode = null;
+    this.boardRng = Math.random;
+    this.moleRng = Math.random;
+    this.clockSurgeTurns = 0;
+    this.clockSurgeFactor = 1.0;
+    this.scrambleGlyphTurns = 0;
+    this.reopenedCount = 0;
+    this.consecutiveFlash = 0;
 
     this.phase = 'title'; // 'title' | 'playing' | 'paused' | 'matchOver'
     this.classicMode = false;
@@ -238,19 +251,24 @@ export class GameState {
   }
 
   _pickOpponentGlyph() {
-    if (this.glyphMode === 'random') {
-      return OPPONENT_GLYPHS[Math.floor(Math.random() * OPPONENT_GLYPHS.length)];
+    const scrambled = this.scrambleGlyphTurns > 0;
+    if (scrambled) {
+      this.scrambleGlyphTurns -= 1;
+    }
+    if (this.glyphMode === 'random' || scrambled) {
+      return OPPONENT_GLYPHS[Math.floor(this.moleRng() * OPPONENT_GLYPHS.length)];
     }
     return 'circle';
   }
 
-  _initPreviewGrid() {
+  _initPreviewGrid(seed = null) {
     const cols = this.cols;
+    const rng = seed != null ? createSeededRng(deriveSubSeed(seed, 'boards')) : Math.random;
     this.boards = [];
     for (let i = 0; i < this.gridSize; i++) {
       const b = createBoard(i, cols);
       if (!this.classicMode) {
-        const cell = Math.floor(Math.random() * 9);
+        const cell = Math.floor(rng() * 9);
         b.cells[cell] = 1;
         b.openingCell = cell;
       }
@@ -260,12 +278,45 @@ export class GameState {
     this.turnRemainingMs = 0;
   }
 
-  startMatch() {
+  prepareMultiplayerMatch({ seed = null, mode = 'vs-attack' } = {}) {
+    this.multiplayerActive = true;
+    this.mpSeed = seed;
+    this.mpMode = mode;
+    this.phase = 'title';
+    this.activeBoardIndex = -1;
+    this.turnRemainingMs = 0;
+    this.clockSurgeTurns = 0;
+    this.clockSurgeFactor = 1.0;
+    this.scrambleGlyphTurns = 0;
+    this.reopenedCount = 0;
+    this.consecutiveFlash = 0;
+    this.audio.sfx.stopTimerHum();
+    this._initPreviewGrid(seed);
+    this.onStateChange(this);
+  }
+
+  startMatch({ seed = null, multiplayer = false } = {}) {
     const cols = this.cols;
     this.boards = [];
     this.effects.clear();
     this.audio.resetVoice();
     this.colorGraph.setBiome(this.gridConfig.biome);
+
+    this.multiplayerActive = Boolean(multiplayer);
+    this.mpSeed = seed != null ? seed : null;
+    if (seed != null) {
+      this.boardRng = createSeededRng(deriveSubSeed(seed, 'boards'));
+      this.moleRng = createSeededRng(deriveSubSeed(seed, 'moles'));
+    } else {
+      this.boardRng = Math.random;
+      this.moleRng = Math.random;
+    }
+
+    this.clockSurgeTurns = 0;
+    this.clockSurgeFactor = 1.0;
+    this.scrambleGlyphTurns = 0;
+    this.reopenedCount = 0;
+    this.consecutiveFlash = 0;
 
     this.score = 0;
     this.streak = 0;
@@ -302,7 +353,7 @@ export class GameState {
     // Signature Mode: player always gets the first turn on every board, randomly and automatically
     for (let i = 0; i < this.gridSize; i++) {
       const b = createBoard(i, cols);
-      const firstCell = Math.floor(Math.random() * 9);
+      const firstCell = Math.floor(this.boardRng() * 9);
       b.cells[firstCell] = 1;
       b.openingCell = firstCell;
       b.cellAnims[firstCell] = 0;
@@ -399,7 +450,71 @@ export class GameState {
   _computeNextTurnDurationMs() {
     const { baseMs, minMs } = this.speedConfig;
     const progress = Math.min(1, this.movesPlayed / (this.gridSize * 3.2));
-    return Math.round(baseMs - (baseMs - minMs) * progress * 0.85);
+    let ms = Math.round(baseMs - (baseMs - minMs) * progress * 0.85);
+    if (this.clockSurgeTurns > 0) {
+      ms = Math.max(minMs, Math.round(ms * this.clockSurgeFactor));
+      this.clockSurgeTurns -= 1;
+      if (this.clockSurgeTurns === 0) {
+        this.clockSurgeFactor = 1.0;
+      }
+    }
+    return ms;
+  }
+
+  queueClockSurge({ factor = 0.8, turns = 2, scrambleGlyphs = false } = {}) {
+    if (this.phase !== 'playing') return false;
+    const addTurns = Math.max(1, Math.min(4, Math.round(Number(turns) || 2)));
+    this.clockSurgeTurns = Math.min(4, this.clockSurgeTurns + addTurns);
+    const clampedFactor = Math.max(0.55, Math.min(0.95, Number(factor) || 0.8));
+    this.clockSurgeFactor = Math.min(this.clockSurgeFactor, clampedFactor);
+    if (scrambleGlyphs) {
+      this.scrambleGlyphTurns = Math.min(4, this.scrambleGlyphTurns + addTurns);
+    }
+    this.effects.shake(5);
+    this.colorGraph.triggerDangerFlash();
+    const label = scrambleGlyphs ? 'SPEED + SCRAMBLE!' : 'CLOCK SURGE!';
+    this.effects.spawnCallout(WORLD_SIZE * 0.5, WORLD_SIZE * 0.14, label, this.colorGraph.get('clock'));
+    return true;
+  }
+
+  reopenHeldBoard(openingCell = null) {
+    if (this.phase !== 'playing') return false;
+    const heldBoards = this.boards.filter((b) => b.status === 'draw');
+    if (this.reopenedCount >= 4 || heldBoards.length === 0) {
+      this.queueClockSurge({ factor: 0.8, turns: 2, scrambleGlyphs: true });
+      return false;
+    }
+    const target = heldBoards[Math.floor(this.boardRng() * heldBoards.length)];
+    const cell =
+      Number.isInteger(openingCell) && openingCell >= 0 && openingCell <= 8
+        ? openingCell
+        : Math.floor(this.boardRng() * 9);
+
+    target.status = 'active';
+    target.winLine = null;
+    target.cells = [0, 0, 0, 0, 0, 0, 0, 0, 0];
+    target.cellGlyphs = [null, null, null, null, null, null, null, null, null];
+    target.cellAnims = [1, 1, 1, 1, 1, 1, 1, 1, 1];
+    target.cells[cell] = 1;
+    target.openingCell = cell;
+    target.cellAnims[cell] = 0;
+    target.lastAiCell = -1;
+    target.lastPlayerCell = -1;
+    target.lastWasAuto = false;
+    target.popAnim = 1.0;
+    target.resolveAnim = 0;
+
+    this.boardsHeld = Math.max(0, this.boardsHeld - 1);
+    this.reopenedCount += 1;
+
+    const geo = this.getBoardCenter(target.index);
+    this.effects.shake(7);
+    this.colorGraph.triggerDangerFlash();
+    this.effects.spawnShockwave(geo.x, geo.y, geo.size * 0.78, this.colorGraph.get('danger'));
+    this.effects.spawnBurst(geo.x, geo.y, this.colorGraph.get('danger'), 18);
+    this.effects.spawnCallout(geo.x, geo.y, 'RE-OPENED!', this.colorGraph.get('danger'));
+    this.audio.sfx.playTimeout({ colNorm: geo.colNorm });
+    return true;
   }
 
   _spawnNextMole() {
@@ -414,9 +529,9 @@ export class GameState {
     if (activeBoards.length > 1 && this.lastBoardIndex >= 0) {
       pool = activeBoards.filter((b) => b.index !== this.lastBoardIndex);
     }
-    const chosen = pool[Math.floor(Math.random() * pool.length)];
+    const chosen = pool[Math.floor(this.moleRng() * pool.length)];
     const aiDiff = this.classicMode ? this.classicDifficulty : 'unbeatable';
-    const aiCell = pickAiMove(chosen.cells, aiDiff);
+    const aiCell = pickAiMove(chosen.cells, aiDiff, this.moleRng);
     if (aiCell < 0) {
       // Defensive: no empty cells left
       this._resolveBoard(chosen, 'draw', null);
@@ -494,6 +609,7 @@ export class GameState {
     if (isAuto) {
       this.timeouts += 1;
       this.streak = 0;
+      this.consecutiveFlash = 0;
       this.audio.sfx.playTimeout({ colNorm: geo.colNorm });
       this.colorGraph.triggerDangerFlash();
       this.effects.shake(7);
@@ -521,11 +637,24 @@ export class GameState {
           speedRatio,
         });
         this.effects.spawnBurst(cellPos.x, cellPos.y, this.colorGraph.get('playerX'), 14);
-        const tag = speedRatio > 0.68 ? `+${pts} FLASH!` : `+${pts}`;
+        const isFlash = speedRatio > 0.68;
+        const tag = isFlash ? `+${pts} FLASH!` : `+${pts}`;
         this.effects.spawnCallout(cellPos.x, cellPos.y - 10, tag, this.colorGraph.get('brand'));
+
+        this.consecutiveFlash = isFlash ? this.consecutiveFlash + 1 : 0;
+        const flashChain = this.consecutiveFlash >= 2;
+        if (flashChain) this.consecutiveFlash = 0;
+        this.onEvent('optimalMove', {
+          streak: this.streak,
+          isFlash,
+          flashChain,
+          speedRatio,
+          boardIndex,
+        });
       } else {
         this.blunders += 1;
         this.streak = 0;
+        this.consecutiveFlash = 0;
         this.score += 20;
         this._saveHighScore();
 
@@ -583,7 +712,7 @@ export class GameState {
       this.nextMoleDelay = 0.25;
       return;
     }
-    const randCell = empties[Math.floor(Math.random() * empties.length)];
+    const randCell = empties[Math.floor(this.moleRng() * empties.length)];
     this.handlePlayerMove(this.activeBoardIndex, randCell, { isAuto: true });
   }
 
@@ -622,6 +751,13 @@ export class GameState {
       this.effects.spawnBurst(geo.x, geo.y, this.colorGraph.get('danger'), 22);
       this.effects.spawnCallout(geo.x, geo.y, 'BREACHED', this.colorGraph.get('danger'));
     }
+    this.onEvent('boardResolved', {
+      boardIndex: board.index,
+      outcome,
+      boardsHeld: this.boardsHeld,
+      boardsWon: this.boardsWon,
+      boardsLost: this.boardsLost,
+    });
   }
 
   _finishMatch() {
@@ -637,10 +773,20 @@ export class GameState {
     }
     const heldRatio = (this.boardsHeld + this.boardsWon) / Math.max(1, this.gridSize);
     this.audio.sfx.playMatchEnd({ perfect, heldRatio });
+    this.onEvent('matchFinish', {
+      score: this.score,
+      held: this.boardsHeld + this.boardsWon,
+      lost: this.boardsLost,
+      accuracyPct: this.accuracyPct,
+      bestStreak: this.bestStreak,
+      avgReactionMs: this.avgReactionMs,
+      elapsedSec: Number(this.elapsedTime.toFixed(1)),
+    });
     this.onStateChange(this);
   }
 
   _saveHighScore() {
+    if (this.multiplayerActive) return;
     if (this.score > this.highScore) {
       this.highScore = this.score;
       const key = this.classicMode ? 'tic-tac-mole-high-classic' : 'tic-tac-mole-high';

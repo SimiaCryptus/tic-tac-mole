@@ -5,6 +5,7 @@ import { AudioManager } from './audio/audioManager.js';
 import { GameLoop } from './engine/loop.js';
 import { GameRenderer } from './render/renderer.js?v=2';
 import { createUrlSettings, parsers } from './urlSettings.js';
+import { initMultiplayer } from './multiplayer.js';
 import {
   GameState,
   WORLD_SIZE,
@@ -56,6 +57,9 @@ const helpBtn = document.getElementById('btn-help');
 const helpModal = document.getElementById('help-modal');
 const helpCloseBtn = document.getElementById('btn-help-close');
 const helpOkBtn = document.getElementById('btn-help-ok');
+const mpRivalStrip = document.getElementById('mp-rival-strip');
+const mpHazardBanner = document.getElementById('mp-hazard-banner');
+const mpLobbyPanel = document.getElementById('mp-lobby-panel');
 
 function syncMuteButton(muted) {
   muteBtn.textContent = muted ? 'Sound: Off' : 'Sound: On';
@@ -71,10 +75,14 @@ syncMuteButton(audio.muted);
 const renderer = new GameRenderer(canvas);
 
 const motionMedia = window.matchMedia('(prefers-reduced-motion: reduce)');
+let mpController = null;
 const game = new GameState({
   colorGraph,
   audio,
   onStateChange: syncOverlay,
+  onEvent: (type, detail) => {
+    if (mpController) mpController.handleGameEvent(type, detail);
+  },
 });
 game.effects.reducedMotion = motionMedia.matches;
 motionMedia.addEventListener('change', (e) => {
@@ -325,6 +333,9 @@ function syncOverlay(state = game) {
     b.classList.toggle('active', b.dataset.glyphMode === state.glyphMode);
   }
 
+  const mpActive = Boolean(mpController && mpController.isActive());
+  pauseBtn.disabled = mpActive && state.phase === 'playing';
+
   if (phase === 'playing') {
     overlay.hidden = true;
     pauseBtn.textContent = 'Pause';
@@ -332,6 +343,54 @@ function syncOverlay(state = game) {
   }
 
   overlay.hidden = false;
+
+  if (mpActive) {
+    const rs = mpController.getRoomState();
+    overlayConfig.hidden = true;
+    menuBtn.hidden = true;
+    mpController.renderLobbyPanel(mpLobbyPanel);
+
+    if (rs.roomPhase === 'countdown') {
+      overlayTitle.textContent = `Starting in ${rs.countdownSec}…`;
+      overlaySubtitle.textContent =
+        rs.mode === 'seeded-race'
+          ? 'Seeded Sprint · Identical boards, pure speed!'
+          : 'Parallel Attack · Chain streaks to pressure rivals!';
+      overlayMeta.textContent = 'Get ready! Hands on 1–9 or QWE·ASD·ZXC.';
+      primaryBtn.hidden = true;
+    } else if (rs.roomPhase === 'matchOver' || phase === 'matchOver') {
+      const myUid = window.CognotikMultiplayer?.getState?.().myUid;
+      const rankIdx = rs.standings.findIndex((p) => p.uid === myUid);
+      const rankNum = rankIdx >= 0 ? rankIdx + 1 : 0;
+      const allDone = rs.standings.every((p) => p.done || p.result || !p.connected);
+      overlayTitle.textContent =
+        rankNum === 1 && allDone
+          ? '1st Place!'
+          : rankNum > 0
+            ? `Finished #${rankNum}`
+            : 'Match Complete';
+      overlaySubtitle.textContent = `Held ${state.boardsHeld + state.boardsWon}/${state.gridSize} boards · Breached ${state.boardsLost} · Score ${state.score.toLocaleString()}`;
+      overlayMeta.textContent = `Accuracy ${state.accuracyPct}% · Best Streak ${state.bestStreak}× · Avg Reaction ${state.avgReactionMs}ms`;
+      primaryBtn.textContent = 'Rematch';
+      primaryBtn.hidden = !rs.isHost;
+    } else {
+      overlayTitle.textContent =
+        rs.mode === 'seeded-race' ? 'Seeded Sprint Lobby' : 'Parallel Attack Lobby';
+      overlaySubtitle.textContent = rs.isHost
+        ? 'Share the QR code or invite link below, then start when everyone is ready.'
+        : 'Connected! Waiting for the host to start the match…';
+      overlayMeta.textContent = 'Shared seed · Pause is disabled during live multiplayer rounds';
+      primaryBtn.textContent = 'Start Match';
+      primaryBtn.hidden = !rs.isHost;
+    }
+    return;
+  }
+
+  if (mpLobbyPanel) {
+    mpLobbyPanel.hidden = true;
+    mpLobbyPanel.innerHTML = '';
+  }
+
   if (phase === 'title') {
     overlayTitle.textContent = 'Tic-Tac-Mole';
     overlaySubtitle.textContent = state.classicMode
@@ -380,7 +439,7 @@ menuBtn.addEventListener('click', () => {
 let helpReturnFocusEl = null;
 function openHelpModal(triggerEl = null) {
   helpReturnFocusEl = triggerEl || document.activeElement;
-  if (game.phase === 'playing') {
+  if (game.phase === 'playing' && !game.multiplayerActive) {
     game.togglePause();
   }
   helpModal.hidden = false;
@@ -408,6 +467,15 @@ helpModal.addEventListener('click', (e) => {
 
 primaryBtn.addEventListener('click', () => {
   audio.unlockAndStartMusic();
+  if (mpController && mpController.isActive()) {
+    const rs = mpController.getRoomState();
+    if (rs.isHost && rs.roomPhase === 'lobby') {
+      mpController.startMatchAsHost();
+    } else if (rs.isHost && (rs.roomPhase === 'matchOver' || game.phase === 'matchOver')) {
+      mpController.requestRematch();
+    }
+    return;
+  }
   if (game.phase === 'paused') {
     game.togglePause();
   } else {
@@ -416,6 +484,7 @@ primaryBtn.addEventListener('click', () => {
 });
 
 pauseBtn.addEventListener('click', () => {
+  if (game.multiplayerActive) return;
   if (game.phase === 'playing' || game.phase === 'paused') {
     game.togglePause();
   }
@@ -521,7 +590,7 @@ window.addEventListener('keydown', (e) => {
       audioDrawerBtn.setAttribute('aria-expanded', 'false');
       return;
     }
-    if (game.phase === 'playing' || game.phase === 'paused') {
+    if ((game.phase === 'playing' || game.phase === 'paused') && !game.multiplayerActive) {
       e.preventDefault();
       game.togglePause();
     }
@@ -553,7 +622,7 @@ window.addEventListener('keydown', (e) => {
   }
 
   if (k === 'p') {
-    if (game.phase === 'playing' || game.phase === 'paused') {
+    if ((game.phase === 'playing' || game.phase === 'paused') && !game.multiplayerActive) {
       e.preventDefault();
       game.togglePause();
     }
@@ -564,6 +633,14 @@ window.addEventListener('keydown', (e) => {
     if (e.target && e.target.tagName === 'BUTTON') return;
     e.preventDefault();
     audio.unlockAndStartMusic();
+    if (mpController && mpController.isActive()) {
+      const rs = mpController.getRoomState();
+      if (rs.isHost && rs.roomPhase === 'lobby') mpController.startMatchAsHost();
+      else if (rs.isHost && (rs.roomPhase === 'matchOver' || game.phase === 'matchOver')) {
+        mpController.requestRematch();
+      }
+      return;
+    }
     game.startMatch();
     return;
   }
@@ -575,9 +652,9 @@ window.addEventListener('keydown', (e) => {
   }
 });
 
-// Auto-pause active gameplay when the browser tab becomes hidden
+// Auto-pause active gameplay when the browser tab becomes hidden (solo only)
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden && game.phase === 'playing') {
+  if (document.hidden && game.phase === 'playing' && !game.multiplayerActive) {
     game.togglePause();
   }
 });
@@ -611,13 +688,25 @@ function syncHud(dt) {
   pillSpectrum.textContent = colorGraph.getStatusLabel();
 }
 
-// Initial overlay (or deep-link autostart bypass) & main loop
+// Initialize multiplayer adapter (no-op in single-player when no ?room= is active)
+mpController = initMultiplayer({
+  game,
+  audio,
+  rivalStripEl: mpRivalStrip,
+  hazardBannerEl: mpHazardBanner,
+  lobbyPanelEl: mpLobbyPanel,
+  syncOverlay,
+});
+
+// Initial overlay (or deep-link autostart bypass; ?room= awaits match:start) & main loop
 const bootParams = new URLSearchParams(window.location.search);
-if (bootParams.get('autostart') === '1' || bootParams.has('room')) {
+if (bootParams.get('autostart') === '1' && !bootParams.has('room')) {
   game.startMatch();
 } else {
   syncOverlay(game);
-  primaryBtn.focus();
+  if (!bootParams.has('room')) {
+    primaryBtn.focus();
+  }
 }
 const loop = new GameLoop(
   (dt) => {
@@ -638,4 +727,5 @@ window.__ticTacMole = {
   audio,
   urlSettings,
   renderer,
+  mp: mpController,
 };
