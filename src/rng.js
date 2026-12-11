@@ -15,11 +15,11 @@ export function deriveSubSeed(seed, salt = 0) {
   h ^= h >>> 13;
   h = Math.imul(h, 0xc2b2ae35);
   h ^= h >>> 16;
-  return (h >>> 0) || 1;
+  return h >>> 0 || 1;
 }
 
 export function createSeededRng(seed) {
-  let a = (Number(seed) >>> 0) || 1;
+  let a = Number(seed) >>> 0 || 1;
   return function mulberry32() {
     a = (a + 0x6d2b79f5) | 0;
     let t = Math.imul(a ^ (a >>> 15), 1 | a);

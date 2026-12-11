@@ -51,7 +51,9 @@ test.describe('Tic-Tac-Mole E2E Suite', () => {
     expect(failedResponses).toEqual([]);
   });
 
-  test('Spectrum theme picker lists all 11 ThemeCAD themes, locks, and persists', async ({ page }) => {
+  test('Spectrum theme picker lists all 11 ThemeCAD themes, locks, and persists', async ({
+    page,
+  }) => {
     const { pageErrors } = attachErrorTrackers(page);
     await page.goto('/');
 
@@ -67,7 +69,9 @@ test.describe('Tic-Tac-Mole E2E Suite', () => {
     expect(statusLabel).toContain('Locked');
 
     await page.locator('#toggle-lock-theme').uncheck();
-    const unlockedLabel = await page.evaluate(() => window.__ticTacMole.colorGraph.getStatusLabel());
+    const unlockedLabel = await page.evaluate(() =>
+      window.__ticTacMole.colorGraph.getStatusLabel()
+    );
     expect(unlockedLabel).not.toContain('Locked');
 
     // Reload and verify theme persistence via cognotik:theme
@@ -112,7 +116,9 @@ test.describe('Tic-Tac-Mole E2E Suite', () => {
     expect(failedResponses).toEqual([]);
   });
 
-  test('supports 4, 9, and 16 parallel boards with automatic random player opening', async ({ page }) => {
+  test('supports 4, 9, and 16 parallel boards with automatic random player opening', async ({
+    page,
+  }) => {
     const { pageErrors } = attachErrorTrackers(page);
     await page.goto('/');
 
@@ -144,7 +150,9 @@ test.describe('Tic-Tac-Mole E2E Suite', () => {
     expect(pageErrors).toEqual([]);
   });
 
-  test('whack-a-mole gameplay: AI pops up, player responds, pause/resume, and timeout auto-move', async ({ page }) => {
+  test('whack-a-mole gameplay: AI pops up, player responds, pause/resume, and timeout auto-move', async ({
+    page,
+  }) => {
     const { pageErrors } = attachErrorTrackers(page);
     await page.goto('/');
 
@@ -191,7 +199,9 @@ test.describe('Tic-Tac-Mole E2E Suite', () => {
     expect(pageErrors).toEqual([]);
   });
 
-  test('perfect minimax AI never loses and full 4-board match completes cleanly', async ({ page }) => {
+  test('perfect minimax AI never loses and full 4-board match completes cleanly', async ({
+    page,
+  }) => {
     const { pageErrors } = attachErrorTrackers(page);
     await page.goto('/');
 
@@ -238,7 +248,9 @@ test.describe('Tic-Tac-Mole E2E Suite', () => {
     expect(pageErrors).toEqual([]);
   });
 
-  test('timing difficulty slider spans 10.0s to 1.0s and updates HUD + turn clock', async ({ page }) => {
+  test('timing difficulty slider spans 10.0s to 1.0s and updates HUD + turn clock', async ({
+    page,
+  }) => {
     const { pageErrors } = attachErrorTrackers(page);
     await page.goto('/');
 
@@ -277,7 +289,9 @@ test.describe('Tic-Tac-Mole E2E Suite', () => {
     expect(pageErrors).toEqual([]);
   });
 
-  test('random opponent glyph mode assigns circle, triangle, or square per grid tile', async ({ page }) => {
+  test('random opponent glyph mode assigns circle, triangle, or square per grid tile', async ({
+    page,
+  }) => {
     const { pageErrors, consoleErrors } = attachErrorTrackers(page);
     await page.goto('/');
 

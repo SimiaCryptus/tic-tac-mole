@@ -23,7 +23,7 @@ const SLOT_COLORS = [
 function esc(str) {
   return String(str ?? '').replace(
     /[&<>"']/g,
-    (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])
+    (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]
   );
 }
 
@@ -570,11 +570,7 @@ export function initMultiplayer({
     if (!active || !isHost()) return;
     if (roomPhase !== 'lobby') return;
     const startAtMs = Date.now() + COUNTDOWN_MS;
-    mp.send(
-      'match:start',
-      { round, startAtMs },
-      { claimKey: `start:${round}` }
-    );
+    mp.send('match:start', { round, startAtMs }, { claimKey: `start:${round}` });
   }
 
   function requestRematch() {
@@ -614,15 +610,35 @@ export function initMultiplayer({
   mp.registerGame({
     gameId: 'tic-tac-mole',
     modes: [
-      { id: 'vs-attack', label: 'Parallel Attack (2–4P)', minPlayers: 2, maxPlayers: 4, turnMode: false },
-      { id: 'seeded-race', label: 'Seeded Sprint (2–8P)', minPlayers: 2, maxPlayers: 8, turnMode: false },
+      {
+        id: 'vs-attack',
+        label: 'Parallel Attack (2–4P)',
+        minPlayers: 2,
+        maxPlayers: 4,
+        turnMode: false,
+      },
+      {
+        id: 'seeded-race',
+        label: 'Seeded Sprint (2–8P)',
+        minPlayers: 2,
+        maxPlayers: 8,
+        turnMode: false,
+      },
     ],
     getSettings: () => ({
       grid: game.signatureGridSize,
       clock: game.turnSeconds,
       glyphs: game.glyphMode,
     }),
-    applyRoomConfig: ({ roomId: rid, mode: m, hostId: hid, settings, seed, myUid: uid, players }) => {
+    applyRoomConfig: ({
+      roomId: rid,
+      mode: m,
+      hostId: hid,
+      settings,
+      seed,
+      myUid: uid,
+      players,
+    }) => {
       clearTimers();
       active = true;
       disconnected = false;

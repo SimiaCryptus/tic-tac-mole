@@ -78,11 +78,7 @@ function isPathContinuous(keyframes) {
       b.canvas[1] - a.canvas[1],
       b.canvas[2] - a.canvas[2]
     );
-    const dText = Math.hypot(
-      b.text[0] - a.text[0],
-      b.text[1] - a.text[1],
-      b.text[2] - a.text[2]
-    );
+    const dText = Math.hypot(b.text[0] - a.text[0], b.text[1] - a.text[1], b.text[2] - a.text[2]);
     if (dCanvas > MAX_SMOOTH_KEYFRAME_STEP || dText > MAX_SMOOTH_KEYFRAME_STEP) {
       return false;
     }
@@ -385,7 +381,8 @@ export class ChromaticGraph {
     }
 
     const isLight = basePalette.canvas.L > 0.55;
-    const dangerNode = this.nodes.get(isLight ? 'questLog' : 'rosewood') || this.nodes.get(defaultTheme);
+    const dangerNode =
+      this.nodes.get(isLight ? 'questLog' : 'rosewood') || this.nodes.get(defaultTheme);
     const highEnergyNode = this.nodes.get(isLight ? 'powerUp' : 'synthwave') || dangerNode;
 
     const wUrgency = this.urgencyWeight * 0.52;
@@ -396,14 +393,20 @@ export class ChromaticGraph {
       if (wUrgency > 0.005) blended = lerpOklch(blended, dangerNode.tokens[key], wUrgency);
       if (wStreak > 0.005) blended = lerpOklch(blended, highEnergyNode.tokens[key], wStreak);
 
-      if (this.boardHeldFlash > 0.01 && (key === 'success' || key === 'brand' || key === 'accent')) {
+      if (
+        this.boardHeldFlash > 0.01 &&
+        (key === 'success' || key === 'brand' || key === 'accent')
+      ) {
         blended = tweakOklab(
           blended,
           this.boardHeldFlash * (isLight ? -0.06 : 0.08),
           1 + this.boardHeldFlash * 0.16,
           this.boardHeldFlash * 20
         );
-      } else if (this.dangerFlash > 0.01 && (key === 'danger' || key === 'border' || key === 'clock')) {
+      } else if (
+        this.dangerFlash > 0.01 &&
+        (key === 'danger' || key === 'border' || key === 'clock')
+      ) {
         blended = tweakOklab(
           blended,
           this.dangerFlash * (isLight ? -0.05 : 0.07),

@@ -68,7 +68,12 @@
     const override = localStorage.getItem('cognotik:theme:game:tic-tac-mole');
     const siteChoice = localStorage.getItem('cognotik:theme');
     const legacy = !siteChoice ? localStorage.getItem('tic-tac-mole-theme') : null;
-    const choice = urlTheme || (override && supported.has(override) ? override : null) || siteChoice || legacy || 'auto';
+    const choice =
+      urlTheme ||
+      (override && supported.has(override) ? override : null) ||
+      siteChoice ||
+      legacy ||
+      'auto';
 
     const dark = !window.matchMedia || window.matchMedia('(prefers-color-scheme: dark)').matches;
     let resolved = choice === 'auto' ? (dark ? 'mainMenu' : 'newGame') : choice;

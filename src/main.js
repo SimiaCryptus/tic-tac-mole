@@ -296,7 +296,9 @@ function syncOverlay(state = game) {
   modeEl.textContent = state.gridConfig.label;
   classicBadge.hidden = !state.classicMode;
   pillGrid.textContent = state.gridConfig.label.toUpperCase();
-  pillSpeed.textContent = state.isTimed ? state.clockConfig.label.toUpperCase() : 'RELAXED · NO CLOCK';
+  pillSpeed.textContent = state.isTimed
+    ? state.clockConfig.label.toUpperCase()
+    : 'RELAXED · NO CLOCK';
   pillGlyph.textContent = state.glyphConfig.pillLabel;
   pillAi.textContent = state.classicMode
     ? state.classicDifficultyConfig.pillLabel
@@ -541,15 +543,15 @@ canvas.addEventListener('pointerdown', (e) => {
 
 // Keyboard shortcuts: 1-9 or QWE / ASD / ZXC for active board cells
 const KEY_TO_CELL = {
-  '1': 0,
-  '2': 1,
-  '3': 2,
-  '4': 3,
-  '5': 4,
-  '6': 5,
-  '7': 6,
-  '8': 7,
-  '9': 8,
+  1: 0,
+  2: 1,
+  3: 2,
+  4: 3,
+  5: 4,
+  6: 5,
+  7: 6,
+  8: 7,
+  9: 8,
   q: 0,
   w: 1,
   e: 2,

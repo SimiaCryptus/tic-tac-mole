@@ -473,7 +473,12 @@ export class GameState {
     this.effects.shake(5);
     this.colorGraph.triggerDangerFlash();
     const label = scrambleGlyphs ? 'SPEED + SCRAMBLE!' : 'CLOCK SURGE!';
-    this.effects.spawnCallout(WORLD_SIZE * 0.5, WORLD_SIZE * 0.14, label, this.colorGraph.get('clock'));
+    this.effects.spawnCallout(
+      WORLD_SIZE * 0.5,
+      WORLD_SIZE * 0.14,
+      label,
+      this.colorGraph.get('clock')
+    );
     return true;
   }
 
@@ -668,7 +673,12 @@ export class GameState {
         });
         this.effects.shake(5);
         this.effects.spawnBurst(cellPos.x, cellPos.y, this.colorGraph.get('danger'), 12);
-        this.effects.spawnCallout(cellPos.x, cellPos.y - 10, 'BLUNDER', this.colorGraph.get('danger'));
+        this.effects.spawnCallout(
+          cellPos.x,
+          cellPos.y - 10,
+          'BLUNDER',
+          this.colorGraph.get('danger')
+        );
       }
     }
 

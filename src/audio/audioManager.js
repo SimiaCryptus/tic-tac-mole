@@ -8,12 +8,7 @@ import { createAudioSync } from './audioSync.js';
  * parameter flushes at ~5Hz (with a 60ms urgent debounce floor for discrete events).
  */
 
-export const MOLE_VOICES = [
-  'Crystal Glass',
-  'Woody Marimba',
-  'Chiptune Pulse',
-  'Overdriven Reed',
-];
+export const MOLE_VOICES = ['Crystal Glass', 'Woody Marimba', 'Chiptune Pulse', 'Overdriven Reed'];
 
 const PARAM_BATCH_INTERVAL = 0.2; // 5Hz steady-state batching
 const PARAM_URGENT_DEBOUNCE = 0.06; // 60ms min debounce for discrete transitions
@@ -219,7 +214,10 @@ export class AudioManager {
     const targetCutoff = Math.min(4200, 1100 + streak * 220 + urgency * 1200 + resolvedRatio * 500);
     const targetEnergy = Math.min(0.92, 0.34 + streak * 0.05 + urgency * 0.22);
     const targetSpace = Math.min(0.68, 0.22 + (playing ? 0.06 : 0.2) + breachRatio * 0.22);
-    const targetTension = Math.max(0.12, Math.min(0.88, 0.14 + urgency * 0.56 + breachRatio * 0.26));
+    const targetTension = Math.max(
+      0.12,
+      Math.min(0.88, 0.14 + urgency * 0.56 + breachRatio * 0.26)
+    );
     const targetClockGain = playing ? Math.min(0.42, 0.08 + urgency * 0.32) : 0;
 
     // Foreground active mole track targets
@@ -230,7 +228,10 @@ export class AudioManager {
       ? Math.min(7, Math.round((1 - clampedY) * 4) + Math.min(3, Math.floor(streak / 3)))
       : 0;
     const molePly = playing && urgency > 0.58 ? 2 : 1;
-    const targetMoleLpf = Math.min(6000, 1650 + streak * 180 + urgency * 1500 + this._eventBurst * 900);
+    const targetMoleLpf = Math.min(
+      6000,
+      1650 + streak * 180 + urgency * 1500 + this._eventBurst * 900
+    );
     const targetMoleLpq = 2 + urgency * 5.5;
     const targetMoleRoom = 0.2 + (streak >= 4 ? 0.16 : 0);
     const targetMoleFm = 0.85 + Math.min(1.6, streak * 0.12) + urgency * 1.1;
@@ -239,7 +240,8 @@ export class AudioManager {
     const targetMoleShape = urgency > 0.72 ? 0.25 + (urgency - 0.72) * 1.2 : 0;
     const targetMoleDelay = streak >= 4 ? 0.38 : 0.16;
     const targetMoleDelayFb = streak >= 4 ? 0.44 : 0.24;
-    const targetStreakGain = playing && streak >= 4 ? Math.min(0.36, 0.14 + (streak - 4) * 0.03) : 0;
+    const targetStreakGain =
+      playing && streak >= 4 ? Math.min(0.36, 0.14 + (streak - 4) * 0.03) : 0;
     const activeVoiceGain = playing
       ? Math.min(0.46, 0.3 + Math.min(0.1, streak * 0.01) + this._eventBurst * 0.07)
       : 0.14;

@@ -1,22 +1,22 @@
 {
-    "id": "tic-tac-mole",
-    "title": "Tic-Tac-Mole",
-    "category": "game",
-    "href": "index.html",
-    "readme": "README.md",
-    "video": "demo/demo.mp4",
-    "thumbnail": "logo.svg",
-    "screenshots": [
-        "demo/series/01-core-gameplay/screenshots/03-live-streak.png",
-        "demo/series/03-grids-and-glyphs/screenshots/03-grid-16-random-glyphs.png",
-        "demo/series/04-spectrum-and-synth/screenshots/03-live-chromatic-drift.png",
-        "demo/series/02-speed-clock-and-minimax/screenshots/03-board-breached.png",
-        "demo/series/03-grids-and-glyphs/screenshots/01-grid-4-boards.png",
-        "demo/series/04-spectrum-and-synth/screenshots/02-spectrum-quest-log.png"
-    ],
-    "display": "catalog-display.js",
-    "section": "games",
-    "icon": "TM",
-    "launchLabel": "Play Tic-Tac-Mole",
-    "pitch": "Defend 4, 9, or 16 Tic-Tac-Toe boards at once as an unbeatable computer opponent pops up on a random board each turn. Block three-in-a-row before the countdown runs out, or the game plays a random square for you."
+  "id": "tic-tac-mole",
+  "title": "Tic-Tac-Mole",
+  "category": "game",
+  "href": "index.html",
+  "readme": "COGNOTIK.md",
+  "video": "demo/demo.mp4",
+  "thumbnail": "logo.svg",
+  "screenshots": [
+    "demo/series/01-core-gameplay/screenshots/03-live-streak.png",
+    "demo/series/03-grids-and-glyphs/screenshots/03-grid-16-random-glyphs.png",
+    "demo/series/04-spectrum-and-synth/screenshots/03-live-chromatic-drift.png",
+    "demo/series/02-speed-clock-and-minimax/screenshots/03-board-breached.png",
+    "demo/series/03-grids-and-glyphs/screenshots/01-grid-4-boards.png",
+    "demo/series/04-spectrum-and-synth/screenshots/02-spectrum-quest-log.png"
+  ],
+  "display": "catalog-display.js",
+  "section": "games",
+  "icon": "TM",
+  "launchLabel": "Play Tic-Tac-Mole",
+  "pitch": "Defend 4, 9, or 16 Tic-Tac-Toe boards at once as an unbeatable computer opponent pops up on a random board each turn. Block three-in-a-row before the countdown runs out, or the game plays a random square for you."
 }

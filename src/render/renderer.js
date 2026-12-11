@@ -55,7 +55,14 @@ export class GameRenderer {
       const geo = game.getBoardCenter(game.activeBoardIndex);
       const urgency = game.urgency;
       const glowColor = urgency > 0.65 ? cg.get('danger', 0.24) : cg.get('mole', 0.2);
-      const grad = ctx.createRadialGradient(geo.x, geo.y, geo.size * 0.1, geo.x, geo.y, geo.size * 1.15);
+      const grad = ctx.createRadialGradient(
+        geo.x,
+        geo.y,
+        geo.size * 0.1,
+        geo.x,
+        geo.y,
+        geo.size * 1.15
+      );
       grad.addColorStop(0, glowColor);
       grad.addColorStop(1, cg.get('canvas', 0));
       ctx.fillStyle = grad;
@@ -129,10 +136,23 @@ export class GameRenderer {
 
     // Active mole glowing countdown fuse around board perimeter (only when timed)
     if (isActive && game.isTimed) {
-      const frac = Math.max(0, Math.min(1, game.turnRemainingMs / Math.max(1, game.turnDurationMs)));
+      const frac = Math.max(
+        0,
+        Math.min(1, game.turnRemainingMs / Math.max(1, game.turnDurationMs))
+      );
       const fuseColor =
         frac < 0.3 ? cg.get('danger') : frac < 0.6 ? cg.get('clock') : cg.get('mole');
-      drawCountdownPerimeter(ctx, bx - 2, by - 2, size + 4, size + 4, radius + 2, frac, fuseColor, 4.5);
+      drawCountdownPerimeter(
+        ctx,
+        bx - 2,
+        by - 2,
+        size + 4,
+        size + 4,
+        radius + 2,
+        frac,
+        fuseColor,
+        4.5
+      );
     }
 
     // Subtle board index / harmonic dot in top-left corner
@@ -250,11 +270,7 @@ export class GameRenderer {
     // Resolved board badge pill
     if (isResolved) {
       const label =
-        board.status === 'draw'
-          ? 'HELD'
-          : board.status === 'player_win'
-            ? 'WON'
-            : 'BREACHED';
+        board.status === 'draw' ? 'HELD' : board.status === 'player_win' ? 'WON' : 'BREACHED';
       const badgeColor = board.status === 'ai_win' ? cg.get('danger') : cg.get('success');
       const bw = Math.min(size * 0.62, 86);
       const bh = cols === 4 ? 18 : 22;

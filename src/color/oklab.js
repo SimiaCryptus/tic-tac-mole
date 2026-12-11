@@ -8,9 +8,7 @@ const RAD_TO_DEG = 180 / Math.PI;
 export function parseOklchToOklab(str) {
   if (!str || typeof str !== 'string') return { L: 0.5, a: 0, b: 0 };
 
-  const oklchMatch = str.match(
-    /oklch\(\s*([\d.]+)(%?)\s+([\d.]+)\s+([-.\d]+)(?:deg)?/i
-  );
+  const oklchMatch = str.match(/oklch\(\s*([\d.]+)(%?)\s+([\d.]+)\s+([-.\d]+)(?:deg)?/i);
   if (oklchMatch) {
     const rawL = parseFloat(oklchMatch[1]);
     const L = oklchMatch[2] === '%' ? rawL / 100 : rawL;
@@ -23,9 +21,7 @@ export function parseOklchToOklab(str) {
     };
   }
 
-  const oklabMatch = str.match(
-    /oklab\(\s*([\d.]+)(%?)\s+([-.\d]+)\s+([-.\d]+)/i
-  );
+  const oklabMatch = str.match(/oklab\(\s*([\d.]+)(%?)\s+([-.\d]+)\s+([-.\d]+)/i);
   if (oklabMatch) {
     const rawL = parseFloat(oklabMatch[1]);
     const L = oklabMatch[2] === '%' ? rawL / 100 : rawL;
