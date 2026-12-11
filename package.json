@@ -31,6 +31,6 @@
     "eslint": "^9.0.0",
     "globals": "^15.0.0",
     "http-server": "^14.1.1",
-    "prettier": "^3.0.0"
+    "prettier": "3.8.4"
   }
 }
