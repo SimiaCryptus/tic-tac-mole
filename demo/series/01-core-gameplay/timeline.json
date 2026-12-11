@@ -65,12 +65,7 @@
         "badge": "Episode 1",
         "title": "First Whack & Core Gameplay",
         "subtitle": "Launch a 9-board match, answer popping AI moles by mouse or keyboard, build a streak, and pause on demand.",
-        "commands": [
-          "Start Match",
-          "Click & 1-9 Keys",
-          "Optimal Streak",
-          "Pause & Resume"
-        ],
+        "commands": ["Start Match", "Click & 1-9 Keys", "Optimal Streak", "Pause & Resume"],
         "theme": "system"
       },
       "id": 1,

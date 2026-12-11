@@ -65,12 +65,7 @@
         "badge": "Episode 4",
         "title": "Chromatic Spectrum & Tartlet Synth",
         "subtitle": "Switch between 11 ThemeCAD palettes, lock or drift live colors, and explore the Tartlet adaptive soundtrack.",
-        "commands": [
-          "11 Palettes",
-          "Lock Theme",
-          "Tartlet Synth",
-          "Mute Toggle"
-        ],
+        "commands": ["11 Palettes", "Lock Theme", "Tartlet Synth", "Mute Toggle"],
         "theme": "system"
       },
       "id": 1,

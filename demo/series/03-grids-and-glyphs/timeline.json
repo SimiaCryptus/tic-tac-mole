@@ -65,12 +65,7 @@
         "badge": "Episode 3",
         "title": "Parallel Grids & Opponent Glyphs",
         "subtitle": "Scale from 4 to 16 parallel boards and toggle Random opponent glyphs (circle, triangle, square).",
-        "commands": [
-          "4 (2×2) Sprint",
-          "16 (4×4) Arena",
-          "Random ○ △ □",
-          "Multi-Board Flow"
-        ],
+        "commands": ["4 (2×2) Sprint", "16 (4×4) Arena", "Random ○ △ □", "Multi-Board Flow"],
         "theme": "system"
       },
       "id": 1,

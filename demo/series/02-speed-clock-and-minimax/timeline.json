@@ -65,12 +65,7 @@
         "badge": "Episode 2",
         "title": "Speed Clock & Minimax Pressure",
         "subtitle": "Dial the turn fuse from 10.0s to 1.0s, witness AUTO! timeouts and AI breaches, then achieve a Perfect Hold.",
-        "commands": [
-          "10s–1s Slider",
-          "Timeout AUTO!",
-          "AI Breach",
-          "Perfect Hold"
-        ],
+        "commands": ["10s–1s Slider", "Timeout AUTO!", "AI Breach", "Perfect Hold"],
         "theme": "system"
       },
       "id": 1,

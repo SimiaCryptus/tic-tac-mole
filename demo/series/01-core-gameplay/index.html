@@ -1,62 +1,104 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" data-theme="mainMenu" data-default-theme="mainMenu">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Episode 1 — First Whack &amp; Core Gameplay</title>
-  <meta name="demo-duration" content="60.2s" />
-  <meta name="demo-tts-provider" content="elevenlabs" />
-  <meta name="demo-cue-count" content="5" />
-  <meta name="demo-timeline" content="timeline.json" />
-  <link rel="stylesheet" href="../../themes.css" />
-  <link rel="stylesheet" href="../../demo.css" />
-</head>
-<body>
-  <header class="site-header">
-    <div class="site-header-inner">
-      <div class="site-header-top">
-        <nav class="breadcrumbs"><a href="../../index.html">Suite Overview</a> / <a href="../index.html">Demo Series</a></nav>
-        
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Episode 1 — First Whack &amp; Core Gameplay</title>
+    <meta name="demo-duration" content="60.2s" />
+    <meta name="demo-tts-provider" content="elevenlabs" />
+    <meta name="demo-cue-count" content="5" />
+    <meta name="demo-timeline" content="timeline.json" />
+    <link rel="stylesheet" href="../../themes.css" />
+    <link rel="stylesheet" href="../../demo.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-header-inner">
+        <div class="site-header-top">
+          <nav class="breadcrumbs">
+            <a href="../../index.html">Suite Overview</a> / <a href="../index.html">Demo Series</a>
+          </nav>
+        </div>
+        <h1>Episode 1 — First Whack &amp; Core Gameplay</h1>
+        <ul class="meta-list">
+          <li><strong>Generated:</strong> 2026-12-10T20:19:41.967Z</li>
+          <li><strong>Tests:</strong> 1/1 passed</li>
+          <li><strong>Screenshots:</strong> 4</li>
+          <li><strong>Timeline Metadata:</strong> <a href="timeline.json">timeline.json</a></li>
+          <li>
+            <strong>Video:</strong> <a href="video.mp4">video.mp4</a> (60.2s, 5 cues via
+            <code>elevenlabs</code>)
+          </li>
+          <li>
+            <strong>Subtitles:</strong> <a href="video.srt">SRT</a> / <a href="video.vtt">VTT</a>
+          </li>
+        </ul>
       </div>
-      <h1>Episode 1 — First Whack &amp; Core Gameplay</h1>
-      <ul class="meta-list">
-        <li><strong>Generated:</strong> 2026-12-10T20:19:41.967Z</li>
-        <li><strong>Tests:</strong> 1/1 passed</li>
-        <li><strong>Screenshots:</strong> 4</li>
-        <li><strong>Timeline Metadata:</strong> <a href="timeline.json">timeline.json</a></li>
-        <li><strong>Video:</strong> <a href="video.mp4">video.mp4</a> (60.2s, 5 cues via <code>elevenlabs</code>)</li>
-        <li><strong>Subtitles:</strong> <a href="video.srt">SRT</a> / <a href="video.vtt">VTT</a></li>
-      </ul>
-    </div>
-  </header>
-  <main>
-    <section class="video-section">
-      <h2>Narrated Video</h2>
-      <video class="video-player" controls preload="metadata" src="video.mp4">
-        <track kind="subtitles" srclang="en" label="English" src="video.vtt" />
-      </video>
-      <p class="video-links">Download: <a href="video.mp4">video.mp4</a> · Subtitles: <a href="video.srt">video.srt</a> / <a href="video.vtt">video.vtt</a></p>
-    </section>
-    <section class="report-section">
-      <h2>1. Episode 1: Title screen, 9-board launch, click &amp; keyboard replies, and pause <span class="status-badge passed">PASS (58.8s)</span></h2>
+    </header>
+    <main>
+      <section class="video-section">
+        <h2>Narrated Video</h2>
+        <video class="video-player" controls preload="metadata" src="video.mp4">
+          <track kind="subtitles" srclang="en" label="English" src="video.vtt" />
+        </video>
+        <p class="video-links">
+          Download: <a href="video.mp4">video.mp4</a> · Subtitles:
+          <a href="video.srt">video.srt</a> / <a href="video.vtt">video.vtt</a>
+        </p>
+      </section>
+      <section class="report-section">
+        <h2>
+          1. Episode 1: Title screen, 9-board launch, click &amp; keyboard replies, and pause
+          <span class="status-badge passed">PASS (58.8s)</span>
+        </h2>
         <figure class="screenshot-card">
-          <figcaption>Title overlay with parallel-board config, timing slider, glyph selector, and live preview grid.</figcaption>
-          <img src="screenshots/01-title-screen.png" alt="Title overlay with parallel-board config, timing slider, glyph selector, and live preview grid." loading="lazy" />
+          <figcaption>
+            Title overlay with parallel-board config, timing slider, glyph selector, and live
+            preview grid.
+          </figcaption>
+          <img
+            src="screenshots/01-title-screen.png"
+            alt="Title overlay with parallel-board config, timing slider, glyph selector, and live preview grid."
+            loading="lazy"
+          />
         </figure>
         <figure class="screenshot-card">
-          <figcaption>Nine parallel boards initialized with automatic opening X marks and the first active AI mole.</figcaption>
-          <img src="screenshots/02-opening-mole.png" alt="Nine parallel boards initialized with automatic opening X marks and the first active AI mole." loading="lazy" />
+          <figcaption>
+            Nine parallel boards initialized with automatic opening X marks and the first active AI
+            mole.
+          </figcaption>
+          <img
+            src="screenshots/02-opening-mole.png"
+            alt="Nine parallel boards initialized with automatic opening X marks and the first active AI mole."
+            loading="lazy"
+          />
         </figure>
         <figure class="screenshot-card">
-          <figcaption>Mid-match 3x3 arena with active score, streak multiplier, and live countdown clock in the HUD.</figcaption>
-          <img src="screenshots/03-live-streak.png" alt="Mid-match 3x3 arena with active score, streak multiplier, and live countdown clock in the HUD." loading="lazy" />
+          <figcaption>
+            Mid-match 3x3 arena with active score, streak multiplier, and live countdown clock in
+            the HUD.
+          </figcaption>
+          <img
+            src="screenshots/03-live-streak.png"
+            alt="Mid-match 3x3 arena with active score, streak multiplier, and live countdown clock in the HUD."
+            loading="lazy"
+          />
         </figure>
         <figure class="screenshot-card">
-          <figcaption>Paused overlay displaying live score, held boards, and move accuracy while the clock is frozen.</figcaption>
-          <img src="screenshots/04-paused-overlay.png" alt="Paused overlay displaying live score, held boards, and move accuracy while the clock is frozen." loading="lazy" />
+          <figcaption>
+            Paused overlay displaying live score, held boards, and move accuracy while the clock is
+            frozen.
+          </figcaption>
+          <img
+            src="screenshots/04-paused-overlay.png"
+            alt="Paused overlay displaying live score, held boards, and move accuracy while the clock is frozen."
+            loading="lazy"
+          />
         </figure>
-    </section>
-  </main>
-  <footer class="site-footer">Generated by <code>Tic-Tac-Mole</code> Playwright demo suite.</footer>
-</body>
+      </section>
+    </main>
+    <footer class="site-footer">
+      Generated by <code>Tic-Tac-Mole</code> Playwright demo suite.
+    </footer>
+  </body>
 </html>
