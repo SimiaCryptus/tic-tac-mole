@@ -5,6 +5,8 @@ import { AudioManager } from './audio/audioManager.js';
 import { GameLoop } from './engine/loop.js';
 import { GameRenderer } from './render/renderer.js?v=2';
 import { createUrlSettings, parsers } from './urlSettings.js';
+import { createDifficultySync, normalizeDifficulty, DEFAULT_DIFFICULTY } from './difficultySync.js';
+import { getDifficultyConfig } from './difficultyConfig.js';
 import { initMultiplayer } from './multiplayer.js';
 import {
   GameState,
@@ -19,6 +21,7 @@ const tartletPlayer = document.getElementById('soundtrack-player');
 
 // HUD elements
 const modeEl = document.getElementById('hud-mode');
+const hudDifficulty = document.getElementById('hud-difficulty');
 const classicBadge = document.getElementById('hud-classic-badge');
 const scoreEl = document.getElementById('hud-score');
 const highEl = document.getElementById('hud-high');
@@ -40,6 +43,7 @@ const overlay = document.getElementById('game-overlay');
 const overlayTitle = document.getElementById('overlay-title');
 const overlaySubtitle = document.getElementById('overlay-subtitle');
 const overlayConfig = document.getElementById('overlay-config');
+const difficultySelect = document.getElementById('difficulty-select');
 const overlayMeta = document.getElementById('overlay-meta');
 const modeHint = document.getElementById('mode-hint');
 const configFfaOptions = document.getElementById('config-ffa-options');
@@ -148,6 +152,11 @@ buildThemePicker();
 
 const urlSettings = createUrlSettings({
   schema: {
+    difficulty: {
+      default: DEFAULT_DIFFICULTY,
+      parse: (raw) => normalizeDifficulty(raw),
+      serialize: (v) => (v === DEFAULT_DIFFICULTY ? null : v),
+    },
     classic: {
       default: false,
       parse: parsers.bool,
@@ -251,46 +260,99 @@ function readUrlWithAliases() {
 }
 
 function persistUrlSettings() {
+  const diffId = difficultySync ? difficultySync.get() : DEFAULT_DIFFICULTY;
+  const preset = getDifficultyConfig(diffId);
   urlSettings.write({
+    difficulty: diffId,
     classic: game.classicMode,
     mode: game.isFreeForAll ? 'ffa' : 'signature',
     ffaOp: game.isFreeForAll ? game.ffaOpponent : 'ai',
     turnLock: game.isFreeForAll ? game.boardTurnLock : true,
     ffaTimed: game.isFreeForAll ? game.ffaTimed : false,
-    diff: game.classicMode ? game.classicDifficulty : 'normal',
+    diff:
+      game.classicMode && game.classicDifficulty !== preset.classicDifficulty
+        ? game.classicDifficulty
+        : 'normal',
     timed: game.classicMode ? game.classicTimed : false,
-    grid: game.signatureGridSize,
-    dim: game.boardDim,
-    clock: game.turnSeconds,
-    mistake: !game.classicMode && !game.isTwoPlayer ? game.aiMistakeProb : 0,
+    grid: game.signatureGridSize !== preset.gridSize ? game.signatureGridSize : 9,
+    dim: game.boardDim !== preset.boardDim ? game.boardDim : 3,
+    clock:
+      Math.abs(game.turnSeconds - preset.turnSeconds) >= 0.05
+        ? game.turnSeconds
+        : DEFAULT_TURN_SECONDS,
+    mistake:
+      !game.classicMode &&
+      !game.isTwoPlayer &&
+      Math.abs(game.aiMistakeProb - preset.aiMistakeProb) >= 0.005
+        ? game.aiMistakeProb
+        : 0,
     init: !game.classicMode ? game.randomInit : true,
-    switcharoo: game.colorSwitcharoo,
-    glyphs: game.glyphMode,
+    switcharoo: game.colorSwitcharoo !== preset.colorSwitcharoo ? game.colorSwitcharoo : false,
+    glyphs: game.glyphMode !== preset.glyphMode ? game.glyphMode : 'classic',
     lockTheme: Boolean(lockThemeToggle.checked),
   });
 }
 
-function applyUrlSettings(cfg) {
-  game.setGridSize(cfg.grid);
-  game.setBoardDim(cfg.dim);
-  game.setClassicDifficulty(cfg.diff);
+function applyDifficultyPreset(info, source) {
+  const cfg = getDifficultyConfig(info.id);
+  const liveOnly =
+    (source === 'bar' || source === 'storage') &&
+    (game.phase === 'playing' || game.phase === 'paused');
+  game.applyDifficultyConfig(cfg, { liveOnly });
+  if (difficultySelect && difficultySelect.value !== info.id) {
+    difficultySelect.value = info.id;
+  }
+  if (hudDifficulty) {
+    hudDifficulty.textContent = info.shortLabel;
+    hudDifficulty.title = info.label;
+  }
+  if (source === 'bar' || source === 'game') {
+    persistUrlSettings();
+  }
+  renderer.render(game);
+}
+
+const difficultySync = createDifficultySync({
+  onApply(info, { source }) {
+    applyDifficultyPreset(info, source);
+  },
+});
+
+if (difficultySelect) {
+  difficultySync.populateSelect(difficultySelect);
+  difficultySelect.addEventListener('change', () => {
+    difficultySync.set(difficultySelect.value);
+  });
+}
+
+function applyUrlSettings(cfg, { fromNavigation = false } = {}) {
+  const rawParams = new URLSearchParams(window.location.search);
+  if (fromNavigation && rawParams.has('difficulty')) {
+    const nextDiff = normalizeDifficulty(rawParams.get('difficulty'));
+    if (nextDiff !== difficultySync.get()) {
+      applyDifficultyPreset(getDifficultyConfig(nextDiff), 'url');
+    }
+  }
+  if (rawParams.has('grid')) game.setGridSize(cfg.grid);
+  if (rawParams.has('dim')) game.setBoardDim(cfg.dim);
+  if (rawParams.has('diff')) game.setClassicDifficulty(cfg.diff);
   game.setClassicTimed(cfg.timed);
   game.setFfaOpponent(cfg.ffaOp);
   game.setBoardTurnLock(cfg.turnLock);
   game.setFfaTimed(cfg.ffaTimed);
   game.setRandomInit(cfg.init);
-  game.setColorSwitcharoo(cfg.switcharoo);
-  game.setAiMistakeProb(cfg.mistake);
+  if (rawParams.has('switcharoo')) game.setColorSwitcharoo(cfg.switcharoo);
+  if (rawParams.has('mistake')) game.setAiMistakeProb(cfg.mistake);
   game.setGameMode(cfg.classic ? 'classic' : cfg.mode);
-  game.setTurnSeconds(cfg.clock);
-  game.setGlyphMode(cfg.glyphs);
+  if (rawParams.has('clock')) game.setTurnSeconds(cfg.clock);
+  if (rawParams.has('glyphs')) game.setGlyphMode(cfg.glyphs);
   colorGraph.setLocked(cfg.lockTheme);
   lockThemeToggle.checked = Boolean(cfg.lockTheme);
   pillSpectrum.textContent = colorGraph.getStatusLabel();
 }
 
 applyUrlSettings(readUrlWithAliases());
-urlSettings.onNavigate(() => applyUrlSettings(readUrlWithAliases()));
+urlSettings.onNavigate(() => applyUrlSettings(readUrlWithAliases(), { fromNavigation: true }));
 
 lockThemeToggle.addEventListener('change', (e) => {
   colorGraph.setLocked(e.target.checked);
@@ -934,6 +996,7 @@ window.__ticTacMole = {
   game,
   colorGraph,
   themeSync,
+  difficultySync,
   audio,
   urlSettings,
   renderer,

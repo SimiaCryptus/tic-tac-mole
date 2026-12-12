@@ -56,7 +56,7 @@ export const GLYPH_MODES = {
 
 const SWITCHAROO_TOKENS = ['playerX', 'aiO'];
 
-export function getClockConfig(seconds) {
+export function getClockConfig(seconds, minRatio = 0.62) {
   const clamped = Math.max(
     MIN_TURN_SECONDS,
     Math.min(MAX_TURN_SECONDS, Math.round(Number(seconds) * 10) / 10)
@@ -67,7 +67,10 @@ export function getClockConfig(seconds) {
   else if (clamped >= 2.8) tier = 'Standard';
   else if (clamped >= 1.8) tier = 'Fast';
   const baseMs = Math.round(clamped * 1000);
-  const minMs = Math.max(650, Math.round(baseMs * 0.62));
+  const ratio = Number.isFinite(Number(minRatio))
+    ? Math.max(0.4, Math.min(0.95, Number(minRatio)))
+    : 0.62;
+  const minMs = Math.max(650, Math.round(baseMs * ratio));
   return {
     seconds: clamped,
     tier,
@@ -122,6 +125,9 @@ export class GameState {
     this.consecutiveFlash = 0;
 
     this.phase = 'title'; // 'title' | 'playing' | 'paused' | 'matchOver'
+    this.difficultyId = 'grade-10';
+    this.moleDelayScale = 1.0;
+    this.clockMinRatio = 0.62;
     this.gameMode = 'signature'; // 'signature' | 'classic' | 'ffa'
     this.classicDifficulty = 'normal'; // 'easy' | 'normal' | 'unbeatable'
     this.classicTimed = false;
@@ -217,7 +223,7 @@ export class GameState {
   }
 
   get clockConfig() {
-    return getClockConfig(this.turnSeconds);
+    return getClockConfig(this.turnSeconds, this.clockMinRatio);
   }
 
   get speedConfig() {
@@ -377,6 +383,57 @@ export class GameState {
     if (this.phase === 'title' || this.phase === 'matchOver') {
       this._initPreviewGrid();
     }
+    this.onStateChange(this);
+  }
+
+  /**
+   * Apply a calibrated difficulty config bundle from `getDifficultyConfig(...)`.
+   * When `liveOnly` is true (mid-match external change), updates live pacing/AI knobs
+   * and defers board-grid geometry changes until the next match.
+   */
+  applyDifficultyConfig(cfg, { liveOnly = false } = {}) {
+    if (!cfg) return;
+    this.difficultyId = cfg.id || 'grade-10';
+    if (Number.isFinite(cfg.moleDelayScale)) {
+      this.moleDelayScale = Math.max(0.5, Math.min(2.5, cfg.moleDelayScale));
+    }
+    if (Number.isFinite(cfg.clockMinRatio)) {
+      this.clockMinRatio = Math.max(0.4, Math.min(0.95, cfg.clockMinRatio));
+    }
+    if (Number.isFinite(cfg.turnSeconds)) {
+      const clock = getClockConfig(cfg.turnSeconds, this.clockMinRatio);
+      this.turnSeconds = clock.seconds;
+      this.turnDurationMs = clock.baseMs;
+    }
+    if (Number.isFinite(cfg.aiMistakeProb)) {
+      this.aiMistakeProb = Math.max(0, Math.min(1, Math.round(cfg.aiMistakeProb * 100) / 100));
+    }
+    if (cfg.classicDifficulty && CLASSIC_DIFFICULTIES[cfg.classicDifficulty]) {
+      this.classicDifficulty = cfg.classicDifficulty;
+    }
+    if (cfg.glyphMode && GLYPH_MODES[cfg.glyphMode]) {
+      this.glyphMode = cfg.glyphMode;
+    }
+    if (typeof cfg.colorSwitcharoo === 'boolean') {
+      this.colorSwitcharoo = cfg.colorSwitcharoo;
+    }
+    if (cfg.gridSize === 4 || cfg.gridSize === 9 || cfg.gridSize === 16) {
+      this.signatureGridSize = cfg.gridSize;
+    }
+
+    if (!liveOnly) {
+      if (BOARD_DIMS.includes(cfg.boardDim)) {
+        this.boardDim = cfg.boardDim;
+      }
+      if (!this.classicMode && (cfg.gridSize === 4 || cfg.gridSize === 9 || cfg.gridSize === 16)) {
+        this.gridSize = cfg.gridSize;
+        this.colorGraph.setBiome(GRID_MODES[cfg.gridSize].biome);
+      }
+      if (this.phase === 'title' || this.phase === 'matchOver') {
+        this._initPreviewGrid();
+      }
+    }
+
     this.onStateChange(this);
   }
 
@@ -579,7 +636,7 @@ export class GameState {
           this.turnRemainingMs = this.turnDurationMs;
           this.nextMoleDelay = 0;
         } else {
-          this.nextMoleDelay = 0.28;
+          this.nextMoleDelay = 0.28 * this.moleDelayScale;
         }
       } else {
         this.currentTurn = 1;
@@ -592,7 +649,7 @@ export class GameState {
     }
 
     // Signature Mode: AI pops up first mole after a short beat
-    this.nextMoleDelay = 0.28;
+    this.nextMoleDelay = 0.28 * this.moleDelayScale;
     this.onStateChange(this);
   }
 
@@ -830,7 +887,7 @@ export class GameState {
 
     if (aiCell < 0) {
       this._resolveBoard(chosen, 'draw', null);
-      this.nextMoleDelay = 0.2;
+      this.nextMoleDelay = 0.2 * this.moleDelayScale;
       return;
     }
 
@@ -870,7 +927,7 @@ export class GameState {
         this.turnRemainingMs = this.turnDurationMs;
         this.onStateChange(this);
       } else {
-        this.nextMoleDelay = 0.36;
+        this.nextMoleDelay = 0.36 * this.moleDelayScale;
       }
       return;
     }
@@ -1075,10 +1132,12 @@ export class GameState {
         this.turnRemainingMs = this.turnDurationMs;
         this.nextMoleDelay = 0;
       } else {
-        this.nextMoleDelay = res.winner !== null ? 0.34 : isAuto ? 0.32 : 0.22;
+        this.nextMoleDelay =
+          (res.winner !== null ? 0.34 : isAuto ? 0.32 : 0.22) * this.moleDelayScale;
       }
     } else {
-      this.nextMoleDelay = res.winner !== null ? 0.34 : isAuto ? 0.32 : 0.22;
+      this.nextMoleDelay =
+        (res.winner !== null ? 0.34 : isAuto ? 0.32 : 0.22) * this.moleDelayScale;
     }
 
     return true;
@@ -1123,7 +1182,7 @@ export class GameState {
     if (empties.length === 0) {
       this._resolveBoard(board, 'draw', null);
       this.activeBoardIndex = -1;
-      this.nextMoleDelay = 0.25;
+      this.nextMoleDelay = 0.25 * this.moleDelayScale;
       return;
     }
     const randCell = empties[Math.floor(this.moleRng() * empties.length)];

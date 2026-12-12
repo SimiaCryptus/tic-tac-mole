@@ -24,6 +24,9 @@
     <header class="topbar">
       <div class="brand-group">
         <span id="hud-mode" class="level-badge">3×3 · 9 Boards</span>
+        <span id="hud-difficulty" class="level-badge difficulty-badge" title="Grade 10 (Normal)">
+          Normal
+        </span>
         <span id="hud-classic-badge" class="classic-badge" hidden>CLASSIC</span>
       </div>
 
@@ -118,6 +121,14 @@
             <h2 id="overlay-title">Tic-Tac-Mole</h2>
             <p id="overlay-subtitle"></p>
             <div id="overlay-config" class="config-block">
+              <div class="config-group">
+                <label class="config-label" for="difficulty-select">Difficulty</label>
+                <select
+                  id="difficulty-select"
+                  class="difficulty-select"
+                  aria-label="Difficulty Level"
+                ></select>
+              </div>
               <div class="config-group">
                 <span class="config-label">Game Mode</span>
                 <div class="seg-row" role="group" aria-label="Game Mode">

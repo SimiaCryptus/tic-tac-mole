@@ -78,6 +78,11 @@ body {
   color: var(--color-text-muted);
 }
 
+.difficulty-badge {
+  border-color: color-mix(in oklab, var(--color-brand) 45%, var(--color-border));
+  color: var(--color-text);
+}
+
 .classic-badge {
   font-size: 10px;
   font-weight: 800;
@@ -505,6 +510,26 @@ body {
   border-color: var(--color-brand);
 }
 
+.difficulty-select {
+  width: 100%;
+  max-width: 240px;
+  padding: 7px 12px;
+  font: 600 13px/1.25 inherit;
+  border-radius: 8px;
+  background: var(--color-surface-2);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.difficulty-select:hover,
+.difficulty-select:focus-visible {
+  border-color: var(--color-brand);
+}
+
 .overlay-meta {
   font-size: 12px;
   color: var(--color-text-muted);
@@ -671,6 +696,7 @@ tartlet-player {
   .btn-subtle,
   .btn-primary,
   .seg-btn,
+  .difficulty-select,
   .theme-option {
     min-height: 44px;
   }

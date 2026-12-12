@@ -522,4 +522,56 @@ test.describe('Tic-Tac-Mole E2E Suite', () => {
     expect(consoleErrors).toEqual([]);
     expect(failedResponses).toEqual([]);
   });
+
+  test('11-level difficulty sync integrates with selector, URL, localStorage, and external bar events', async ({
+    page,
+  }) => {
+    const { pageErrors, consoleErrors, failedResponses } = attachErrorTrackers(page);
+    await page.goto('/');
+
+    // Clean boot defaults to grade-10 (Normal)
+    await expect(page.locator('#difficulty-select')).toHaveValue('grade-10');
+    await expect(page.locator('#hud-difficulty')).toHaveText('Normal');
+    await expect(page.locator('#clock-readout')).toHaveText('Standard · 3.0s');
+    expect(page.url()).not.toContain('difficulty=');
+
+    // Select Very Hard in game UI -> persists cognotik:difficulty, updates URL & knobs
+    await page.locator('#difficulty-select').selectOption('very-hard');
+    await expect(page.locator('#hud-difficulty')).toHaveText('V. Hard');
+    await expect(page.locator('#clock-readout')).toHaveText('Fast · 1.8s');
+    await expect(page.locator('#pill-grid')).toHaveText('4×4 · 16 BOARDS');
+    await expect(page.locator('#pill-glyph')).toHaveText('GLYPHS · RANDOM ○ △ □');
+    expect(page.url()).toContain('difficulty=very-hard');
+    const storedAfterSelect = await page.evaluate(() =>
+      localStorage.getItem('cognotik:difficulty')
+    );
+    expect(storedAfterSelect).toBe('very-hard');
+
+    // Simulate external <cognotik-game-bar> change to Grade 4
+    await page.evaluate(() => {
+      localStorage.setItem('cognotik:difficulty', 'grade-4');
+      document.dispatchEvent(
+        new CustomEvent('cognotik:difficultychange', {
+          detail: { id: 'grade-4', source: 'bar' },
+        })
+      );
+    });
+    await expect(page.locator('#difficulty-select')).toHaveValue('grade-4');
+    await expect(page.locator('#hud-difficulty')).toHaveText('G4');
+    await expect(page.locator('#clock-readout')).toHaveText('Relaxed · 8.0s');
+    await expect(page.locator('#pill-grid')).toHaveText('2×2 · 4 BOARDS');
+    await expect(page.locator('#pill-ai')).toHaveText('AI MISTAKE 30%');
+    expect(page.url()).toContain('difficulty=grade-4');
+
+    // Direct URL boot with ?difficulty=grade-3
+    await page.goto('/?difficulty=grade-3');
+    await expect(page.locator('#difficulty-select')).toHaveValue('grade-3');
+    await expect(page.locator('#hud-difficulty')).toHaveText('G3');
+    await expect(page.locator('#clock-readout')).toHaveText('Relaxed · 9.0s');
+    await expect(page.locator('#pill-ai')).toHaveText('AI MISTAKE 35%');
+
+    expect(pageErrors).toEqual([]);
+    expect(consoleErrors).toEqual([]);
+    expect(failedResponses).toEqual([]);
+  });
 });
