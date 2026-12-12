@@ -1,6 +1,10 @@
 {
   "id": "tic-tac-mole",
   "title": "Tic-Tac-Mole",
+  "tags": [
+    "Strategy",
+    "Arcade & Rhythm"
+  ],
   "category": "game",
   "href": "index.html",
   "readme": "COGNOTIK.md",
