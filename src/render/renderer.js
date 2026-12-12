@@ -1,9 +1,21 @@
-import { WORLD_SIZE } from '../game/state.js?v=2';
+import { WORLD_SIZE, getHexBoardMetrics, getHexCellCenter } from '../game/state.js?v=2';
 
 /**
  * High-DPI Canvas 2D renderer for Tic-Tac-Mole.
  * Consumes ThemeCAD live OKLab tokens exclusively via `colorGraph` (zero hardcoded hex/rgb).
  */
+
+function hexPath(ctx, cx, cy, r) {
+  ctx.beginPath();
+  for (let k = 0; k < 6; k++) {
+    const angle = Math.PI / 6 + (k * Math.PI) / 3;
+    const vx = cx + r * Math.cos(angle);
+    const vy = cy + r * Math.sin(angle);
+    if (k === 0) ctx.moveTo(vx, vy);
+    else ctx.lineTo(vx, vy);
+  }
+  ctx.closePath();
+}
 
 function roundRectPath(ctx, x, y, w, h, r) {
   const rad = Math.min(r, w * 0.5, h * 0.5);
@@ -193,45 +205,72 @@ export class GameRenderer {
     ctx.arc(bx + 11, by + 11, dotR, 0, Math.PI * 2);
     ctx.fill();
 
-    // Inner N x N grid lines
+    // Inner N x N grid geometry (Square grid lines or Pointy-top Hex honeycomb)
+    const isHex = (board.geometry || game.boardGeometry) === 'hex';
     const innerPad = size * 0.11;
     const gridSpan = size - innerPad * 2;
     const cellSpan = gridSpan / dim;
     const gx = bx + innerPad;
     const gy = by + innerPad;
+    const hexMetrics = isHex ? getHexBoardMetrics(bx, by, size, dim) : null;
 
-    ctx.strokeStyle = isActive ? cg.get('border', 0.72) : cg.get('border', 0.35);
     const baseGridLine = cols === 4 ? 1.4 : cols === 1 ? 3.5 : 2;
-    ctx.lineWidth =
+    const gridLineWidth =
       dim >= 5
         ? Math.max(1, baseGridLine * 0.7)
         : dim === 4
           ? Math.max(1.1, baseGridLine * 0.85)
           : baseGridLine;
-    ctx.lineCap = 'round';
-    ctx.beginPath();
-    for (let k = 1; k < dim; k++) {
-      // Vertical
-      ctx.moveTo(gx + cellSpan * k, gy + 3);
-      ctx.lineTo(gx + cellSpan * k, gy + gridSpan - 3);
-      // Horizontal
-      ctx.moveTo(gx + 3, gy + cellSpan * k);
-      ctx.lineTo(gx + gridSpan - 3, gy + cellSpan * k);
+
+    if (!isHex) {
+      ctx.strokeStyle = isActive ? cg.get('border', 0.72) : cg.get('border', 0.35);
+      ctx.lineWidth = gridLineWidth;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      for (let k = 1; k < dim; k++) {
+        // Vertical
+        ctx.moveTo(gx + cellSpan * k, gy + 3);
+        ctx.lineTo(gx + cellSpan * k, gy + gridSpan - 3);
+        // Horizontal
+        ctx.moveTo(gx + 3, gy + cellSpan * k);
+        ctx.lineTo(gx + gridSpan - 3, gy + cellSpan * k);
+      }
+      ctx.stroke();
     }
-    ctx.stroke();
 
-    // Piece stroke width scales cleanly with both board count and cell depth
+    const getCellPos = (idx) => {
+      const cr = Math.floor(idx / dim);
+      const cc = idx % dim;
+      if (isHex) {
+        return getHexCellCenter(hexMetrics, cc, cr);
+      }
+      return {
+        x: gx + (cc + 0.5) * cellSpan,
+        y: gy + (cr + 0.5) * cellSpan,
+      };
+    };
+
+    // Piece stroke width scales cleanly with both board count, cell depth, and geometry
     const baseMarkWidth = cols === 4 ? 3 : cols === 3 ? 4 : cols === 2 ? 5 : 9;
-    const markWidth = Math.max(1.8, baseMarkWidth * (3 / dim));
+    const markWidth = Math.max(1.6, baseMarkWidth * (3 / dim) * (isHex ? 0.84 : 1));
+    const markSpan = isHex ? hexMetrics.hexR * 1.44 : cellSpan;
 
-    // Cells: hover highlight, keyboard hints on 3x3 active board, X and O marks
+    // Cells: hex frames, hover highlight, keyboard hints on 3x3 active board, X and O marks
     const totalCells = dim * dim;
     for (let c = 0; c < totalCells; c++) {
       const cr = Math.floor(c / dim);
       const cc = c % dim;
-      const cx = gx + (cc + 0.5) * cellSpan;
-      const cy = gy + (cr + 0.5) * cellSpan;
+      const { x: cx, y: cy } = getCellPos(c);
       const val = board.cells[c];
+
+      if (isHex) {
+        hexPath(ctx, cx, cy, hexMetrics.hexR * 0.94);
+        ctx.fillStyle = cg.get('canvas', isActive ? 0.24 : 0.14);
+        ctx.fill();
+        ctx.strokeStyle = isActive ? cg.get('border', 0.72) : cg.get('border', 0.38);
+        ctx.lineWidth = Math.max(1, gridLineWidth * 0.78);
+        ctx.stroke();
+      }
 
       // Hover highlight on eligible/active board's empty cells
       if (
@@ -240,16 +279,20 @@ export class GameRenderer {
         game.hoverBoardIndex === board.index &&
         game.hoverCellIndex === c
       ) {
-        roundRectPath(
-          ctx,
-          gx + cc * cellSpan + 2,
-          gy + cr * cellSpan + 2,
-          cellSpan - 4,
-          cellSpan - 4,
-          Math.min(6, cellSpan * 0.18)
-        );
+        if (isHex) {
+          hexPath(ctx, cx, cy, hexMetrics.hexR * 0.9);
+        } else {
+          roundRectPath(
+            ctx,
+            gx + cc * cellSpan + 2,
+            gy + cr * cellSpan + 2,
+            cellSpan - 4,
+            cellSpan - 4,
+            Math.min(6, cellSpan * 0.18)
+          );
+        }
         const hoverToken = game.isTwoPlayer && game.currentTurn === 2 ? 'aiO' : 'brand';
-        ctx.fillStyle = cg.get(hoverToken, 0.24);
+        ctx.fillStyle = cg.get(hoverToken, isHex ? 0.28 : 0.24);
         ctx.fill();
       }
 
@@ -271,7 +314,7 @@ export class GameRenderer {
 
       if (val === 1) {
         const anim = board.cellAnims[c];
-        const markR = cellSpan * 0.28 * (0.4 + 0.6 * anim);
+        const markR = markSpan * 0.28 * (0.4 + 0.6 * anim);
         const isAutoCell = board.lastWasAuto && board.lastPlayerCell === c;
         ctx.strokeStyle = isAutoCell
           ? cg.get('danger')
@@ -288,13 +331,18 @@ export class GameRenderer {
         ctx.stroke();
       } else if (val === 2) {
         const anim = board.cellAnims[c];
-        const markR = cellSpan * 0.29 * (0.4 + 0.6 * anim);
+        const markR = markSpan * 0.29 * (0.4 + 0.6 * anim);
         const isFreshMole = !game.isTwoPlayer && isActive && board.lastAiCell === c;
         if (isFreshMole) {
-          ctx.fillStyle = cg.get('mole', 0.2);
-          ctx.beginPath();
-          ctx.arc(cx, cy, cellSpan * 0.4, 0, Math.PI * 2);
-          ctx.fill();
+          ctx.fillStyle = cg.get('mole', 0.22);
+          if (isHex) {
+            hexPath(ctx, cx, cy, hexMetrics.hexR * 0.88);
+            ctx.fill();
+          } else {
+            ctx.beginPath();
+            ctx.arc(cx, cy, cellSpan * 0.4, 0, Math.PI * 2);
+            ctx.fill();
+          }
         }
         ctx.strokeStyle = switchToken
           ? cg.get(switchToken)
@@ -309,20 +357,16 @@ export class GameRenderer {
       }
     }
 
-    // Winning strike-through line if AI or Player won (works for any dim)
+    // Winning strike-through line if AI or Player won (works for any dim & geometry)
     if (board.winLine && board.winLine.length >= 2) {
-      const a = board.winLine[0];
-      const c = board.winLine[board.winLine.length - 1];
-      const ar = Math.floor(a / dim);
-      const ac = a % dim;
-      const cr = Math.floor(c / dim);
-      const cc = c % dim;
+      const startPt = getCellPos(board.winLine[0]);
+      const endPt = getCellPos(board.winLine[board.winLine.length - 1]);
       ctx.strokeStyle = board.status === 'ai_win' ? cg.get('danger') : cg.get('success');
       ctx.lineWidth = Math.max(2.5, (cols === 4 ? 4 : cols === 1 ? 10 : 6) * (3 / dim));
       ctx.lineCap = 'round';
       ctx.beginPath();
-      ctx.moveTo(gx + (ac + 0.5) * cellSpan, gy + (ar + 0.5) * cellSpan);
-      ctx.lineTo(gx + (cc + 0.5) * cellSpan, gy + (cr + 0.5) * cellSpan);
+      ctx.moveTo(startPt.x, startPt.y);
+      ctx.lineTo(endPt.x, endPt.y);
       ctx.stroke();
     }
 

@@ -574,4 +574,62 @@ test.describe('Tic-Tac-Mole E2E Suite', () => {
     expect(consoleErrors).toEqual([]);
     expect(failedResponses).toEqual([]);
   });
+
+  test('Hex geometry toggle works across modes, persists via ?geo=hex and ?hex=1, and renders hex boards cleanly', async ({
+    page,
+  }) => {
+    const { pageErrors, consoleErrors, failedResponses } = attachErrorTrackers(page);
+    await page.goto('/');
+
+    // Toggle Board Geometry to Hex
+    await page.locator('[data-board-geo="hex"]').click();
+    await expect(page.locator('[data-board-geo="hex"]')).toHaveClass(/active/);
+    await expect(page.locator('#pill-grid')).toContainText('HEX');
+    expect(page.url()).toContain('geo=hex');
+
+    // Start Signature 4-board Hex match and play via canvas click on a hex cell center
+    await page.locator('[data-grid="4"]').click();
+    await page.locator('#btn-primary').click();
+    await expect(page.locator('#game-overlay')).toBeHidden();
+    await page.waitForFunction(() => window.__ticTacMole.game.activeBoardIndex >= 0);
+
+    const clickResult = await page.evaluate(() => {
+      const g = window.__ticTacMole.game;
+      const bIdx = g.activeBoardIndex;
+      const b = g.boards[bIdx];
+      const emptyIdx = b.cells.findIndex((c) => c === 0);
+      const pt = g.getCellCenter(bIdx, emptyIdx);
+      const hit = g.hitTest(pt.x, pt.y);
+      const ok = g.handlePlayerMove(hit.boardIndex, hit.cellIndex);
+      window.__ticTacMole.renderer.render(g);
+      return {
+        isHex: g.isHex,
+        boardGeo: b.geometry,
+        hitMatch: hit.boardIndex === bIdx && hit.cellIndex === emptyIdx,
+        ok,
+        movesPlayed: g.movesPlayed,
+      };
+    });
+    expect(clickResult.isHex).toBe(true);
+    expect(clickResult.boardGeo).toBe('hex');
+    expect(clickResult.hitMatch).toBe(true);
+    expect(clickResult.ok).toBe(true);
+    expect(clickResult.movesPlayed).toBe(1);
+
+    // Direct deep link via ?hex=1&classic=1&autostart=1
+    await page.goto('/?hex=1&classic=1&autostart=1');
+    await expect(page.locator('#game-overlay')).toBeHidden();
+    const aliasCheck = await page.evaluate(() => ({
+      isHex: window.__ticTacMole.game.isHex,
+      classicMode: window.__ticTacMole.game.classicMode,
+      boardGeo: window.__ticTacMole.game.boards[0]?.geometry,
+    }));
+    expect(aliasCheck.isHex).toBe(true);
+    expect(aliasCheck.classicMode).toBe(true);
+    expect(aliasCheck.boardGeo).toBe('hex');
+
+    expect(pageErrors).toEqual([]);
+    expect(consoleErrors).toEqual([]);
+    expect(failedResponses).toEqual([]);
+  });
 });

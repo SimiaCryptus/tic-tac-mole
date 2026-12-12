@@ -24,6 +24,61 @@ export const WORLD_SIZE = 800;
 export const BOARD_DIMS = [3, 4, 5];
 export const DEFAULT_BOARD_DIM = 3;
 
+export const BOARD_GEOMETRIES = {
+  square: { id: 'square', label: 'Square' },
+  hex: { id: 'hex', label: 'Hex' },
+};
+export const DEFAULT_BOARD_GEOMETRY = 'square';
+
+const SQRT3 = Math.sqrt(3);
+
+/**
+ * Compute pointy-top axial hex rhombus layout metrics centered inside a board card.
+ * Shared by both GameState (hitTest / getCellCenter) and GameRenderer.
+ */
+export function getHexBoardMetrics(bx, by, size, dim = 3) {
+  const innerPad = size * 0.08;
+  const gridSpan = size - innerPad * 2;
+  const widthUnits = SQRT3 * (1.5 * dim - 0.5);
+  const heightUnits = 1.5 * dim + 0.5;
+  const hexR = Math.min(gridSpan / widthUnits, gridSpan / heightUnits);
+  const usedW = hexR * widthUnits;
+  const usedH = hexR * heightUnits;
+  const originX = bx + (size - usedW) * 0.5 + SQRT3 * 0.5 * hexR;
+  const originY = by + (size - usedH) * 0.5 + hexR;
+  return { hexR, originX, originY, usedW, usedH };
+}
+
+export function getHexCellCenter(metrics, q, r) {
+  return {
+    x: metrics.originX + SQRT3 * metrics.hexR * (q + r * 0.5),
+    y: metrics.originY + 1.5 * metrics.hexR * r,
+  };
+}
+
+function hitTestHexCell(metrics, wx, wy, dim) {
+  const lx = wx - metrics.originX;
+  const ly = wy - metrics.originY;
+  const rf = ly / (1.5 * metrics.hexR);
+  const qf = lx / (SQRT3 * metrics.hexR) - rf * 0.5;
+  const sf = -qf - rf;
+  let q = Math.round(qf);
+  let r = Math.round(rf);
+  const s = Math.round(sf);
+  const qDiff = Math.abs(q - qf);
+  const rDiff = Math.abs(r - rf);
+  const sDiff = Math.abs(s - sf);
+  if (qDiff > rDiff && qDiff > sDiff) {
+    q = -r - s;
+  } else if (rDiff > sDiff) {
+    r = -q - s;
+  }
+  if (q >= 0 && q < dim && r >= 0 && r < dim) {
+    return r * dim + q;
+  }
+  return -1;
+}
+
 export const GAME_MODES = {
   signature: { id: 'signature', label: 'Signature' },
   ffa: { id: 'ffa', label: 'Free-for-All' },
@@ -80,13 +135,14 @@ export function getClockConfig(seconds, minRatio = 0.62) {
   };
 }
 
-function createBoard(index, cols, dim = 3) {
+function createBoard(index, cols, dim = 3, geometry = DEFAULT_BOARD_GEOMETRY) {
   const total = dim * dim;
   return {
     index,
     row: Math.floor(index / cols),
     col: index % cols,
     dim,
+    geometry: geometry === 'hex' ? 'hex' : 'square',
     cells: new Array(total).fill(0),
     cellGlyphs: new Array(total).fill(null),
     cellColors: new Array(total).fill(null),
@@ -137,6 +193,7 @@ export class GameState {
     this.signatureGridSize = 9;
     this.gridSize = 9;
     this.boardDim = DEFAULT_BOARD_DIM; // 3 | 4 | 5
+    this.boardGeometry = DEFAULT_BOARD_GEOMETRY; // 'square' | 'hex'
     this.turnSeconds = DEFAULT_TURN_SECONDS;
     this.glyphMode = 'classic'; // 'classic' | 'random'
     this.aiMistakeProb = 0; // 0..1 (configurable AI mistake probability)
@@ -196,6 +253,10 @@ export class GameState {
     return this.boardDim * this.boardDim;
   }
 
+  get isHex() {
+    return this.boardGeometry === 'hex';
+  }
+
   get highScore() {
     return this.classicMode ? this.classicHighScore : this.signatureHighScore;
   }
@@ -236,13 +297,15 @@ export class GameState {
 
   get gridConfig() {
     const base = GRID_MODES[this.gridSize] || GRID_MODES[9];
+    const hexTag = this.isHex ? 'Hex ' : '';
     if (this.classicMode) {
       return {
         ...base,
-        label: `Classic · ${this.boardDim}×${this.boardDim}`,
+        label: `Classic · ${hexTag}${this.boardDim}×${this.boardDim}`,
       };
     }
-    const dimTag = this.boardDim > 3 ? ` (${this.boardDim}×${this.boardDim})` : '';
+    const dimTag =
+      this.boardDim > 3 || this.isHex ? ` (${hexTag}${this.boardDim}×${this.boardDim})` : '';
     const modePrefix = this.isFreeForAll ? 'FFA · ' : '';
     return {
       ...base,
@@ -342,6 +405,15 @@ export class GameState {
     const num = Number(dim);
     if (!BOARD_DIMS.includes(num)) return;
     this.boardDim = num;
+    if (this.phase === 'title' || this.phase === 'matchOver') {
+      this._initPreviewGrid();
+    }
+    this.onStateChange(this);
+  }
+
+  setBoardGeometry(geo) {
+    if (!BOARD_GEOMETRIES[geo]) return;
+    this.boardGeometry = geo;
     if (this.phase === 'title' || this.phase === 'matchOver') {
       this._initPreviewGrid();
     }
@@ -455,7 +527,7 @@ export class GameState {
   _pickSwitcharooColor(board, cellIndex, side, rng = this.moleRng) {
     if (!this.colorSwitcharoo) return null;
     const otherSide = side === 1 ? 2 : 1;
-    const lines = getWinLines(board.dim);
+    const lines = getWinLines(board.dim, board.geometry);
     const deceptiveColors = [];
     for (let i = 0; i < lines.length; i++) {
       const line = lines[i];
@@ -510,11 +582,12 @@ export class GameState {
   _initPreviewGrid(seed = null) {
     const cols = this.cols;
     const dim = this.boardDim;
+    const geo = this.boardGeometry;
     const total = dim * dim;
     const rng = seed != null ? createSeededRng(deriveSubSeed(seed, 'boards')) : Math.random;
     this.boards = [];
     for (let i = 0; i < this.gridSize; i++) {
-      const b = createBoard(i, cols, dim);
+      const b = createBoard(i, cols, dim, geo);
       if (!this.classicMode && this.randomInit) {
         const cell = Math.floor(rng() * total);
         b.cells[cell] = 1;
@@ -595,7 +668,7 @@ export class GameState {
 
     if (this.classicMode) {
       // Classic Mode: single empty N×N board, player (X) moves first
-      const b = createBoard(0, 1, dim);
+      const b = createBoard(0, 1, dim, this.boardGeometry);
       this.boards.push(b);
       this.audio.sfx.playOpeningPing({ index: 0, colNorm: 0.5 });
       this.phase = 'playing';
@@ -608,7 +681,7 @@ export class GameState {
 
     // Signature Mode & Free-for-All: create parallel N×N boards
     for (let i = 0; i < this.gridSize; i++) {
-      const b = createBoard(i, cols, dim);
+      const b = createBoard(i, cols, dim, this.boardGeometry);
       if (this.randomInit) {
         const firstCell = Math.floor(this.boardRng() * total);
         b.cells[firstCell] = 1;
@@ -690,13 +763,21 @@ export class GameState {
   }
 
   getCellCenter(boardIndex, cellIndex) {
-    const dim = this.boardDim;
+    const board = this.boards[boardIndex];
+    const dim = board?.dim || this.boardDim;
+    const geo = board?.geometry || this.boardGeometry;
     const b = this.getBoardCenter(boardIndex);
+    const cr = Math.floor(cellIndex / dim);
+    const cc = cellIndex % dim;
+    if (geo === 'hex') {
+      const bx = b.x - b.size * 0.5;
+      const by = b.y - b.size * 0.5;
+      const metrics = getHexBoardMetrics(bx, by, b.size, dim);
+      return getHexCellCenter(metrics, cc, cr);
+    }
     const innerPad = b.size * 0.11;
     const gridSpan = b.size - innerPad * 2;
     const cellSpan = gridSpan / dim;
-    const cr = Math.floor(cellIndex / dim);
-    const cc = cellIndex % dim;
     return {
       x: b.x - b.size * 0.5 + innerPad + (cc + 0.5) * cellSpan,
       y: b.y - b.size * 0.5 + innerPad + (cr + 0.5) * cellSpan,
@@ -708,7 +789,6 @@ export class GameState {
    */
   hitTest(wx, wy) {
     const cols = this.cols;
-    const dim = this.boardDim;
     const pad = cols === 1 ? 48 : 28;
     const gap = cols === 4 ? 14 : cols === 3 ? 18 : cols === 2 ? 24 : 0;
     const size = (WORLD_SIZE - pad * 2 - gap * (cols - 1)) / cols;
@@ -719,6 +799,13 @@ export class GameState {
       const bx = pad + col * (size + gap);
       const by = pad + row * (size + gap);
       if (wx >= bx && wx <= bx + size && wy >= by && wy <= by + size) {
+        const board = this.boards[i];
+        const dim = board?.dim || this.boardDim;
+        const geo = board?.geometry || this.boardGeometry;
+        if (geo === 'hex') {
+          const metrics = getHexBoardMetrics(bx, by, size, dim);
+          return { boardIndex: i, cellIndex: hitTestHexCell(metrics, wx, wy, dim) };
+        }
         const innerPad = size * 0.11;
         const gridSpan = size - innerPad * 2;
         const rx = wx - (bx + innerPad);
@@ -829,7 +916,7 @@ export class GameState {
       for (let i = 0; i < work.length; i++) {
         if (work[i] !== 0) continue;
         work[i] = 2;
-        if (checkWinner(work, b.dim).winner === 2) return b;
+        if (checkWinner(work, b.dim, b.geometry).winner === 2) return b;
         work[i] = 0;
       }
     }
@@ -839,7 +926,7 @@ export class GameState {
       for (let i = 0; i < work.length; i++) {
         if (work[i] !== 0) continue;
         work[i] = 1;
-        if (checkWinner(work, b.dim).winner === 1) return b;
+        if (checkWinner(work, b.dim, b.geometry).winner === 1) return b;
         work[i] = 0;
       }
     }
@@ -883,6 +970,7 @@ export class GameState {
       mistakeProb,
       rng: this.moleRng,
       dim: chosen.dim,
+      geometry: chosen.geometry,
     });
 
     if (aiCell < 0) {
@@ -908,7 +996,7 @@ export class GameState {
     this.effects.spawnBurst(cellPos.x, cellPos.y, this.colorGraph.get('aiO'), 10);
 
     // Check if AI's move ended this board immediately
-    const res = checkWinner(chosen.cells, chosen.dim);
+    const res = checkWinner(chosen.cells, chosen.dim, chosen.geometry);
     if (res.winner !== null) {
       const outcome = res.winner === 2 ? 'ai_win' : res.winner === 1 ? 'player_win' : 'draw';
       this._resolveBoard(chosen, outcome, res.line);
@@ -937,7 +1025,7 @@ export class GameState {
       !this.classicMode &&
       (madeMistake || createsForcedWin) &&
       !chosen.winnable &&
-      (createsForcedWin || isPlayerForcedWin(chosen.cells, chosen.dim))
+      (createsForcedWin || isPlayerForcedWin(chosen.cells, chosen.dim, chosen.geometry))
     ) {
       chosen.winnable = true;
       this.effects.spawnCallout(
@@ -985,7 +1073,7 @@ export class GameState {
     const actingPlayer = this.isFreeForAll ? this.currentTurn : 1;
     const evaluation =
       actingPlayer === 1 && !this.isTwoPlayer
-        ? evaluatePlayerMove(board.cells, cellIndex, board.dim)
+        ? evaluatePlayerMove(board.cells, cellIndex, board.dim, board.geometry)
         : { isOptimal: true, bestMoves: [cellIndex], bestVal: 0, chosenVal: 0 };
 
     const speedRatio = isAuto
@@ -1115,7 +1203,7 @@ export class GameState {
     this.audio.sfx.stopTimerHum();
 
     // Check if board resolved
-    const res = checkWinner(board.cells, board.dim);
+    const res = checkWinner(board.cells, board.dim, board.geometry);
     if (res.winner !== null) {
       const outcome = res.winner === 1 ? 'player_win' : res.winner === 2 ? 'ai_win' : 'draw';
       this._resolveBoard(board, outcome, res.line);

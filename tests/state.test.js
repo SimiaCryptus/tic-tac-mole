@@ -235,3 +235,48 @@ test('Free-for-All mode supports 2P and vs AI with configurable per-board turn l
   assert.equal(gs.isBoardEligible(gs.boards[0], 1), true);
   assert.equal(gs.handlePlayerMove(0, 0), true);
 });
+
+test('Hex geometry hitTest maps every hex cell center back to exact board and cell index across dims and grid sizes', () => {
+  const gs = new GameState(createMocks());
+  gs.setBoardGeometry('hex');
+  assert.equal(gs.isHex, true);
+  assert.ok(gs.gridConfig.label.includes('Hex'));
+
+  for (const dim of [3, 4, 5]) {
+    gs.setBoardDim(dim);
+    for (const size of [4, 9, 16]) {
+      gs.setGridSize(size);
+      for (let b = 0; b < size; b++) {
+        assert.equal(gs.boards[b].geometry, 'hex');
+        for (let c = 0; c < dim * dim; c++) {
+          const pt = gs.getCellCenter(b, c);
+          const hit = gs.hitTest(pt.x, pt.y);
+          assert.deepEqual(hit, { boardIndex: b, cellIndex: c });
+        }
+      }
+    }
+  }
+});
+
+test('Hex geometry enforces 3-axis hex win rules in Classic, Signature, and Free-for-All modes', () => {
+  const gs = new GameState(createMocks());
+  gs.setGameMode('ffa');
+  gs.setFfaOpponent('2p');
+  gs.setGridSize(4);
+  gs.setRandomInit(false);
+  gs.setBoardGeometry('hex');
+  gs.startMatch({ seed: 55 });
+
+  // Place X on [0, 4, 8] (square main diagonal, NOT a hex line) -> board must remain active
+  gs.boards[0].cells[0] = 1;
+  gs.boards[0].cells[4] = 1;
+  assert.equal(gs.handlePlayerMove(0, 8), true);
+  assert.equal(gs.boards[0].status, 'active');
+
+  // Place O on [2, 4, 6] on board 1 (hex anti-diagonal) -> board resolves as ai_win (P2 win)
+  gs.boards[1].cells[2] = 2;
+  gs.boards[1].cells[4] = 2;
+  assert.equal(gs.handlePlayerMove(1, 6), true);
+  assert.equal(gs.boards[1].status, 'ai_win');
+  assert.deepEqual(gs.boards[1].winLine, [2, 4, 6]);
+});

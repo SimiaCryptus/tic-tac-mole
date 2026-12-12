@@ -205,6 +205,10 @@ const urlSettings = createUrlSettings({
       },
       serialize: (v) => String(v),
     },
+    geo: {
+      default: 'square',
+      parse: parsers.enumOf(['square', 'hex'], 'square'),
+    },
     clock: {
       default: DEFAULT_TURN_SECONDS,
       parse: (raw) => {
@@ -256,6 +260,9 @@ function readUrlWithAliases() {
     cfg.classic = true;
     cfg.mode = 'classic';
   }
+  if (!rawParams.has('geo') && parsers.bool(rawParams.get('hex'))) {
+    cfg.geo = 'hex';
+  }
   return cfg;
 }
 
@@ -276,6 +283,7 @@ function persistUrlSettings() {
     timed: game.classicMode ? game.classicTimed : false,
     grid: game.signatureGridSize !== preset.gridSize ? game.signatureGridSize : 9,
     dim: game.boardDim !== preset.boardDim ? game.boardDim : 3,
+    geo: game.boardGeometry,
     clock:
       Math.abs(game.turnSeconds - preset.turnSeconds) >= 0.05
         ? game.turnSeconds
@@ -335,6 +343,7 @@ function applyUrlSettings(cfg, { fromNavigation = false } = {}) {
   }
   if (rawParams.has('grid')) game.setGridSize(cfg.grid);
   if (rawParams.has('dim')) game.setBoardDim(cfg.dim);
+  game.setBoardGeometry(cfg.geo);
   if (rawParams.has('diff')) game.setClassicDifficulty(cfg.diff);
   game.setClassicTimed(cfg.timed);
   game.setFfaOpponent(cfg.ffaOp);
@@ -391,6 +400,13 @@ for (const btn of document.querySelectorAll('[data-ffa-timed]')) {
 for (const btn of document.querySelectorAll('[data-board-dim]')) {
   btn.addEventListener('click', () => {
     game.setBoardDim(Number(btn.dataset.boardDim));
+    persistUrlSettings();
+  });
+}
+
+for (const btn of document.querySelectorAll('[data-board-geo]')) {
+  btn.addEventListener('click', () => {
+    game.setBoardGeometry(btn.dataset.boardGeo);
     persistUrlSettings();
   });
 }
@@ -532,13 +548,14 @@ function syncOverlay(state = game) {
   configAiMistake.hidden = state.classicMode || state.isTwoPlayer;
   configRandomInit.hidden = state.classicMode;
 
+  const geoLabel = state.isHex ? 'hex ' : '';
   if (state.classicMode) {
-    modeHint.textContent = `Single ${state.boardDim}×${state.boardDim} board · Classic Tic-Tac-Toe vs AI`;
+    modeHint.textContent = `Single ${geoLabel}${state.boardDim}×${state.boardDim} board · Classic Tic-Tac-Toe vs AI`;
   } else if (state.isFreeForAll) {
     const lockNote = state.boardTurnLock ? 'per-board turns locked' : 'any board any turn';
-    modeHint.textContent = `${state.isTwoPlayer ? '2 Players' : 'vs AI'} · pick any eligible board & cell (${lockNote})`;
+    modeHint.textContent = `${state.isTwoPlayer ? '2 Players' : 'vs AI'} · pick any eligible ${geoLabel}board & cell (${lockNote})`;
   } else {
-    modeHint.textContent = `4–16 parallel timed ${state.boardDim}×${state.boardDim} boards vs AI`;
+    modeHint.textContent = `4–16 parallel timed ${geoLabel}${state.boardDim}×${state.boardDim} boards vs AI`;
   }
 
   for (const b of document.querySelectorAll('[data-mode]')) {
@@ -555,6 +572,9 @@ function syncOverlay(state = game) {
   }
   for (const b of document.querySelectorAll('[data-board-dim]')) {
     b.classList.toggle('active', Number(b.dataset.boardDim) === state.boardDim);
+  }
+  for (const b of document.querySelectorAll('[data-board-geo]')) {
+    b.classList.toggle('active', b.dataset.boardGeo === state.boardGeometry);
   }
   for (const b of document.querySelectorAll('[data-classic-diff]')) {
     b.classList.toggle('active', b.dataset.classicDiff === state.classicDifficulty);
@@ -635,15 +655,17 @@ function syncOverlay(state = game) {
 
   if (phase === 'title') {
     overlayTitle.textContent = 'Tic-Tac-Mole';
+    const hexTag = state.isHex ? 'hex ' : '';
     if (state.classicMode) {
-      overlaySubtitle.textContent = `Play single-board ${state.boardDim}×${state.boardDim} Tic-Tac-Toe against Easy, Normal, or Unbeatable AI — relaxed or timed.`;
+      overlaySubtitle.textContent = `Play single-board ${hexTag}${state.boardDim}×${state.boardDim} Tic-Tac-Toe against Easy, Normal, or Unbeatable AI — relaxed or timed.`;
     } else if (state.isFreeForAll) {
       overlaySubtitle.textContent = state.isTwoPlayer
-        ? 'Local 2-Player Free-for-All: alternate turns placing pieces on any eligible board and cell!'
-        : 'Free-for-All vs AI: choose any eligible board and cell each turn — outmaneuver the AI across all boards!';
+        ? `Local 2-Player Free-for-All: alternate turns placing pieces on any eligible ${hexTag}board and cell!`
+        : `Free-for-All vs AI: choose any eligible ${hexTag}board and cell each turn — outmaneuver the AI across all boards!`;
     } else {
-      overlaySubtitle.textContent =
-        'Defend parallel Tic-Tac-Toe boards against the AI before the clock expires — or an auto-move fires!';
+      overlaySubtitle.textContent = state.isHex
+        ? 'Defend parallel hexagonal Tic-Tac-Toe boards along all 3 hex axes before the clock expires!'
+        : 'Defend parallel Tic-Tac-Toe boards against the AI before the clock expires — or an auto-move fires!';
     }
     overlayConfig.hidden = false;
     overlayMeta.textContent = 'Click cell or press 1–9 / QWE·ASD·ZXC  •  Pause: Esc/P  •  Help: ?';
@@ -679,7 +701,8 @@ function syncOverlay(state = game) {
     } else if (state.classicMode) {
       overlayTitle.textContent =
         state.boardsWon > 0 ? 'You Win!' : state.boardsHeld > 0 ? 'Draw!' : 'AI Wins';
-      overlaySubtitle.textContent = `Classic ${state.boardDim}×${state.boardDim} (${state.classicDifficultyConfig.label} AI) · Score ${state.score.toLocaleString()}`;
+      const hexTag = state.isHex ? 'Hex ' : '';
+      overlaySubtitle.textContent = `Classic ${hexTag}${state.boardDim}×${state.boardDim} (${state.classicDifficultyConfig.label} AI) · Score ${state.score.toLocaleString()}`;
     } else {
       overlayTitle.textContent = perfect ? 'Perfect Hold!' : 'Match Complete';
       const missedNote = state.missedWins > 0 ? ` · Missed Wins ${state.missedWins}` : '';

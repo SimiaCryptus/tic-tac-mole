@@ -195,12 +195,23 @@
                   <button type="button" class="seg-btn" data-grid="16">16 (4×4)</button>
                 </div>
               </div>
-              <div class="config-group">
-                <span class="config-label">Cell Depth</span>
-                <div class="seg-row" role="group" aria-label="Cell Depth">
-                  <button type="button" class="seg-btn active" data-board-dim="3">3×3</button>
-                  <button type="button" class="seg-btn" data-board-dim="4">4×4</button>
-                  <button type="button" class="seg-btn" data-board-dim="5">5×5</button>
+              <div class="config-pair">
+                <div class="config-group">
+                  <span class="config-label">Board Geometry</span>
+                  <div class="seg-row" role="group" aria-label="Board Geometry">
+                    <button type="button" class="seg-btn active" data-board-geo="square">
+                      Square
+                    </button>
+                    <button type="button" class="seg-btn" data-board-geo="hex">Hex</button>
+                  </div>
+                </div>
+                <div class="config-group">
+                  <span class="config-label">Cell Depth</span>
+                  <div class="seg-row" role="group" aria-label="Cell Depth">
+                    <button type="button" class="seg-btn active" data-board-dim="3">3×3</button>
+                    <button type="button" class="seg-btn" data-board-dim="4">4×4</button>
+                    <button type="button" class="seg-btn" data-board-dim="5">5×5</button>
+                  </div>
                 </div>
               </div>
               <div id="config-classic-diff" class="config-group" hidden>
@@ -353,6 +364,9 @@
           <br />
           <strong>Classic Mode:</strong> Single-board Tic-Tac-Toe vs Easy, Normal, or Unbeatable AI
           with an optional relaxed clock.
+          <br />
+          <strong>Hex Geometry:</strong> Switch any mode to hexagonal-cell boards where you race to
+          line up N marks along any of the 3 hex axes.
         </p>
         <dl class="shortcut-list">
           <div class="shortcut-row">

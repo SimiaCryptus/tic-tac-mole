@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   WIN_LINES,
+  HEX_WIN_LINES,
   getWinLines,
   checkWinner,
   minimax,
@@ -138,4 +139,58 @@ test('pickAiMoveWithResult with mistakeProb=1.0 makes a suboptimal mistake creat
   const after = cells.slice();
   after[res.cell] = 2;
   assert.equal(isPlayerForcedWin(after, 3), true);
+});
+
+test('hex geometry win lines cover 3 hex axes (7 lines for 3x3, 9 for 4x4, 11 for 5x5) and exclude non-collinear main diagonal', () => {
+  assert.equal(HEX_WIN_LINES.length, 7);
+  assert.equal(getWinLines(4, 'hex').length, 9);
+  assert.equal(getWinLines(5, 'hex').length, 11);
+
+  // [0, 4, 8] is NOT a collinear line in an axial hex rhombus
+  const nonHexDiag = [1, 0, 0, 0, 1, 0, 0, 0, 1];
+  assert.equal(checkWinner(nonHexDiag, 3, 'square').winner, 1);
+  assert.equal(checkWinner(nonHexDiag, 3, 'hex').winner, null);
+
+  // [2, 4, 6] IS the collinear hex anti-diagonal (q + r = 2)
+  const hexDiag = [0, 0, 1, 0, 1, 0, 1, 0, 0];
+  assert.deepEqual(checkWinner(hexDiag, 3, 'hex'), { winner: 1, line: [2, 4, 6] });
+});
+
+test('perfect hex AI (O) never loses from any opening X cell on 3x3 hex rhombus', () => {
+  const rng = createSeededRng(77);
+  assert.equal(minimax(Array(9).fill(0), 1, 'hex'), 0);
+  assert.equal(minimax(Array(9).fill(0), 2, 'hex'), 0);
+
+  for (let opening = 0; opening < 9; opening++) {
+    const cells = Array(9).fill(0);
+    cells[opening] = 1;
+    let turn = 2;
+    while (checkWinner(cells, 3, 'hex').winner === null) {
+      if (turn === 2) {
+        const move = pickPerfectAiMove(cells, rng, 3, 'hex');
+        assert.ok(move >= 0 && cells[move] === 0);
+        cells[move] = 2;
+        turn = 1;
+      } else {
+        const empties = cells.map((v, i) => (v === 0 ? i : -1)).filter((i) => i >= 0);
+        const evalRes = evaluatePlayerMove(cells, empties[0], 3, 'hex');
+        const best = evalRes.bestMoves[0];
+        cells[best] = 1;
+        turn = 2;
+      }
+    }
+    const { winner } = checkWinner(cells, 3, 'hex');
+    assert.notEqual(winner, 1, `Perfect hex AI lost from opening cell ${opening}`);
+  }
+});
+
+test('hex AI blocks immediate 4-in-a-row along hex anti-diagonal on 4x4 board', () => {
+  const board4 = Array(16).fill(0);
+  // Anti-diagonal q + r = 3: cells 3, 6, 9, 12
+  board4[3] = 1;
+  board4[6] = 1;
+  board4[9] = 1;
+  assert.equal(checkWinner(board4, 4, 'hex').winner, null);
+  const block = pickPerfectAiMove(board4, createSeededRng(9), 4, 'hex');
+  assert.equal(block, 12);
 });
