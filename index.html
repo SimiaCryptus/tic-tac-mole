@@ -125,11 +125,21 @@
                     id="btn-mode-signature"
                     type="button"
                     class="seg-btn active"
+                    data-mode="signature"
                     data-classic="false"
                   >
                     Signature
                   </button>
-                  <button id="btn-mode-classic" type="button" class="seg-btn" data-classic="true">
+                  <button id="btn-mode-ffa" type="button" class="seg-btn" data-mode="ffa">
+                    Free-for-All
+                  </button>
+                  <button
+                    id="btn-mode-classic"
+                    type="button"
+                    class="seg-btn"
+                    data-mode="classic"
+                    data-classic="true"
+                  >
                     Classic
                   </button>
                 </div>
@@ -137,12 +147,49 @@
                   4–16 parallel timed boards vs perfect AI
                 </span>
               </div>
+              <div id="config-ffa-options" class="config-pair" hidden>
+                <div class="config-group">
+                  <span class="config-label">Opponent</span>
+                  <div class="seg-row" role="group" aria-label="Free-for-All Opponent">
+                    <button type="button" class="seg-btn active" data-ffa-opponent="ai">
+                      vs AI
+                    </button>
+                    <button type="button" class="seg-btn" data-ffa-opponent="2p">2 Players</button>
+                  </div>
+                </div>
+                <div class="config-group">
+                  <span class="config-label">Board Turns</span>
+                  <div class="seg-row" role="group" aria-label="Per-Board Turn Lock">
+                    <button type="button" class="seg-btn active" data-turn-lock="true">
+                      Locked
+                    </button>
+                    <button type="button" class="seg-btn" data-turn-lock="false">Free</button>
+                  </div>
+                </div>
+              </div>
+              <div id="config-ffa-timer" class="config-group" hidden>
+                <span class="config-label">Turn Clock</span>
+                <div class="seg-row" role="group" aria-label="Free-for-All Turn Clock">
+                  <button type="button" class="seg-btn active" data-ffa-timed="false">
+                    Relaxed
+                  </button>
+                  <button type="button" class="seg-btn" data-ffa-timed="true">Timed</button>
+                </div>
+              </div>
               <div id="config-signature-grid" class="config-group">
                 <span class="config-label">Parallel Boards</span>
                 <div class="seg-row" role="group" aria-label="Grid Size">
                   <button type="button" class="seg-btn" data-grid="4">4 (2×2)</button>
                   <button type="button" class="seg-btn active" data-grid="9">9 (3×3)</button>
                   <button type="button" class="seg-btn" data-grid="16">16 (4×4)</button>
+                </div>
+              </div>
+              <div class="config-group">
+                <span class="config-label">Cell Depth</span>
+                <div class="seg-row" role="group" aria-label="Cell Depth">
+                  <button type="button" class="seg-btn active" data-board-dim="3">3×3</button>
+                  <button type="button" class="seg-btn" data-board-dim="4">4×4</button>
+                  <button type="button" class="seg-btn" data-board-dim="5">5×5</button>
                 </div>
               </div>
               <div id="config-classic-diff" class="config-group" hidden>
@@ -185,6 +232,47 @@
                     aria-valuetext="3.0s"
                   />
                   <span class="slider-end">1s</span>
+                </div>
+              </div>
+              <div id="config-ai-mistake" class="config-group">
+                <div class="config-label-row">
+                  <label class="config-label" for="mistake-slider">AI Mistake Rate</label>
+                  <span id="mistake-readout" class="mistake-readout">0% · Perfect</span>
+                </div>
+                <div class="slider-wrap">
+                  <span class="slider-end">0%</span>
+                  <input
+                    id="mistake-slider"
+                    class="clock-slider"
+                    type="range"
+                    min="0"
+                    max="50"
+                    step="5"
+                    value="0"
+                    aria-label="AI Mistake Probability (0% to 50%)"
+                    aria-valuetext="0%"
+                  />
+                  <span class="slider-end">50%</span>
+                </div>
+              </div>
+              <div class="config-pair">
+                <div id="config-random-init" class="config-group">
+                  <span class="config-label">Opening X</span>
+                  <div class="seg-row" role="group" aria-label="Random Board Initialization">
+                    <button type="button" class="seg-btn active" data-random-init="true">
+                      Random
+                    </button>
+                    <button type="button" class="seg-btn" data-random-init="false">Empty</button>
+                  </div>
+                </div>
+                <div class="config-group">
+                  <span class="config-label">Color Switcharoo</span>
+                  <div class="seg-row" role="group" aria-label="Color Switcharoo">
+                    <button type="button" class="seg-btn active" data-switcharoo="false">
+                      Off
+                    </button>
+                    <button type="button" class="seg-btn" data-switcharoo="true">On</button>
+                  </div>
                 </div>
               </div>
               <div class="config-group">
@@ -245,11 +333,15 @@
           </button>
         </div>
         <p class="help-summary">
-          <strong>Signature Mode:</strong> Defend 4, 9, or 16 parallel Tic-Tac-Toe boards against a
-          perfect AI before the speed clock expires.
+          <strong>Signature Mode:</strong> Defend 4, 9, or 16 parallel boards (3×3 to 5×5) against
+          the AI before the speed clock expires. If AI Mistake Rate is enabled, any mistake creates
+          a <strong>Winnable</strong> burden you must convert!
           <br />
-          <strong>Classic Mode:</strong> Single-board 3×3 Tic-Tac-Toe vs Easy, Normal, or Unbeatable
-          AI with an optional relaxed clock.
+          <strong>Free-for-All Mode:</strong> Play vs AI or 2 Players and pick any eligible board
+          and cell each turn (with optional per-board turn locking).
+          <br />
+          <strong>Classic Mode:</strong> Single-board Tic-Tac-Toe vs Easy, Normal, or Unbeatable AI
+          with an optional relaxed clock.
         </p>
         <dl class="shortcut-list">
           <div class="shortcut-row">

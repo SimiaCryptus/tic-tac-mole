@@ -7,6 +7,9 @@ function attachErrorTrackers(page) {
   page.route('**/js/game-bar.js', (route) =>
     route.fulfill({ status: 200, contentType: 'application/javascript', body: '' })
   );
+  page.route('**/js/multiplayer.js', (route) =>
+    route.fulfill({ status: 200, contentType: 'application/javascript', body: '' })
+  );
   page.on('pageerror', (err) => pageErrors.push(err.message));
   page.on('console', (msg) => {
     const text = msg.text();
@@ -446,5 +449,77 @@ test.describe('Tic-Tac-Mole E2E Suite', () => {
 
     expect(pageErrors).toEqual([]);
     expect(consoleErrors).toEqual([]);
+  });
+
+  test('supports cell-depth, AI mistake rate, empty init, color switcharoo, and Free-for-All mode', async ({
+    page,
+  }) => {
+    const { pageErrors, consoleErrors, failedResponses } = attachErrorTrackers(page);
+    await page.goto('/');
+
+    // Select 4x4 cell depth, empty init, color switcharoo, and 25% AI mistake rate
+    await page.locator('[data-grid="4"]').click();
+    await page.locator('[data-board-dim="4"]').click();
+    await page.locator('[data-random-init="false"]').click();
+    await page.locator('[data-switcharoo="true"]').click();
+    await page.locator('#mistake-slider').fill('25');
+
+    await expect(page.locator('#mistake-readout')).toHaveText('25% · Win Burden');
+    await expect(page.locator('#pill-ai')).toHaveText('AI MISTAKE 25%');
+    await expect(page.locator('#pill-glyph')).toContainText('SWITCHAROO');
+    expect(page.url()).toContain('dim=4');
+    expect(page.url()).toContain('init=0');
+    expect(page.url()).toContain('switcharoo=1');
+    expect(page.url()).toContain('mistake=0.25');
+
+    // Start match and verify 4x4 empty boards + switcharoo rendering
+    await page.locator('#btn-primary').click();
+    await expect(page.locator('#game-overlay')).toBeHidden();
+
+    const sigCheck = await page.evaluate(() => {
+      const g = window.__ticTacMole.game;
+      const allEmptyBefore = g.boards.every(
+        (b) => b.cells.length === 16 && b.cells.every((c) => c === 0)
+      );
+      g.update(0.4);
+      const active = g.boards[g.activeBoardIndex];
+      const aiColor = active ? active.cellColors[active.lastAiCell] : null;
+      window.__ticTacMole.renderer.render(g);
+      return { allEmptyBefore, boardDim: g.boardDim, aiColor };
+    });
+    expect(sigCheck.allEmptyBefore).toBe(true);
+    expect(sigCheck.boardDim).toBe(4);
+    expect(sigCheck.aiColor === 'playerX' || sigCheck.aiColor === 'aiO').toBe(true);
+
+    // Switch to Free-for-All 2P mode via URL and verify per-board turn locking
+    await page.goto('/?mode=ffa&ffaOp=2p&grid=4&init=0&autostart=1');
+    await expect(page.locator('#hud-classic-badge')).toHaveText('FFA · 2P');
+
+    const ffaCheck = await page.evaluate(() => {
+      const g = window.__ticTacMole.game;
+      const p1Move = g.handlePlayerMove(0, 4);
+      const p2Move = g.handlePlayerMove(1, 4);
+      const p1BlockedOn0 = g.handlePlayerMove(0, 0);
+      const p1AllowedOn2 = g.handlePlayerMove(2, 4);
+      window.__ticTacMole.renderer.render(g);
+      return {
+        isFreeForAll: g.isFreeForAll,
+        isTwoPlayer: g.isTwoPlayer,
+        p1Move,
+        p2Move,
+        p1BlockedOn0,
+        p1AllowedOn2,
+      };
+    });
+    expect(ffaCheck.isFreeForAll).toBe(true);
+    expect(ffaCheck.isTwoPlayer).toBe(true);
+    expect(ffaCheck.p1Move).toBe(true);
+    expect(ffaCheck.p2Move).toBe(true);
+    expect(ffaCheck.p1BlockedOn0).toBe(false);
+    expect(ffaCheck.p1AllowedOn2).toBe(true);
+
+    expect(pageErrors).toEqual([]);
+    expect(consoleErrors).toEqual([]);
+    expect(failedResponses).toEqual([]);
   });
 });

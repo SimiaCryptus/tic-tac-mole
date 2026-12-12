@@ -32,6 +32,8 @@ const pillAi = document.getElementById('pill-ai');
 const pillSpectrum = document.getElementById('pill-spectrum');
 const clockSlider = document.getElementById('clock-slider');
 const clockReadout = document.getElementById('clock-readout');
+const mistakeSlider = document.getElementById('mistake-slider');
+const mistakeReadout = document.getElementById('mistake-readout');
 
 // Overlays & controls
 const overlay = document.getElementById('game-overlay');
@@ -40,10 +42,14 @@ const overlaySubtitle = document.getElementById('overlay-subtitle');
 const overlayConfig = document.getElementById('overlay-config');
 const overlayMeta = document.getElementById('overlay-meta');
 const modeHint = document.getElementById('mode-hint');
+const configFfaOptions = document.getElementById('config-ffa-options');
+const configFfaTimer = document.getElementById('config-ffa-timer');
 const configSignatureGrid = document.getElementById('config-signature-grid');
 const configClassicDiff = document.getElementById('config-classic-diff');
 const configClassicTimer = document.getElementById('config-classic-timer');
 const configClock = document.getElementById('config-clock');
+const configAiMistake = document.getElementById('config-ai-mistake');
+const configRandomInit = document.getElementById('config-random-init');
 const primaryBtn = document.getElementById('btn-primary');
 const menuBtn = document.getElementById('btn-menu');
 const pauseBtn = document.getElementById('btn-pause');
@@ -147,6 +153,24 @@ const urlSettings = createUrlSettings({
       parse: parsers.bool,
       serialize: (v) => (v ? '1' : null),
     },
+    mode: {
+      default: 'signature',
+      parse: parsers.enumOf(['signature', 'ffa', 'classic'], 'signature'),
+    },
+    ffaOp: {
+      default: 'ai',
+      parse: parsers.enumOf(['ai', '2p'], 'ai'),
+    },
+    turnLock: {
+      default: true,
+      parse: (raw) => raw !== '0' && raw !== 'false',
+      serialize: (v) => (v ? null : '0'),
+    },
+    ffaTimed: {
+      default: false,
+      parse: parsers.bool,
+      serialize: (v) => (v ? '1' : null),
+    },
     diff: {
       default: 'normal',
       parse: parsers.enumOf(['easy', 'normal', 'unbeatable'], 'normal'),
@@ -164,6 +188,14 @@ const urlSettings = createUrlSettings({
       },
       serialize: (v) => String(v),
     },
+    dim: {
+      default: 3,
+      parse: (raw) => {
+        const n = Number.parseInt(raw, 10);
+        return n === 3 || n === 4 || n === 5 ? n : 3;
+      },
+      serialize: (v) => String(v),
+    },
     clock: {
       default: DEFAULT_TURN_SECONDS,
       parse: (raw) => {
@@ -173,6 +205,27 @@ const urlSettings = createUrlSettings({
       },
       serialize: (v) => Number(v).toFixed(1),
       equals: (a, b) => Math.abs(Number(a) - Number(b)) < 0.05,
+    },
+    mistake: {
+      default: 0,
+      parse: (raw) => {
+        const n = Number.parseFloat(raw);
+        if (!Number.isFinite(n)) return 0;
+        const normalized = n > 1 ? n / 100 : n;
+        return Math.max(0, Math.min(0.5, Math.round(normalized * 20) / 20));
+      },
+      serialize: (v) => (Number(v) > 0 ? Number(v).toFixed(2) : null),
+      equals: (a, b) => Math.abs(Number(a) - Number(b)) < 0.005,
+    },
+    init: {
+      default: true,
+      parse: (raw) => raw !== '0' && raw !== 'false',
+      serialize: (v) => (v ? null : '0'),
+    },
+    switcharoo: {
+      default: false,
+      parse: parsers.bool,
+      serialize: (v) => (v ? '1' : null),
     },
     glyphs: {
       default: 'classic',
@@ -190,8 +243,9 @@ const urlSettings = createUrlSettings({
 function readUrlWithAliases() {
   const cfg = urlSettings.read();
   const rawParams = new URLSearchParams(window.location.search);
-  if (!cfg.classic && rawParams.get('mode') === 'classic') {
+  if (cfg.classic || rawParams.get('mode') === 'classic') {
     cfg.classic = true;
+    cfg.mode = 'classic';
   }
   return cfg;
 }
@@ -199,10 +253,18 @@ function readUrlWithAliases() {
 function persistUrlSettings() {
   urlSettings.write({
     classic: game.classicMode,
+    mode: game.isFreeForAll ? 'ffa' : 'signature',
+    ffaOp: game.isFreeForAll ? game.ffaOpponent : 'ai',
+    turnLock: game.isFreeForAll ? game.boardTurnLock : true,
+    ffaTimed: game.isFreeForAll ? game.ffaTimed : false,
     diff: game.classicMode ? game.classicDifficulty : 'normal',
     timed: game.classicMode ? game.classicTimed : false,
     grid: game.signatureGridSize,
+    dim: game.boardDim,
     clock: game.turnSeconds,
+    mistake: !game.classicMode && !game.isTwoPlayer ? game.aiMistakeProb : 0,
+    init: !game.classicMode ? game.randomInit : true,
+    switcharoo: game.colorSwitcharoo,
     glyphs: game.glyphMode,
     lockTheme: Boolean(lockThemeToggle.checked),
   });
@@ -210,9 +272,16 @@ function persistUrlSettings() {
 
 function applyUrlSettings(cfg) {
   game.setGridSize(cfg.grid);
+  game.setBoardDim(cfg.dim);
   game.setClassicDifficulty(cfg.diff);
   game.setClassicTimed(cfg.timed);
-  game.setClassicMode(cfg.classic);
+  game.setFfaOpponent(cfg.ffaOp);
+  game.setBoardTurnLock(cfg.turnLock);
+  game.setFfaTimed(cfg.ffaTimed);
+  game.setRandomInit(cfg.init);
+  game.setColorSwitcharoo(cfg.switcharoo);
+  game.setAiMistakeProb(cfg.mistake);
+  game.setGameMode(cfg.classic ? 'classic' : cfg.mode);
   game.setTurnSeconds(cfg.clock);
   game.setGlyphMode(cfg.glyphs);
   colorGraph.setLocked(cfg.lockTheme);
@@ -228,11 +297,38 @@ lockThemeToggle.addEventListener('change', (e) => {
   persistUrlSettings();
 });
 
-// Classic Mode selector buttons
-for (const btn of document.querySelectorAll('[data-classic]')) {
+// Game Mode selector buttons (Signature / Free-for-All / Classic)
+for (const btn of document.querySelectorAll('[data-mode]')) {
   btn.addEventListener('click', () => {
-    const isClassic = btn.dataset.classic === 'true';
-    game.setClassicMode(isClassic);
+    game.setGameMode(btn.dataset.mode);
+    persistUrlSettings();
+  });
+}
+
+for (const btn of document.querySelectorAll('[data-ffa-opponent]')) {
+  btn.addEventListener('click', () => {
+    game.setFfaOpponent(btn.dataset.ffaOpponent);
+    persistUrlSettings();
+  });
+}
+
+for (const btn of document.querySelectorAll('[data-turn-lock]')) {
+  btn.addEventListener('click', () => {
+    game.setBoardTurnLock(btn.dataset.turnLock === 'true');
+    persistUrlSettings();
+  });
+}
+
+for (const btn of document.querySelectorAll('[data-ffa-timed]')) {
+  btn.addEventListener('click', () => {
+    game.setFfaTimed(btn.dataset.ffaTimed === 'true');
+    persistUrlSettings();
+  });
+}
+
+for (const btn of document.querySelectorAll('[data-board-dim]')) {
+  btn.addEventListener('click', () => {
+    game.setBoardDim(Number(btn.dataset.boardDim));
     persistUrlSettings();
   });
 }
@@ -259,6 +355,29 @@ for (const btn of document.querySelectorAll('[data-grid]')) {
     persistUrlSettings();
   });
 }
+
+for (const btn of document.querySelectorAll('[data-random-init]')) {
+  btn.addEventListener('click', () => {
+    game.setRandomInit(btn.dataset.randomInit === 'true');
+    persistUrlSettings();
+  });
+}
+
+for (const btn of document.querySelectorAll('[data-switcharoo]')) {
+  btn.addEventListener('click', () => {
+    game.setColorSwitcharoo(btn.dataset.switcharoo === 'true');
+    persistUrlSettings();
+  });
+}
+
+// AI mistake probability slider (0% to 50%)
+function handleMistakeSliderUpdate() {
+  const pct = Number(mistakeSlider.value);
+  game.setAiMistakeProb(pct / 100);
+  persistUrlSettings();
+}
+mistakeSlider.addEventListener('input', handleMistakeSliderUpdate);
+mistakeSlider.addEventListener('change', handleMistakeSliderUpdate);
 
 // Timing difficulty slider (left = 10.0s easiest, right = 1.0s hardest)
 function sliderValueToSeconds(val) {
@@ -294,15 +413,39 @@ for (const btn of document.querySelectorAll('[data-glyph-mode]')) {
 function syncOverlay(state = game) {
   const { phase } = state;
   modeEl.textContent = state.gridConfig.label;
-  classicBadge.hidden = !state.classicMode;
+  if (state.classicMode) {
+    classicBadge.hidden = false;
+    classicBadge.textContent = 'CLASSIC';
+  } else if (state.isFreeForAll) {
+    classicBadge.hidden = false;
+    classicBadge.textContent = state.isTwoPlayer ? 'FFA · 2P' : 'FREE-FOR-ALL';
+  } else {
+    classicBadge.hidden = true;
+  }
+
   pillGrid.textContent = state.gridConfig.label.toUpperCase();
   pillSpeed.textContent = state.isTimed
     ? state.clockConfig.label.toUpperCase()
     : 'RELAXED · NO CLOCK';
-  pillGlyph.textContent = state.glyphConfig.pillLabel;
-  pillAi.textContent = state.classicMode
-    ? state.classicDifficultyConfig.pillLabel
-    : 'PERFECT MINIMAX AI';
+  pillGlyph.textContent = state.colorSwitcharoo
+    ? `${state.glyphConfig.pillLabel} · SWITCHAROO`
+    : state.glyphConfig.pillLabel;
+
+  const mistakePct = Math.round(state.aiMistakeProb * 100);
+  if (state.isTwoPlayer) {
+    pillAi.textContent =
+      state.phase === 'playing'
+        ? state.currentTurn === 1
+          ? 'P1 (X) TURN'
+          : 'P2 (O) TURN'
+        : '2P FREE-FOR-ALL';
+  } else if (state.classicMode) {
+    pillAi.textContent = state.classicDifficultyConfig.pillLabel;
+  } else if (mistakePct > 0) {
+    pillAi.textContent = `AI MISTAKE ${mistakePct}%`;
+  } else {
+    pillAi.textContent = state.boardDim === 3 ? 'PERFECT MINIMAX AI' : 'STRATEGIC AI';
+  }
 
   const targetSliderVal = String(secondsToSliderValue(state.turnSeconds));
   if (clockSlider.value !== targetSliderVal) {
@@ -311,16 +454,45 @@ function syncOverlay(state = game) {
   clockSlider.setAttribute('aria-valuetext', `${state.turnSeconds.toFixed(1)}s`);
   clockReadout.textContent = state.clockConfig.label;
 
+  const targetMistakeVal = String(mistakePct);
+  if (mistakeSlider.value !== targetMistakeVal) {
+    mistakeSlider.value = targetMistakeVal;
+  }
+  mistakeSlider.setAttribute('aria-valuetext', `${mistakePct}%`);
+  mistakeReadout.textContent = mistakePct > 0 ? `${mistakePct}% · Win Burden` : '0% · Perfect';
+
+  configFfaOptions.hidden = !state.isFreeForAll;
+  configFfaTimer.hidden = !state.isFreeForAll;
   configSignatureGrid.hidden = state.classicMode;
   configClassicDiff.hidden = !state.classicMode;
   configClassicTimer.hidden = !state.classicMode;
-  configClock.hidden = state.classicMode && !state.classicTimed;
-  modeHint.textContent = state.classicMode
-    ? 'Single 3×3 board · Classic Tic-Tac-Toe vs AI'
-    : '4–16 parallel timed boards vs perfect AI';
+  configClock.hidden = !state.isTimed;
+  configAiMistake.hidden = state.classicMode || state.isTwoPlayer;
+  configRandomInit.hidden = state.classicMode;
 
-  for (const b of document.querySelectorAll('[data-classic]')) {
-    b.classList.toggle('active', (b.dataset.classic === 'true') === state.classicMode);
+  if (state.classicMode) {
+    modeHint.textContent = `Single ${state.boardDim}×${state.boardDim} board · Classic Tic-Tac-Toe vs AI`;
+  } else if (state.isFreeForAll) {
+    const lockNote = state.boardTurnLock ? 'per-board turns locked' : 'any board any turn';
+    modeHint.textContent = `${state.isTwoPlayer ? '2 Players' : 'vs AI'} · pick any eligible board & cell (${lockNote})`;
+  } else {
+    modeHint.textContent = `4–16 parallel timed ${state.boardDim}×${state.boardDim} boards vs AI`;
+  }
+
+  for (const b of document.querySelectorAll('[data-mode]')) {
+    b.classList.toggle('active', b.dataset.mode === state.gameMode);
+  }
+  for (const b of document.querySelectorAll('[data-ffa-opponent]')) {
+    b.classList.toggle('active', b.dataset.ffaOpponent === state.ffaOpponent);
+  }
+  for (const b of document.querySelectorAll('[data-turn-lock]')) {
+    b.classList.toggle('active', (b.dataset.turnLock === 'true') === state.boardTurnLock);
+  }
+  for (const b of document.querySelectorAll('[data-ffa-timed]')) {
+    b.classList.toggle('active', (b.dataset.ffaTimed === 'true') === state.ffaTimed);
+  }
+  for (const b of document.querySelectorAll('[data-board-dim]')) {
+    b.classList.toggle('active', Number(b.dataset.boardDim) === state.boardDim);
   }
   for (const b of document.querySelectorAll('[data-classic-diff]')) {
     b.classList.toggle('active', b.dataset.classicDiff === state.classicDifficulty);
@@ -330,6 +502,12 @@ function syncOverlay(state = game) {
   }
   for (const b of document.querySelectorAll('[data-grid]')) {
     b.classList.toggle('active', Number(b.dataset.grid) === state.signatureGridSize);
+  }
+  for (const b of document.querySelectorAll('[data-random-init]')) {
+    b.classList.toggle('active', (b.dataset.randomInit === 'true') === state.randomInit);
+  }
+  for (const b of document.querySelectorAll('[data-switcharoo]')) {
+    b.classList.toggle('active', (b.dataset.switcharoo === 'true') === state.colorSwitcharoo);
   }
   for (const b of document.querySelectorAll('[data-glyph-mode]')) {
     b.classList.toggle('active', b.dataset.glyphMode === state.glyphMode);
@@ -395,9 +573,16 @@ function syncOverlay(state = game) {
 
   if (phase === 'title') {
     overlayTitle.textContent = 'Tic-Tac-Mole';
-    overlaySubtitle.textContent = state.classicMode
-      ? 'Play pure single-board 3×3 Tic-Tac-Toe against Easy, Normal, or Unbeatable AI — relaxed or timed.'
-      : 'Defend parallel Tic-Tac-Toe boards against a perfect minimax AI. Your opening X is random & automatic — whack the highlighted board before the clock expires or an auto-move fires!';
+    if (state.classicMode) {
+      overlaySubtitle.textContent = `Play single-board ${state.boardDim}×${state.boardDim} Tic-Tac-Toe against Easy, Normal, or Unbeatable AI — relaxed or timed.`;
+    } else if (state.isFreeForAll) {
+      overlaySubtitle.textContent = state.isTwoPlayer
+        ? 'Local 2-Player Free-for-All: alternate turns placing pieces on any eligible board and cell!'
+        : 'Free-for-All vs AI: choose any eligible board and cell each turn — outmaneuver the AI across all boards!';
+    } else {
+      overlaySubtitle.textContent =
+        'Defend parallel Tic-Tac-Toe boards against the AI before the clock expires — or an auto-move fires!';
+    }
     overlayConfig.hidden = false;
     overlayMeta.textContent = 'Click cell or press 1–9 / QWE·ASD·ZXC  •  Pause: Esc/P  •  Help: ?';
     primaryBtn.textContent = 'Start Match';
@@ -405,7 +590,9 @@ function syncOverlay(state = game) {
     menuBtn.hidden = true;
   } else if (phase === 'paused') {
     overlayTitle.textContent = 'Paused';
-    overlaySubtitle.textContent = `Score ${state.score.toLocaleString()} · Held ${state.boardsHeld + state.boardsWon}/${state.gridSize} · Accuracy ${state.accuracyPct}%`;
+    overlaySubtitle.textContent = state.isTwoPlayer
+      ? `P1 (X) ${state.boardsWon} · P2 (O) ${state.boardsLost} · Draws ${state.boardsHeld}`
+      : `Score ${state.score.toLocaleString()} · Held ${state.boardsHeld + state.boardsWon}/${state.gridSize} · Accuracy ${state.accuracyPct}%`;
     overlayConfig.hidden = true;
     overlayMeta.textContent = 'Press Esc, P, or click Resume to continue.';
     primaryBtn.textContent = 'Resume';
@@ -414,19 +601,34 @@ function syncOverlay(state = game) {
     pauseBtn.textContent = 'Resume';
   } else if (phase === 'matchOver') {
     const heldTotal = state.boardsHeld + state.boardsWon;
-    const perfect = state.boardsLost === 0 && heldTotal === state.gridSize;
-    if (state.classicMode) {
+    const perfect =
+      !state.isTwoPlayer &&
+      state.boardsLost === 0 &&
+      state.missedWins === 0 &&
+      heldTotal === state.gridSize;
+    if (state.isTwoPlayer) {
+      overlayTitle.textContent =
+        state.boardsWon > state.boardsLost
+          ? 'Player 1 (X) Wins!'
+          : state.boardsLost > state.boardsWon
+            ? 'Player 2 (O) Wins!'
+            : 'Match Tied!';
+      overlaySubtitle.textContent = `P1 (X): ${state.boardsWon} · P2 (O): ${state.boardsLost} · Draws: ${state.boardsHeld}`;
+    } else if (state.classicMode) {
       overlayTitle.textContent =
         state.boardsWon > 0 ? 'You Win!' : state.boardsHeld > 0 ? 'Draw!' : 'AI Wins';
-      overlaySubtitle.textContent = `Classic 3×3 (${state.classicDifficultyConfig.label} AI) · Score ${state.score.toLocaleString()}`;
+      overlaySubtitle.textContent = `Classic ${state.boardDim}×${state.boardDim} (${state.classicDifficultyConfig.label} AI) · Score ${state.score.toLocaleString()}`;
     } else {
       overlayTitle.textContent = perfect ? 'Perfect Hold!' : 'Match Complete';
-      overlaySubtitle.textContent = `Held ${heldTotal}/${state.gridSize} boards · Breached ${state.boardsLost} · Score ${state.score.toLocaleString()}`;
+      const missedNote = state.missedWins > 0 ? ` · Missed Wins ${state.missedWins}` : '';
+      overlaySubtitle.textContent = `Held ${heldTotal}/${state.gridSize} boards · Breached ${state.boardsLost}${missedNote} · Score ${state.score.toLocaleString()}`;
     }
     overlayConfig.hidden = false;
-    overlayMeta.textContent = state.isTimed
-      ? `Accuracy ${state.accuracyPct}% · Best Streak ${state.bestStreak}× · Avg Reaction ${state.avgReactionMs}ms · Timeouts ${state.timeouts}`
-      : `Accuracy ${state.accuracyPct}% · Best Streak ${state.bestStreak}× · Moves ${state.movesPlayed}`;
+    overlayMeta.textContent = state.isTwoPlayer
+      ? `Moves ${state.movesPlayed} · Time ${state.elapsedTime.toFixed(1)}s`
+      : state.isTimed
+        ? `Accuracy ${state.accuracyPct}% · Best Streak ${state.bestStreak}× · Avg Reaction ${state.avgReactionMs}ms · Timeouts ${state.timeouts}`
+        : `Accuracy ${state.accuracyPct}% · Best Streak ${state.bestStreak}× · Moves ${state.movesPlayed}`;
     primaryBtn.textContent = 'Play Again';
     primaryBtn.hidden = false;
     menuBtn.hidden = true;
@@ -672,9 +874,15 @@ function syncHud(dt) {
   highEl.textContent = game.highScore.toLocaleString();
   streakEl.textContent = game.streak > 1 ? `${game.streak}×` : '—';
   streakEl.classList.toggle('hot', game.streak >= 4);
-  heldEl.textContent = `${game.boardsHeld + game.boardsWon}/${game.gridSize}`;
+  heldEl.textContent = game.isTwoPlayer
+    ? `${game.boardsWon}-${game.boardsLost}`
+    : `${game.boardsHeld + game.boardsWon}/${game.gridSize}`;
 
-  if (game.phase === 'playing' && game.activeBoardIndex >= 0) {
+  if (game.isTwoPlayer && game.phase === 'playing') {
+    pillAi.textContent = game.currentTurn === 1 ? 'P1 (X) TURN' : 'P2 (O) TURN';
+  }
+
+  if (game.phase === 'playing' && game.isWaitingForHuman) {
     if (game.isTimed) {
       clockEl.textContent = `${(Math.max(0, game.turnRemainingMs) / 1000).toFixed(2)}s`;
       clockEl.classList.toggle('urgent', game.urgency > 0.65);

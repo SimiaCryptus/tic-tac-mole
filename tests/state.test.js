@@ -28,11 +28,13 @@ function createMocks() {
     triggerMolePop: noop,
     triggerOptimalShift: noop,
     triggerBoardHeldShift: noop,
+    update: noop,
     get: () => '#ffffff',
   };
   const audio = {
     resetVoice: noop,
     rotateVoice: noop,
+    update: noop,
     sfx: {
       stopTimerHum: noop,
       playOpeningPing: noop,
@@ -128,15 +130,108 @@ test('GameState Classic Mode starts with an empty 3x3 board and accepts player m
 
 test('hitTest maps cell centers back to the exact board and cell index', () => {
   const gs = new GameState(createMocks());
-  for (const size of [4, 9, 16]) {
-    gs.setGridSize(size);
-    assert.equal(gs.cols, GRID_MODES[size].cols);
-    for (let b = 0; b < size; b++) {
-      for (let c = 0; c < 9; c++) {
-        const pt = gs.getCellCenter(b, c);
-        const hit = gs.hitTest(pt.x, pt.y);
-        assert.deepEqual(hit, { boardIndex: b, cellIndex: c });
+  for (const dim of [3, 4, 5]) {
+    gs.setBoardDim(dim);
+    for (const size of [4, 9, 16]) {
+      gs.setGridSize(size);
+      assert.equal(gs.cols, GRID_MODES[size].cols);
+      for (let b = 0; b < size; b++) {
+        for (let c = 0; c < dim * dim; c++) {
+          const pt = gs.getCellCenter(b, c);
+          const hit = gs.hitTest(pt.x, pt.y);
+          assert.deepEqual(hit, { boardIndex: b, cellIndex: c });
+        }
       }
     }
   }
+});
+
+test('randomInit=false starts Signature Mode with completely empty boards', () => {
+  const gs = new GameState(createMocks());
+  gs.setGridSize(4);
+  gs.setRandomInit(false);
+  gs.startMatch({ seed: 12 });
+
+  assert.equal(gs.boards.length, 4);
+  assert.ok(gs.boards.every((b) => b.cells.every((c) => c === 0)));
+  assert.ok(gs.boards.every((b) => b.openingCell === -1));
+});
+
+test('colorSwitcharoo assigns ThemeCAD color tokens to both friendly and enemy pieces', () => {
+  const gs = new GameState(createMocks());
+  gs.setGridSize(4);
+  gs.setColorSwitcharoo(true);
+  gs.startMatch({ seed: 21 });
+
+  // Opening X cells should have switcharoo color tokens
+  for (const b of gs.boards) {
+    const token = b.cellColors[b.openingCell];
+    assert.ok(token === 'playerX' || token === 'aiO');
+  }
+
+  // Spawn an AI mole and check its color token
+  gs.update(0.4);
+  const active = gs.boards[gs.activeBoardIndex];
+  assert.ok(active.lastAiCell >= 0);
+  const aiToken = active.cellColors[active.lastAiCell];
+  assert.ok(aiToken === 'playerX' || aiToken === 'aiO');
+});
+
+test('AI mistake marks board winnable and drawing a winnable board counts as a missed win', () => {
+  const gs = new GameState(createMocks());
+  gs.setGridSize(4);
+  gs.setAiMistakeProb(1.0);
+  gs.startMatch({ seed: 5 });
+
+  // Force board 0 to have X in center (cell 4) so AI mistake creates a forced X win
+  for (const b of gs.boards) {
+    b.cells.fill(0);
+    b.cells[4] = 1;
+    b.openingCell = 4;
+  }
+  gs.update(0.4);
+  const active = gs.boards[gs.activeBoardIndex];
+  assert.equal(active.winnable, true);
+
+  // If the winnable board resolves as a draw, missedWins increments and streak resets
+  gs.streak = 5;
+  gs._resolveBoard(active, 'draw', null);
+  assert.equal(active.missedWin, true);
+  assert.equal(gs.missedWins, 1);
+  assert.equal(gs.streak, 0);
+});
+
+test('Free-for-All mode supports 2P and vs AI with configurable per-board turn locking', () => {
+  const gs = new GameState(createMocks());
+  gs.setGameMode('ffa');
+  gs.setFfaOpponent('2p');
+  gs.setGridSize(4);
+  gs.setRandomInit(false);
+  gs.setBoardTurnLock(true);
+  gs.startMatch({ seed: 100 });
+
+  assert.equal(gs.currentTurn, 1);
+  // All 4 empty boards are eligible for P1
+  assert.equal(gs.getEligibleBoards(1).length, 4);
+
+  // P1 plays on board 0 -> board 0 locks to O (nextTurn = 2), turn switches to P2
+  assert.equal(gs.handlePlayerMove(0, 4), true);
+  assert.equal(gs.boards[0].nextTurn, 2);
+  assert.equal(gs.currentTurn, 2);
+
+  // P2 plays on board 1 instead of board 0 -> board 1 locks to X (nextTurn = 1), turn switches to P1
+  assert.equal(gs.handlePlayerMove(1, 4), true);
+  assert.equal(gs.boards[1].nextTurn, 1);
+  assert.equal(gs.currentTurn, 1);
+
+  // Now P1 CANNOT play on board 0 (waiting for O), but CAN play on board 1, 2, or 3!
+  assert.equal(gs.isBoardEligible(gs.boards[0], 1), false);
+  assert.equal(gs.handlePlayerMove(0, 0), false);
+  assert.equal(gs.isBoardEligible(gs.boards[1], 1), true);
+  assert.equal(gs.isBoardEligible(gs.boards[2], 1), true);
+
+  // Turning off boardTurnLock allows playing on board 0 immediately
+  gs.setBoardTurnLock(false);
+  assert.equal(gs.isBoardEligible(gs.boards[0], 1), true);
+  assert.equal(gs.handlePlayerMove(0, 0), true);
 });

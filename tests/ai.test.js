@@ -2,11 +2,14 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   WIN_LINES,
+  getWinLines,
   checkWinner,
   minimax,
   pickPerfectAiMove,
   pickAiMove,
+  pickAiMoveWithResult,
   evaluatePlayerMove,
+  isPlayerForcedWin,
 } from '../src/game/ai.js';
 import { createSeededRng } from '../src/rng.js';
 
@@ -98,4 +101,41 @@ test('evaluatePlayerMove distinguishes optimal blocks from blunders', () => {
 
   const blunder = evaluatePlayerMove(board, 4);
   assert.equal(blunder.isOptimal, false);
+});
+
+test('getWinLines and checkWinner support 4x4 and 5x5 cell-depth boards', () => {
+  assert.equal(getWinLines(4).length, 10); // 4 rows + 4 cols + 2 diags
+  assert.equal(getWinLines(5).length, 12); // 5 rows + 5 cols + 2 diags
+
+  const board4 = Array(16).fill(0);
+  // Main diagonal on 4x4: 0, 5, 10, 15
+  board4[0] = 1;
+  board4[5] = 1;
+  board4[10] = 1;
+  assert.equal(checkWinner(board4, 4).winner, null);
+  board4[15] = 1;
+  assert.deepEqual(checkWinner(board4, 4), { winner: 1, line: [0, 5, 10, 15] });
+
+  // AI blocks immediate 4-in-a-row threat on 4x4
+  board4[15] = 0;
+  const aiBlock = pickPerfectAiMove(board4, createSeededRng(3), 4);
+  assert.equal(aiBlock, 15);
+});
+
+test('pickAiMoveWithResult with mistakeProb=1.0 makes a suboptimal mistake creating a forced X win', () => {
+  // X opened at center (4). Optimal O reply is a corner (0,2,6,8); playing an edge (1,3,5,7) gives X a forced win!
+  const cells = [0, 0, 0, 0, 1, 0, 0, 0, 0];
+  const res = pickAiMoveWithResult(cells, {
+    difficulty: 'unbeatable',
+    mistakeProb: 1.0,
+    rng: createSeededRng(11),
+    dim: 3,
+  });
+  assert.equal(res.madeMistake, true);
+  assert.equal(res.createsForcedWin, true);
+  assert.ok([1, 3, 5, 7].includes(res.cell));
+
+  const after = cells.slice();
+  after[res.cell] = 2;
+  assert.equal(isPlayerForcedWin(after, 3), true);
 });

@@ -50,7 +50,7 @@ export class GameRenderer {
     ctx.fillStyle = cg.get('canvas');
     ctx.fillRect(0, 0, WORLD_SIZE, WORLD_SIZE);
 
-    // Subtle radial ambient glow behind the active mole board
+    // Subtle radial ambient glow behind the active mole board (Signature / Classic)
     if (game.activeBoardIndex >= 0) {
       const geo = game.getBoardCenter(game.activeBoardIndex);
       const urgency = game.urgency;
@@ -81,10 +81,24 @@ export class GameRenderer {
       const b = game.boards[i];
       const bx = pad + b.col * (size + gap);
       const by = pad + b.row * (size + gap);
-      const isActive = i === game.activeBoardIndex && game.phase === 'playing';
       const isResolved = b.status !== 'active';
+      const isFfaEligible =
+        game.isFreeForAll &&
+        game.phase === 'playing' &&
+        game.isWaitingForHuman &&
+        !isResolved &&
+        game.isBoardEligible(b, game.currentTurn);
+      const isActive = game.isFreeForAll
+        ? isFfaEligible
+        : i === game.activeBoardIndex && game.phase === 'playing';
+      const isFfaLocked =
+        game.isFreeForAll &&
+        game.phase === 'playing' &&
+        game.isWaitingForHuman &&
+        !isResolved &&
+        !isFfaEligible;
 
-      this._drawBoard(ctx, game, b, bx, by, size, radius, isActive, isResolved);
+      this._drawBoard(ctx, game, b, bx, by, size, radius, isActive, isResolved, isFfaLocked);
     }
 
     // Render effects on top
@@ -92,9 +106,10 @@ export class GameRenderer {
     ctx.restore();
   }
 
-  _drawBoard(ctx, game, board, bx, by, size, radius, isActive, isResolved) {
+  _drawBoard(ctx, game, board, bx, by, size, radius, isActive, isResolved, isFfaLocked) {
     const cg = game.colorGraph;
     const cols = game.cols;
+    const dim = board.dim || game.boardDim || 3;
     const slotColor = cg.getSlotColor(board.index);
     const urgency = isActive ? game.urgency : 0;
 
@@ -114,7 +129,7 @@ export class GameRenderer {
     roundRectPath(ctx, bx, by, size, size, radius);
     if (isActive) {
       ctx.fillStyle = cg.get('surface2');
-    } else if (isResolved) {
+    } else if (isResolved || isFfaLocked) {
       ctx.fillStyle = cg.get('surface1', 0.65);
     } else {
       ctx.fillStyle = cg.get('surface1');
@@ -122,20 +137,35 @@ export class GameRenderer {
     ctx.fill();
 
     // Board border
-    ctx.lineWidth = isActive ? 2.5 : 1.5;
-    if (board.status === 'draw' || board.status === 'player_win') {
+    ctx.lineWidth = isActive ? 2.5 : board.winnable && !isResolved ? 2.2 : 1.5;
+    if (board.missedWin) {
+      ctx.strokeStyle = cg.get('warning', 0.9);
+    } else if (board.status === 'draw' || board.status === 'player_win') {
       ctx.strokeStyle = cg.get('success', 0.85);
     } else if (board.status === 'ai_win') {
       ctx.strokeStyle = cg.get('danger', 0.9);
+    } else if (board.winnable && !isResolved) {
+      ctx.strokeStyle = cg.get('brand', 0.9);
     } else if (isActive) {
-      ctx.strokeStyle = urgency > 0.65 ? cg.get('danger', 0.5) : cg.get('mole', 0.45);
+      if (game.isFreeForAll && game.isTwoPlayer && game.currentTurn === 2) {
+        ctx.strokeStyle = cg.get('aiO', 0.65);
+      } else {
+        ctx.strokeStyle = urgency > 0.65 ? cg.get('danger', 0.5) : cg.get('mole', 0.45);
+      }
     } else {
       ctx.strokeStyle = cg.get('border', 0.42);
     }
     ctx.stroke();
 
     // Active mole glowing countdown fuse around board perimeter (only when timed)
-    if (isActive && game.isTimed) {
+    if (
+      isActive &&
+      game.isTimed &&
+      (!game.isFreeForAll ||
+        game.hoverBoardIndex === board.index ||
+        board.index === game.lastBoardIndex ||
+        game.getEligibleBoards().length === 1)
+    ) {
       const frac = Math.max(
         0,
         Math.min(1, game.turnRemainingMs / Math.max(1, game.turnDurationMs))
@@ -157,23 +187,30 @@ export class GameRenderer {
 
     // Subtle board index / harmonic dot in top-left corner
     const dotR = cols === 4 ? 3 : 4;
-    ctx.fillStyle = isActive ? cg.get('mole') : slotColor;
+    ctx.fillStyle =
+      board.winnable && !isResolved ? cg.get('brand') : isActive ? cg.get('mole') : slotColor;
     ctx.beginPath();
     ctx.arc(bx + 11, by + 11, dotR, 0, Math.PI * 2);
     ctx.fill();
 
-    // Inner 3x3 grid lines
+    // Inner N x N grid lines
     const innerPad = size * 0.11;
     const gridSpan = size - innerPad * 2;
-    const cellSpan = gridSpan / 3;
+    const cellSpan = gridSpan / dim;
     const gx = bx + innerPad;
     const gy = by + innerPad;
 
     ctx.strokeStyle = isActive ? cg.get('border', 0.72) : cg.get('border', 0.35);
-    ctx.lineWidth = cols === 4 ? 1.5 : cols === 1 ? 4 : 2;
+    const baseGridLine = cols === 4 ? 1.4 : cols === 1 ? 3.5 : 2;
+    ctx.lineWidth =
+      dim >= 5
+        ? Math.max(1, baseGridLine * 0.7)
+        : dim === 4
+          ? Math.max(1.1, baseGridLine * 0.85)
+          : baseGridLine;
     ctx.lineCap = 'round';
     ctx.beginPath();
-    for (let k = 1; k <= 2; k++) {
+    for (let k = 1; k < dim; k++) {
       // Vertical
       ctx.moveTo(gx + cellSpan * k, gy + 3);
       ctx.lineTo(gx + cellSpan * k, gy + gridSpan - 3);
@@ -183,15 +220,20 @@ export class GameRenderer {
     }
     ctx.stroke();
 
-    // Cells: hover highlight, keyboard hints on active board, X and O marks
-    for (let c = 0; c < 9; c++) {
-      const cr = Math.floor(c / 3);
-      const cc = c % 3;
+    // Piece stroke width scales cleanly with both board count and cell depth
+    const baseMarkWidth = cols === 4 ? 3 : cols === 3 ? 4 : cols === 2 ? 5 : 9;
+    const markWidth = Math.max(1.8, baseMarkWidth * (3 / dim));
+
+    // Cells: hover highlight, keyboard hints on 3x3 active board, X and O marks
+    const totalCells = dim * dim;
+    for (let c = 0; c < totalCells; c++) {
+      const cr = Math.floor(c / dim);
+      const cc = c % dim;
       const cx = gx + (cc + 0.5) * cellSpan;
       const cy = gy + (cr + 0.5) * cellSpan;
       const val = board.cells[c];
 
-      // Hover highlight on active board's empty cells
+      // Hover highlight on eligible/active board's empty cells
       if (
         isActive &&
         val === 0 &&
@@ -200,18 +242,24 @@ export class GameRenderer {
       ) {
         roundRectPath(
           ctx,
-          gx + cc * cellSpan + 3,
-          gy + cr * cellSpan + 3,
-          cellSpan - 6,
-          cellSpan - 6,
-          6
+          gx + cc * cellSpan + 2,
+          gy + cr * cellSpan + 2,
+          cellSpan - 4,
+          cellSpan - 4,
+          Math.min(6, cellSpan * 0.18)
         );
-        ctx.fillStyle = cg.get('brand', 0.22);
+        const hoverToken = game.isTwoPlayer && game.currentTurn === 2 ? 'aiO' : 'brand';
+        ctx.fillStyle = cg.get(hoverToken, 0.24);
         ctx.fill();
       }
 
-      // Subtle keyboard shortcut digit (1-9) on active board's empty cells
-      if (isActive && val === 0) {
+      // Subtle keyboard shortcut digit (1-9) on 3x3 active board's empty cells
+      if (
+        isActive &&
+        val === 0 &&
+        dim === 3 &&
+        (!game.isFreeForAll || game.hoverBoardIndex === board.index)
+      ) {
         ctx.fillStyle = cg.get('textMuted', 0.48);
         ctx.font = `700 ${cols === 4 ? 10 : cols === 1 ? 18 : 12}px system-ui, -apple-system, sans-serif`;
         ctx.textAlign = 'center';
@@ -219,12 +267,18 @@ export class GameRenderer {
         ctx.fillText(String(c + 1), cx, cy);
       }
 
+      const switchToken = game.colorSwitcharoo && board.cellColors ? board.cellColors[c] : null;
+
       if (val === 1) {
         const anim = board.cellAnims[c];
         const markR = cellSpan * 0.28 * (0.4 + 0.6 * anim);
         const isAutoCell = board.lastWasAuto && board.lastPlayerCell === c;
-        ctx.strokeStyle = isAutoCell ? cg.get('danger') : cg.get('playerX');
-        ctx.lineWidth = cols === 4 ? 3 : cols === 3 ? 4 : cols === 2 ? 5 : 9;
+        ctx.strokeStyle = isAutoCell
+          ? cg.get('danger')
+          : switchToken
+            ? cg.get(switchToken)
+            : cg.get('playerX');
+        ctx.lineWidth = markWidth;
         ctx.lineCap = 'round';
         ctx.beginPath();
         ctx.moveTo(cx - markR, cy - markR);
@@ -235,15 +289,19 @@ export class GameRenderer {
       } else if (val === 2) {
         const anim = board.cellAnims[c];
         const markR = cellSpan * 0.29 * (0.4 + 0.6 * anim);
-        const isFreshMole = isActive && board.lastAiCell === c;
+        const isFreshMole = !game.isTwoPlayer && isActive && board.lastAiCell === c;
         if (isFreshMole) {
           ctx.fillStyle = cg.get('mole', 0.2);
           ctx.beginPath();
           ctx.arc(cx, cy, cellSpan * 0.4, 0, Math.PI * 2);
           ctx.fill();
         }
-        ctx.strokeStyle = isFreshMole ? cg.get('mole') : cg.get('aiO');
-        ctx.lineWidth = cols === 4 ? 3 : cols === 3 ? 4 : cols === 2 ? 5 : 9;
+        ctx.strokeStyle = switchToken
+          ? cg.get(switchToken)
+          : isFreshMole
+            ? cg.get('mole')
+            : cg.get('aiO');
+        ctx.lineWidth = markWidth;
         ctx.lineJoin = 'round';
         ctx.lineCap = 'round';
         const glyph = (board.cellGlyphs && board.cellGlyphs[c]) || 'circle';
@@ -251,15 +309,16 @@ export class GameRenderer {
       }
     }
 
-    // Winning strike-through line if AI or Player won
-    if (board.winLine) {
-      const [a, , c] = board.winLine;
-      const ar = Math.floor(a / 3);
-      const ac = a % 3;
-      const cr = Math.floor(c / 3);
-      const cc = c % 3;
+    // Winning strike-through line if AI or Player won (works for any dim)
+    if (board.winLine && board.winLine.length >= 2) {
+      const a = board.winLine[0];
+      const c = board.winLine[board.winLine.length - 1];
+      const ar = Math.floor(a / dim);
+      const ac = a % dim;
+      const cr = Math.floor(c / dim);
+      const cc = c % dim;
       ctx.strokeStyle = board.status === 'ai_win' ? cg.get('danger') : cg.get('success');
-      ctx.lineWidth = cols === 4 ? 4 : cols === 1 ? 10 : 6;
+      ctx.lineWidth = Math.max(2.5, (cols === 4 ? 4 : cols === 1 ? 10 : 6) * (3 / dim));
       ctx.lineCap = 'round';
       ctx.beginPath();
       ctx.moveTo(gx + (ac + 0.5) * cellSpan, gy + (ar + 0.5) * cellSpan);
@@ -267,11 +326,63 @@ export class GameRenderer {
       ctx.stroke();
     }
 
+    // Winnable board burden badge (AI made a mistake -> player MUST win this board!)
+    if (!isResolved && board.winnable) {
+      const bw = cols === 4 ? 42 : 52;
+      const bh = cols === 4 ? 16 : 18;
+      const rx = bx + 20;
+      const ry = by + 4;
+      roundRectPath(ctx, rx, ry, bw, bh, bh * 0.5);
+      ctx.fillStyle = cg.get('canvas', 0.92);
+      ctx.fill();
+      ctx.strokeStyle = cg.get('brand');
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      ctx.fillStyle = cg.get('brand');
+      ctx.font = `800 ${cols === 4 ? 9 : 10}px system-ui, -apple-system, sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('WIN!', rx + bw * 0.5, ry + bh * 0.5 + 0.5);
+    }
+
+    // Free-for-All per-board turn lock indicator when locked for current player
+    if (isFfaLocked && game.boardTurnLock && board.nextTurn > 0) {
+      const label = board.nextTurn === 1 ? 'X TURN' : 'O TURN';
+      const badgeColor = cg.get('textMuted');
+      const bw = cols === 4 ? 48 : 56;
+      const bh = cols === 4 ? 16 : 18;
+      const rx = bx + (size - bw) * 0.5;
+      const ry = by + size - bh - 5;
+      roundRectPath(ctx, rx, ry, bw, bh, bh * 0.5);
+      ctx.fillStyle = cg.get('canvas', 0.85);
+      ctx.fill();
+      ctx.strokeStyle = cg.get('border', 0.7);
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+      ctx.fillStyle = badgeColor;
+      ctx.font = `700 ${cols === 4 ? 9 : 10}px system-ui, -apple-system, sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(label, rx + bw * 0.5, ry + bh * 0.5 + 0.5);
+    }
+
     // Resolved board badge pill
     if (isResolved) {
-      const label =
-        board.status === 'draw' ? 'HELD' : board.status === 'player_win' ? 'WON' : 'BREACHED';
-      const badgeColor = board.status === 'ai_win' ? cg.get('danger') : cg.get('success');
+      let label;
+      let badgeColor;
+      if (board.missedWin) {
+        label = 'MISSED';
+        badgeColor = cg.get('warning');
+      } else if (board.status === 'draw') {
+        label = game.isTwoPlayer ? 'DRAW' : 'HELD';
+        badgeColor = cg.get('success');
+      } else if (board.status === 'player_win') {
+        label = game.isTwoPlayer ? 'P1 WIN' : 'WON';
+        badgeColor = cg.get('success');
+      } else {
+        label = game.isTwoPlayer ? 'P2 WIN' : 'BREACHED';
+        badgeColor = cg.get('danger');
+      }
       const bw = Math.min(size * 0.62, 86);
       const bh = cols === 4 ? 18 : 22;
       const rx = bx + (size - bw) * 0.5;
@@ -289,8 +400,8 @@ export class GameRenderer {
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText(label, rx + bw * 0.5, ry + bh * 0.5 + 0.5);
-    } else if (isActive && game.isTimed) {
-      // Live countdown milliseconds pill at bottom of active mole board
+    } else if (isActive && game.isTimed && !game.isFreeForAll) {
+      // Live countdown milliseconds pill at top-right of active mole board
       const secs = (Math.max(0, game.turnRemainingMs) / 1000).toFixed(1) + 's';
       const frac = game.turnRemainingMs / Math.max(1, game.turnDurationMs);
       const badgeColor =
