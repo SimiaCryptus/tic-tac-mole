@@ -3,8 +3,8 @@
   "slug": "04-spectrum-and-synth",
   "title": "Episode 4 — Chromatic Spectrum & Tartlet Synth",
   "projectName": "Tic-Tac-Mole",
-  "generatedAt": "2026-12-10T20:23:01.258Z",
-  "clockOriginEpochMs": 1796934114894,
+  "generatedAt": "2026-12-17T05:51:39.781Z",
+  "clockOriginEpochMs": 1797486633426,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 62080,
-    "rawVideoDurationMs": 61560
+    "durationMs": 62440,
+    "rawVideoDurationMs": 61920
   },
   "segments": {
     "introSplash": {
       "startMs": 2,
-      "endMs": 2508,
-      "durationMs": 2506,
+      "endMs": 2505,
+      "durationMs": 2503,
       "label": "Chromatic Spectrum & Tartlet Synth"
     },
     "gameplay": {
-      "startMs": 2508,
-      "endMs": 56728,
-      "durationMs": 54220,
+      "startMs": 2505,
+      "endMs": 56813,
+      "durationMs": 54308,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 56728,
-      "endMs": 60670,
-      "durationMs": 3942,
+      "startMs": 56813,
+      "endMs": 60779,
+      "durationMs": 3966,
       "label": "Explore Tic-Tac-Mole"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 4: 11 ThemeCAD themes, Lock Theme, live drift, Synth drawer, and mute",
         "status": "passed",
         "startMs": 0,
-        "endMs": 60671,
-        "durationMs": 60740
+        "endMs": 60780,
+        "durationMs": 60845
       }
     ]
   },
@@ -50,32 +50,37 @@
       "kind": "splash_intro",
       "label": "Chromatic Spectrum & Tartlet Synth",
       "startMs": 2,
-      "endMs": 2508,
+      "endMs": 2505,
       "box": {
-        "x": 165.1,
-        "y": 308.5,
-        "width": 1109.7,
-        "height": 405,
-        "normX": 0.1147,
-        "normY": 0.3085,
-        "normWidth": 0.7706,
-        "normHeight": 0.405
+        "x": 166.1,
+        "y": 311,
+        "width": 1107.7,
+        "height": 404.3,
+        "normX": 0.1154,
+        "normY": 0.311,
+        "normWidth": 0.7693,
+        "normHeight": 0.4043
       },
       "data": {
         "badge": "Episode 4",
         "title": "Chromatic Spectrum & Tartlet Synth",
         "subtitle": "Switch between 11 ThemeCAD palettes, lock or drift live colors, and explore the Tartlet adaptive soundtrack.",
-        "commands": ["11 Palettes", "Lock Theme", "Tartlet Synth", "Mute Toggle"],
+        "commands": [
+          "11 Palettes",
+          "Lock Theme",
+          "Tartlet Synth",
+          "Mute Toggle"
+        ],
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2506
+      "durationMs": 2503
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 2735,
-      "endMs": 11855,
+      "startMs": 2720,
+      "endMs": 11840,
       "durationMs": 9120,
       "data": {
         "cueIndex": 1,
@@ -88,8 +93,8 @@
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 12316,
-      "endMs": 23756,
+      "startMs": 12298,
+      "endMs": 23738,
       "durationMs": 11440,
       "data": {
         "cueIndex": 2,
@@ -102,20 +107,20 @@
     {
       "kind": "click",
       "label": "Spectrum",
-      "startMs": 13275,
-      "endMs": 13690,
+      "startMs": 13300,
+      "endMs": 13720,
       "point": {
-        "x": 1138.3,
+        "x": 1098.3,
         "y": 30.1,
-        "normX": 0.7905,
+        "normX": 0.7627,
         "normY": 0.0301
       },
       "box": {
-        "x": 1094.5,
+        "x": 1054.5,
         "y": 13,
         "width": 87.5,
         "height": 34.3,
-        "normX": 0.7601,
+        "normX": 0.7323,
         "normY": 0.013,
         "normWidth": 0.0608,
         "normHeight": 0.0343
@@ -127,28 +132,28 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 12335
+        "glideStartMs": 12326
       },
       "id": 4,
-      "durationMs": 415
+      "durationMs": 420
     },
     {
       "kind": "click",
       "label": "Synthwave",
-      "startMs": 14599,
-      "endMs": 15028,
+      "startMs": 14629,
+      "endMs": 15075,
       "point": {
-        "x": 1067,
+        "x": 1027,
         "y": 204.8,
-        "normX": 0.741,
+        "normX": 0.7132,
         "normY": 0.2048
       },
       "box": {
-        "x": 961,
+        "x": 921,
         "y": 191.3,
         "width": 212,
         "height": 27,
-        "normX": 0.6674,
+        "normX": 0.6396,
         "normY": 0.1913,
         "normWidth": 0.1472,
         "normHeight": 0.027
@@ -160,16 +165,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 13690
+        "glideStartMs": 13720
       },
       "id": 5,
-      "durationMs": 429
+      "durationMs": 446
     },
     {
       "kind": "screenshot",
       "label": "spectrum-synthwave",
-      "startMs": 24219,
-      "endMs": 24397,
+      "startMs": 24201,
+      "endMs": 24391,
       "data": {
         "slug": "spectrum-synthwave",
         "narrative": "Spectrum picker open displaying all 11 ThemeCAD palettes with Synthwave active.",
@@ -177,25 +182,25 @@
         "index": 1
       },
       "id": 6,
-      "durationMs": 178
+      "durationMs": 190
     },
     {
       "kind": "click",
       "label": "toggle-lock-theme",
-      "startMs": 25321,
-      "endMs": 25756,
+      "startMs": 25250,
+      "endMs": 25659,
       "point": {
-        "x": 979.5,
+        "x": 939.5,
         "y": 77.8,
-        "normX": 0.6802,
+        "normX": 0.6524,
         "normY": 0.0778
       },
       "box": {
-        "x": 973,
+        "x": 933,
         "y": 71.3,
         "width": 13,
         "height": 13,
-        "normX": 0.6757,
+        "normX": 0.6479,
         "normY": 0.0713,
         "normWidth": 0.009,
         "normHeight": 0.013
@@ -206,28 +211,28 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 24397
+        "glideStartMs": 24391
       },
       "id": 7,
-      "durationMs": 435
+      "durationMs": 409
     },
     {
       "kind": "click",
       "label": "Quest Log",
-      "startMs": 26628,
-      "endMs": 27064,
+      "startMs": 26530,
+      "endMs": 26974,
       "point": {
-        "x": 1067,
+        "x": 1027,
         "y": 291.8,
-        "normX": 0.741,
+        "normX": 0.7132,
         "normY": 0.2918
       },
       "box": {
-        "x": 961,
+        "x": 921,
         "y": 278.3,
         "width": 212,
         "height": 27,
-        "normX": 0.6674,
+        "normX": 0.6396,
         "normY": 0.2783,
         "normWidth": 0.1472,
         "normHeight": 0.027
@@ -239,16 +244,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 25763
+        "glideStartMs": 25669
       },
       "id": 8,
-      "durationMs": 436
+      "durationMs": 444
     },
     {
       "kind": "screenshot",
       "label": "spectrum-quest-log",
-      "startMs": 27081,
-      "endMs": 27252,
+      "startMs": 26991,
+      "endMs": 27102,
       "data": {
         "slug": "spectrum-quest-log",
         "narrative": "Light-mode Quest Log palette selected with Lock Theme enabled to pause chromatic drift.",
@@ -256,13 +261,13 @@
         "index": 2
       },
       "id": 9,
-      "durationMs": 171
+      "durationMs": 111
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 27252,
-      "endMs": 36052,
+      "startMs": 27102,
+      "endMs": 35902,
       "durationMs": 8800,
       "data": {
         "cueIndex": 3,
@@ -275,20 +280,20 @@
     {
       "kind": "click",
       "label": "toggle-lock-theme",
-      "startMs": 28140,
-      "endMs": 28519,
+      "startMs": 28010,
+      "endMs": 28416,
       "point": {
-        "x": 979.5,
+        "x": 939.5,
         "y": 77.8,
-        "normX": 0.6802,
+        "normX": 0.6524,
         "normY": 0.0778
       },
       "box": {
-        "x": 973,
+        "x": 933,
         "y": 71.3,
         "width": 13,
         "height": 13,
-        "normX": 0.6757,
+        "normX": 0.6479,
         "normY": 0.0713,
         "normWidth": 0.009,
         "normHeight": 0.013
@@ -299,28 +304,28 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 27252
+        "glideStartMs": 27102
       },
       "id": 11,
-      "durationMs": 379
+      "durationMs": 406
     },
     {
       "kind": "click",
       "label": "Hardcore Mode",
-      "startMs": 29422,
-      "endMs": 29853,
+      "startMs": 29311,
+      "endMs": 29732,
       "point": {
-        "x": 1067,
+        "x": 1027,
         "y": 175.8,
-        "normX": 0.741,
+        "normX": 0.7132,
         "normY": 0.1758
       },
       "box": {
-        "x": 961,
+        "x": 921,
         "y": 162.3,
         "width": 212,
         "height": 27,
-        "normX": 0.6674,
+        "normX": 0.6396,
         "normY": 0.1623,
         "normWidth": 0.1472,
         "normHeight": 0.027
@@ -332,28 +337,28 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 28526
+        "glideStartMs": 28425
       },
       "id": 12,
-      "durationMs": 431
+      "durationMs": 421
     },
     {
       "kind": "click",
       "label": "Spectrum",
-      "startMs": 30741,
-      "endMs": 31109,
+      "startMs": 30661,
+      "endMs": 30994,
       "point": {
-        "x": 1138.3,
+        "x": 1098.3,
         "y": 30.1,
-        "normX": 0.7905,
+        "normX": 0.7627,
         "normY": 0.0301
       },
       "box": {
-        "x": 1094.5,
+        "x": 1054.5,
         "y": 13,
         "width": 87.5,
         "height": 34.3,
-        "normX": 0.7601,
+        "normX": 0.7323,
         "normY": 0.013,
         "normWidth": 0.0608,
         "normHeight": 0.0343
@@ -365,29 +370,29 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 29853
+        "glideStartMs": 29732
       },
       "id": 13,
-      "durationMs": 368
+      "durationMs": 333
     },
     {
       "kind": "click",
       "label": "btn-primary",
-      "startMs": 32013,
-      "endMs": 32459,
+      "startMs": 31900,
+      "endMs": 32340,
       "point": {
         "x": 720,
-        "y": 621.5,
+        "y": 768.2,
         "normX": 0.5,
-        "normY": 0.6215
+        "normY": 0.7682
       },
       "box": {
         "x": 659.2,
-        "y": 601.5,
+        "y": 748.2,
         "width": 121.6,
         "height": 40,
         "normX": 0.4578,
-        "normY": 0.6015,
+        "normY": 0.7482,
         "normWidth": 0.0844,
         "normHeight": 0.04
       },
@@ -399,70 +404,34 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 31109
+        "glideStartMs": 30994
       },
       "id": 14,
-      "durationMs": 446
+      "durationMs": 440
     },
     {
       "kind": "click",
       "label": "point-click",
-      "startMs": 33032,
-      "endMs": 33397,
+      "startMs": 32908,
+      "endMs": 33267,
       "point": {
-        "x": 668,
+        "x": 772,
         "y": 397.2,
-        "normX": 0.4639,
+        "normX": 0.5361,
         "normY": 0.3972
       },
       "data": {
         "button": "left",
-        "glideStartMs": 32569
+        "glideStartMs": 32438
       },
       "id": 15,
-      "durationMs": 365
-    },
-    {
-      "kind": "click",
-      "label": "point-click",
-      "startMs": 34147,
-      "endMs": 34506,
-      "point": {
-        "x": 452.7,
-        "y": 397.2,
-        "normX": 0.3144,
-        "normY": 0.3972
-      },
-      "data": {
-        "button": "left",
-        "glideStartMs": 33700
-      },
-      "id": 16,
       "durationMs": 359
     },
     {
       "kind": "click",
       "label": "point-click",
-      "startMs": 35275,
-      "endMs": 35620,
-      "point": {
-        "x": 556.7,
-        "y": 612.4,
-        "normX": 0.3866,
-        "normY": 0.6124
-      },
-      "data": {
-        "button": "left",
-        "glideStartMs": 34837
-      },
-      "id": 17,
-      "durationMs": 345
-    },
-    {
-      "kind": "click",
-      "label": "point-click",
-      "startMs": 36429,
-      "endMs": 36791,
+      "startMs": 34096,
+      "endMs": 34463,
       "point": {
         "x": 883.3,
         "y": 664.5,
@@ -471,16 +440,52 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 35963
+        "glideStartMs": 33623
+      },
+      "id": 16,
+      "durationMs": 367
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 35279,
+      "endMs": 35653,
+      "point": {
+        "x": 452.7,
+        "y": 612.4,
+        "normX": 0.3144,
+        "normY": 0.6124
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 34831
+      },
+      "id": 17,
+      "durationMs": 374
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 36454,
+      "endMs": 36826,
+      "point": {
+        "x": 987.3,
+        "y": 716.5,
+        "normX": 0.6856,
+        "normY": 0.7165
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 36014
       },
       "id": 18,
-      "durationMs": 362
+      "durationMs": 372
     },
     {
       "kind": "screenshot",
       "label": "live-chromatic-drift",
-      "startMs": 37081,
-      "endMs": 37202,
+      "startMs": 37126,
+      "endMs": 37265,
       "data": {
         "slug": "live-chromatic-drift",
         "narrative": "Active match in Hardcore Mode with chromatic drift reacting to consecutive optimal replies.",
@@ -488,13 +493,13 @@
         "index": 3
       },
       "id": 19,
-      "durationMs": 121
+      "durationMs": 139
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 37202,
-      "endMs": 48482,
+      "startMs": 37265,
+      "endMs": 48545,
       "durationMs": 11280,
       "data": {
         "cueIndex": 4,
@@ -507,20 +512,20 @@
     {
       "kind": "click",
       "label": "btn-audio-drawer",
-      "startMs": 38028,
-      "endMs": 38523,
+      "startMs": 38017,
+      "endMs": 38510,
       "point": {
-        "x": 1057.5,
+        "x": 1017.5,
         "y": 30.1,
-        "normX": 0.7343,
+        "normX": 0.7066,
         "normY": 0.0301
       },
       "box": {
-        "x": 1028.4,
+        "x": 988.4,
         "y": 15.6,
         "width": 58.1,
         "height": 29,
-        "normX": 0.7142,
+        "normX": 0.6864,
         "normY": 0.0156,
         "normWidth": 0.0403,
         "normHeight": 0.029
@@ -533,28 +538,28 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 37203
+        "glideStartMs": 37265
       },
       "id": 21,
-      "durationMs": 495
+      "durationMs": 493
     },
     {
       "kind": "click",
       "label": "btn-mute",
-      "startMs": 39913,
-      "endMs": 40341,
+      "startMs": 39983,
+      "endMs": 40408,
       "point": {
-        "x": 976.5,
+        "x": 936.5,
         "y": 30.1,
-        "normX": 0.6782,
+        "normX": 0.6504,
         "normY": 0.0301
       },
       "box": {
-        "x": 932.7,
+        "x": 892.7,
         "y": 15.6,
         "width": 87.7,
         "height": 29,
-        "normX": 0.6477,
+        "normX": 0.6199,
         "normY": 0.0156,
         "normWidth": 0.0609,
         "normHeight": 0.029
@@ -567,28 +572,28 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 39179
+        "glideStartMs": 39166
       },
       "id": 22,
-      "durationMs": 428
+      "durationMs": 425
     },
     {
       "kind": "click",
       "label": "btn-mute",
-      "startMs": 41543,
-      "endMs": 41954,
+      "startMs": 41612,
+      "endMs": 42056,
       "point": {
-        "x": 976.7,
+        "x": 936.7,
         "y": 30.1,
-        "normX": 0.6782,
+        "normX": 0.6505,
         "normY": 0.0301
       },
       "box": {
-        "x": 932.9,
+        "x": 892.9,
         "y": 15.6,
         "width": 87.5,
         "height": 29,
-        "normX": 0.6479,
+        "normX": 0.6201,
         "normY": 0.0156,
         "normWidth": 0.0608,
         "normHeight": 0.029
@@ -601,16 +606,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 40767
+        "glideStartMs": 40849
       },
       "id": 23,
-      "durationMs": 411
+      "durationMs": 444
     },
     {
       "kind": "screenshot",
       "label": "tartlet-synth-drawer",
-      "startMs": 48947,
-      "endMs": 49056,
+      "startMs": 49009,
+      "endMs": 49131,
       "data": {
         "slug": "tartlet-synth-drawer",
         "narrative": "Tartlet Adaptive Soundtrack drawer expanded below the playfield with live pattern source loaded.",
@@ -618,13 +623,13 @@
         "index": 4
       },
       "id": 24,
-      "durationMs": 109
+      "durationMs": 122
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 49056,
-      "endMs": 56256,
+      "startMs": 49131,
+      "endMs": 56331,
       "durationMs": 7200,
       "data": {
         "cueIndex": 5,
@@ -637,17 +642,17 @@
     {
       "kind": "splash_outro",
       "label": "Explore Tic-Tac-Mole",
-      "startMs": 56728,
-      "endMs": 60670,
+      "startMs": 56813,
+      "endMs": 60779,
       "box": {
-        "x": 166.1,
-        "y": 270.9,
-        "width": 1107.8,
-        "height": 484.4,
-        "normX": 0.1154,
-        "normY": 0.2709,
-        "normWidth": 0.7693,
-        "normHeight": 0.4844
+        "x": 165.1,
+        "y": 268.4,
+        "width": 1109.7,
+        "height": 485.3,
+        "normX": 0.1147,
+        "normY": 0.2684,
+        "normWidth": 0.7706,
+        "normHeight": 0.4853
       },
       "data": {
         "heading": "Explore Tic-Tac-Mole",
@@ -655,18 +660,18 @@
         "installCmd": "python3 -m http.server 8766",
         "theme": "hardcoreMode",
         "qrBox": {
-          "x": 949.9,
-          "y": 370.8,
-          "width": 253.6,
-          "height": 280.4,
-          "normX": 0.6596,
-          "normY": 0.3708,
-          "normWidth": 0.1761,
-          "normHeight": 0.2804
+          "x": 950.5,
+          "y": 366.9,
+          "width": 254.4,
+          "height": 281.2,
+          "normX": 0.6601,
+          "normY": 0.3669,
+          "normWidth": 0.1767,
+          "normHeight": 0.2812
         }
       },
       "id": 26,
-      "durationMs": 3942
+      "durationMs": 3966
     }
   ]
 }

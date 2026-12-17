@@ -1,20 +1,20 @@
 1
-00:00:02,735 --> 00:00:11,855
+00:00:02,720 --> 00:00:11,840
 Beneath the gameplay, Tic-Tac-Mole is powered by a live perceptual color graph and a procedural adaptive synthesizer that react to every single move.
 
 2
-00:00:12,316 --> 00:00:23,756
+00:00:12,298 --> 00:00:23,738
 Open the Spectrum menu to browse eleven constraint-solved ThemeCAD palettes, from neon Synthwave to bright Quest Log. Check Lock Theme whenever you want to freeze automatic chromatic drift.
 
 3
-00:00:27,252 --> 00:00:36,052
+00:00:27,102 --> 00:00:35,902
 Unlock drift and jump into a match — as you chain optimal replies, the color graph interpolates smoothly through neighboring palettes in real time.
 
 4
-00:00:37,202 --> 00:00:48,482
+00:00:37,265 --> 00:00:48,545
 Open the Synth drawer to inspect the live Tartlet adaptive soundtrack. Stereo pan follows the active board, clock tension morphs the timbre, and the Sound button toggles audio cleanly.
 
 5
-00:00:49,056 --> 00:00:56,256
+00:00:49,131 --> 00:00:56,331
 Thanks for watching Tic-Tac-Mole! Jump in, pick your grid size, and see how many boards you can hold against a perfect mind.
 

@@ -3,8 +3,8 @@
   "slug": "01-core-gameplay",
   "title": "Episode 1 — First Whack & Core Gameplay",
   "projectName": "Tic-Tac-Mole",
-  "generatedAt": "2026-12-10T20:19:41.964Z",
-  "clockOriginEpochMs": 1796933917626,
+  "generatedAt": "2026-12-17T05:48:20.498Z",
+  "clockOriginEpochMs": 1797486436103,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 60240,
-    "rawVideoDurationMs": 59720
+    "durationMs": 60440,
+    "rawVideoDurationMs": 59920
   },
   "segments": {
     "introSplash": {
-      "startMs": 8,
-      "endMs": 2537,
-      "durationMs": 2529,
+      "startMs": 10,
+      "endMs": 2551,
+      "durationMs": 2541,
       "label": "First Whack & Core Gameplay"
     },
     "gameplay": {
-      "startMs": 2537,
-      "endMs": 54773,
-      "durationMs": 52236,
+      "startMs": 2551,
+      "endMs": 54788,
+      "durationMs": 52237,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 54773,
-      "endMs": 58742,
-      "durationMs": 3969,
+      "startMs": 54788,
+      "endMs": 58696,
+      "durationMs": 3908,
       "label": "Explore Tic-Tac-Mole"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 1: Title screen, 9-board launch, click & keyboard replies, and pause",
         "status": "passed",
         "startMs": 0,
-        "endMs": 58744,
-        "durationMs": 58846
+        "endMs": 58697,
+        "durationMs": 58811
       }
     ]
   },
@@ -49,33 +49,38 @@
     {
       "kind": "splash_intro",
       "label": "First Whack & Core Gameplay",
-      "startMs": 8,
-      "endMs": 2537,
+      "startMs": 10,
+      "endMs": 2551,
       "box": {
-        "x": 166.1,
-        "y": 311,
-        "width": 1107.8,
-        "height": 404.3,
-        "normX": 0.1154,
-        "normY": 0.311,
-        "normWidth": 0.7693,
-        "normHeight": 0.4043
+        "x": 165.1,
+        "y": 308.5,
+        "width": 1109.7,
+        "height": 405,
+        "normX": 0.1147,
+        "normY": 0.3085,
+        "normWidth": 0.7706,
+        "normHeight": 0.405
       },
       "data": {
         "badge": "Episode 1",
         "title": "First Whack & Core Gameplay",
         "subtitle": "Launch a 9-board match, answer popping AI moles by mouse or keyboard, build a streak, and pause on demand.",
-        "commands": ["Start Match", "Click & 1-9 Keys", "Optimal Streak", "Pause & Resume"],
+        "commands": [
+          "Start Match",
+          "Click & 1-9 Keys",
+          "Optimal Streak",
+          "Pause & Resume"
+        ],
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2529
+      "durationMs": 2541
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 2832,
-      "endMs": 11632,
+      "startMs": 2867,
+      "endMs": 11667,
       "durationMs": 8800,
       "data": {
         "cueIndex": 1,
@@ -88,8 +93,8 @@
     {
       "kind": "screenshot",
       "label": "title-screen",
-      "startMs": 12099,
-      "endMs": 12274,
+      "startMs": 12152,
+      "endMs": 12327,
       "data": {
         "slug": "title-screen",
         "narrative": "Title overlay with parallel-board config, timing slider, glyph selector, and live preview grid.",
@@ -102,8 +107,8 @@
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 12274,
-      "endMs": 22994,
+      "startMs": 12327,
+      "endMs": 23047,
       "durationMs": 10720,
       "data": {
         "cueIndex": 2,
@@ -116,21 +121,21 @@
     {
       "kind": "click",
       "label": "btn-primary",
-      "startMs": 13178,
-      "endMs": 13739,
+      "startMs": 13305,
+      "endMs": 13901,
       "point": {
         "x": 720,
-        "y": 621.5,
+        "y": 768.2,
         "normX": 0.5,
-        "normY": 0.6215
+        "normY": 0.7682
       },
       "box": {
         "x": 659.2,
-        "y": 601.5,
+        "y": 748.2,
         "width": 121.6,
         "height": 40,
         "normX": 0.4578,
-        "normY": 0.6015,
+        "normY": 0.7482,
         "normWidth": 0.0844,
         "normHeight": 0.04
       },
@@ -142,16 +147,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 12274
+        "glideStartMs": 12327
       },
       "id": 5,
-      "durationMs": 561
+      "durationMs": 596
     },
     {
       "kind": "screenshot",
       "label": "opening-mole",
-      "startMs": 23456,
-      "endMs": 23565,
+      "startMs": 23522,
+      "endMs": 23632,
       "data": {
         "slug": "opening-mole",
         "narrative": "Nine parallel boards initialized with automatic opening X marks and the first active AI mole.",
@@ -159,13 +164,13 @@
         "index": 2
       },
       "id": 6,
-      "durationMs": 109
+      "durationMs": 110
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 23565,
-      "endMs": 35085,
+      "startMs": 23632,
+      "endMs": 35152,
       "durationMs": 11520,
       "data": {
         "cueIndex": 3,
@@ -178,84 +183,84 @@
     {
       "kind": "click",
       "label": "point-click",
-      "startMs": 24087,
-      "endMs": 24437,
+      "startMs": 24178,
+      "endMs": 24557,
       "point": {
-        "x": 883.3,
-        "y": 612.4,
-        "normX": 0.6134,
-        "normY": 0.6124
-      },
-      "data": {
-        "button": "left",
-        "glideStartMs": 23640
-      },
-      "id": 8,
-      "durationMs": 350
-    },
-    {
-      "kind": "key",
-      "label": "7",
-      "startMs": 24772,
-      "endMs": 25087,
-      "data": {
-        "key": "7"
-      },
-      "id": 9,
-      "durationMs": 315
-    },
-    {
-      "kind": "click",
-      "label": "point-click",
-      "startMs": 25886,
-      "endMs": 26238,
-      "point": {
-        "x": 935.3,
-        "y": 716.5,
-        "normX": 0.6495,
-        "normY": 0.7165
-      },
-      "data": {
-        "button": "left",
-        "glideStartMs": 25410
-      },
-      "id": 10,
-      "durationMs": 352
-    },
-    {
-      "kind": "key",
-      "label": "5",
-      "startMs": 26552,
-      "endMs": 26848,
-      "data": {
-        "key": "5"
-      },
-      "id": 11,
-      "durationMs": 296
-    },
-    {
-      "kind": "click",
-      "label": "point-click",
-      "startMs": 27642,
-      "endMs": 28006,
-      "point": {
-        "x": 883.3,
+        "x": 668,
         "y": 397.2,
-        "normX": 0.6134,
+        "normX": 0.4639,
         "normY": 0.3972
       },
       "data": {
         "button": "left",
-        "glideStartMs": 27176
+        "glideStartMs": 23742
+      },
+      "id": 8,
+      "durationMs": 379
+    },
+    {
+      "kind": "key",
+      "label": "1",
+      "startMs": 24894,
+      "endMs": 25200,
+      "data": {
+        "key": "1"
+      },
+      "id": 9,
+      "durationMs": 306
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 26023,
+      "endMs": 26383,
+      "point": {
+        "x": 504.7,
+        "y": 612.4,
+        "normX": 0.3505,
+        "normY": 0.6124
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 25567
+      },
+      "id": 10,
+      "durationMs": 360
+    },
+    {
+      "kind": "key",
+      "label": "1",
+      "startMs": 26721,
+      "endMs": 27030,
+      "data": {
+        "key": "1"
+      },
+      "id": 11,
+      "durationMs": 309
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 27847,
+      "endMs": 28242,
+      "point": {
+        "x": 504.7,
+        "y": 233.9,
+        "normX": 0.3505,
+        "normY": 0.2339
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 27389
       },
       "id": 12,
-      "durationMs": 364
+      "durationMs": 395
     },
     {
       "kind": "screenshot",
       "label": "live-streak",
-      "startMs": 35569,
-      "endMs": 35723,
+      "startMs": 35631,
+      "endMs": 35787,
       "data": {
         "slug": "live-streak",
         "narrative": "Mid-match 3x3 arena with active score, streak multiplier, and live countdown clock in the HUD.",
@@ -263,13 +268,13 @@
         "index": 3
       },
       "id": 13,
-      "durationMs": 154
+      "durationMs": 156
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 35723,
-      "endMs": 43723,
+      "startMs": 35787,
+      "endMs": 43787,
       "durationMs": 8000,
       "data": {
         "cueIndex": 4,
@@ -282,20 +287,20 @@
     {
       "kind": "click",
       "label": "btn-pause",
-      "startMs": 36449,
-      "endMs": 36964,
+      "startMs": 36590,
+      "endMs": 37083,
       "point": {
-        "x": 893.8,
+        "x": 853.8,
         "y": 30.1,
-        "normX": 0.6207,
+        "normX": 0.5929,
         "normY": 0.0301
       },
       "box": {
-        "x": 862.9,
+        "x": 822.9,
         "y": 15.6,
         "width": 61.8,
         "height": 29,
-        "normX": 0.5992,
+        "normX": 0.5714,
         "normY": 0.0156,
         "normWidth": 0.0429,
         "normHeight": 0.029
@@ -308,16 +313,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 35723
+        "glideStartMs": 35788
       },
       "id": 15,
-      "durationMs": 515
+      "durationMs": 493
     },
     {
       "kind": "screenshot",
       "label": "paused-overlay",
-      "startMs": 44203,
-      "endMs": 44382,
+      "startMs": 44256,
+      "endMs": 44427,
       "data": {
         "slug": "paused-overlay",
         "narrative": "Paused overlay displaying live score, held boards, and move accuracy while the clock is frozen.",
@@ -325,25 +330,25 @@
         "index": 4
       },
       "id": 16,
-      "durationMs": 179
+      "durationMs": 171
     },
     {
       "kind": "click",
       "label": "btn-primary",
-      "startMs": 45326,
-      "endMs": 45788,
+      "startMs": 45382,
+      "endMs": 45823,
       "point": {
-        "x": 720,
+        "x": 670,
         "y": 501.4,
-        "normX": 0.5,
+        "normX": 0.4653,
         "normY": 0.5014
       },
       "box": {
-        "x": 668.9,
+        "x": 619,
         "y": 481.4,
         "width": 102.1,
         "height": 40,
-        "normX": 0.4645,
+        "normX": 0.4298,
         "normY": 0.4814,
         "normWidth": 0.0709,
         "normHeight": 0.04
@@ -356,16 +361,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 44382
+        "glideStartMs": 44427
       },
       "id": 17,
-      "durationMs": 462
+      "durationMs": 441
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 45800,
-      "endMs": 54280,
+      "startMs": 45833,
+      "endMs": 54313,
       "durationMs": 8480,
       "data": {
         "cueIndex": 5,
@@ -378,17 +383,17 @@
     {
       "kind": "splash_outro",
       "label": "Explore Tic-Tac-Mole",
-      "startMs": 54773,
-      "endMs": 58742,
+      "startMs": 54788,
+      "endMs": 58696,
       "box": {
-        "x": 163.5,
-        "y": 264.2,
-        "width": 1113,
-        "height": 486.7,
-        "normX": 0.1136,
-        "normY": 0.2642,
-        "normWidth": 0.7729,
-        "normHeight": 0.4867
+        "x": 167.2,
+        "y": 273.7,
+        "width": 1105.6,
+        "height": 483.4,
+        "normX": 0.1161,
+        "normY": 0.2737,
+        "normWidth": 0.7678,
+        "normHeight": 0.4834
       },
       "data": {
         "heading": "Explore Tic-Tac-Mole",
@@ -396,18 +401,18 @@
         "installCmd": "python3 -m http.server 8766",
         "theme": "newGame",
         "qrBox": {
-          "x": 950.5,
-          "y": 366.9,
-          "width": 254.4,
-          "height": 281.2,
-          "normX": 0.6601,
-          "normY": 0.3669,
-          "normWidth": 0.1767,
-          "normHeight": 0.2812
+          "x": 949,
+          "y": 375.8,
+          "width": 252.7,
+          "height": 279.4,
+          "normX": 0.659,
+          "normY": 0.3758,
+          "normWidth": 0.1755,
+          "normHeight": 0.2794
         }
       },
       "id": 19,
-      "durationMs": 3969
+      "durationMs": 3908
     }
   ]
 }
