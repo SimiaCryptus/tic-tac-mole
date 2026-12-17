@@ -3,8 +3,8 @@
   "slug": "03-grids-and-glyphs",
   "title": "Episode 3 — Parallel Grids & Opponent Glyphs",
   "projectName": "Tic-Tac-Mole",
-  "generatedAt": "2026-12-17T05:50:33.319Z",
-  "clockOriginEpochMs": 1797486572728,
+  "generatedAt": "2026-12-17T14:33:18.838Z",
+  "clockOriginEpochMs": 1797517938263,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 56840,
-    "rawVideoDurationMs": 56320
+    "durationMs": 56760,
+    "rawVideoDurationMs": 56240
   },
   "segments": {
     "introSplash": {
-      "startMs": 2,
-      "endMs": 2502,
-      "durationMs": 2500,
+      "startMs": 4,
+      "endMs": 2517,
+      "durationMs": 2513,
       "label": "Parallel Grids & Opponent Glyphs"
     },
     "gameplay": {
-      "startMs": 2502,
-      "endMs": 51444,
-      "durationMs": 48942,
+      "startMs": 2517,
+      "endMs": 51421,
+      "durationMs": 48904,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 51444,
-      "endMs": 55430,
-      "durationMs": 3986,
+      "startMs": 51421,
+      "endMs": 55411,
+      "durationMs": 3990,
       "label": "Explore Tic-Tac-Mole"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 3: 4-board sprint, 16-board arena, and Random Opponent Glyph mode",
         "status": "passed",
         "startMs": 0,
-        "endMs": 55431,
-        "durationMs": 55497
+        "endMs": 55412,
+        "durationMs": 55478
       }
     ]
   },
@@ -49,8 +49,8 @@
     {
       "kind": "splash_intro",
       "label": "Parallel Grids & Opponent Glyphs",
-      "startMs": 2,
-      "endMs": 2502,
+      "startMs": 4,
+      "endMs": 2517,
       "box": {
         "x": 166.1,
         "y": 311,
@@ -74,13 +74,13 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2500
+      "durationMs": 2513
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 2749,
-      "endMs": 13069,
+      "startMs": 2761,
+      "endMs": 13081,
       "durationMs": 10320,
       "data": {
         "cueIndex": 1,
@@ -93,8 +93,8 @@
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 13527,
-      "endMs": 21687,
+      "startMs": 13538,
+      "endMs": 21698,
       "durationMs": 8160,
       "data": {
         "cueIndex": 2,
@@ -107,8 +107,8 @@
     {
       "kind": "click",
       "label": "4 (2×2)",
-      "startMs": 14505,
-      "endMs": 14971,
+      "startMs": 14495,
+      "endMs": 14937,
       "point": {
         "x": 643.7,
         "y": 408.8,
@@ -132,16 +132,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 13527
+        "glideStartMs": 13539
       },
       "id": 4,
-      "durationMs": 466
+      "durationMs": 442
     },
     {
       "kind": "click",
       "label": "btn-primary",
-      "startMs": 15923,
-      "endMs": 16387,
+      "startMs": 15866,
+      "endMs": 16310,
       "point": {
         "x": 720,
         "y": 768.2,
@@ -166,52 +166,52 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 14980
+        "glideStartMs": 14948
       },
       "id": 5,
-      "durationMs": 464
+      "durationMs": 444
     },
     {
       "kind": "click",
       "label": "point-click",
-      "startMs": 16938,
-      "endMs": 17294,
+      "startMs": 16864,
+      "endMs": 17225,
       "point": {
-        "x": 803.4,
-        "y": 611.9,
-        "normX": 0.5579,
-        "normY": 0.6119
+        "x": 962,
+        "y": 532.6,
+        "normX": 0.6681,
+        "normY": 0.5326
       },
       "data": {
         "button": "left",
-        "glideStartMs": 16499
+        "glideStartMs": 16417
       },
       "id": 6,
-      "durationMs": 356
+      "durationMs": 361
     },
     {
       "kind": "click",
       "label": "point-click",
-      "startMs": 18105,
-      "endMs": 18462,
+      "startMs": 18022,
+      "endMs": 18375,
       "point": {
-        "x": 882.7,
-        "y": 207.1,
-        "normX": 0.613,
-        "normY": 0.2071
+        "x": 478,
+        "y": 532.6,
+        "normX": 0.3319,
+        "normY": 0.5326
       },
       "data": {
         "button": "left",
-        "glideStartMs": 17656
+        "glideStartMs": 17572
       },
       "id": 7,
-      "durationMs": 357
+      "durationMs": 353
     },
     {
       "kind": "screenshot",
       "label": "grid-4-boards",
-      "startMs": 22178,
-      "endMs": 22356,
+      "startMs": 22186,
+      "endMs": 22345,
       "data": {
         "slug": "grid-4-boards",
         "narrative": "2x2 four-board sprint layout in live play with large tiles and classic circle opponent marks.",
@@ -219,13 +219,13 @@
         "index": 1
       },
       "id": 8,
-      "durationMs": 178
+      "durationMs": 159
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 22375,
-      "endMs": 32855,
+      "startMs": 22368,
+      "endMs": 32848,
       "durationMs": 10480,
       "data": {
         "cueIndex": 3,
@@ -238,8 +238,8 @@
     {
       "kind": "click",
       "label": "16 (4×4)",
-      "startMs": 23309,
-      "endMs": 23794,
+      "startMs": 23308,
+      "endMs": 23779,
       "point": {
         "x": 792.6,
         "y": 408.8,
@@ -263,16 +263,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 22375
+        "glideStartMs": 22368
       },
       "id": 10,
-      "durationMs": 485
+      "durationMs": 471
     },
     {
       "kind": "click",
       "label": "Random (○ △ □)",
-      "startMs": 24736,
-      "endMs": 25196,
+      "startMs": 24724,
+      "endMs": 25184,
       "point": {
         "x": 766.8,
         "y": 687.8,
@@ -296,7 +296,7 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 23804
+        "glideStartMs": 23786
       },
       "id": 11,
       "durationMs": 460
@@ -304,8 +304,8 @@
     {
       "kind": "screenshot",
       "label": "grid-16-config",
-      "startMs": 33326,
-      "endMs": 33531,
+      "startMs": 33327,
+      "endMs": 33501,
       "data": {
         "slug": "grid-16-config",
         "narrative": "Title configuration set to 16 (4x4) parallel boards with Random Opponent Glyphs enabled.",
@@ -313,13 +313,13 @@
         "index": 2
       },
       "id": 12,
-      "durationMs": 205
+      "durationMs": 174
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 33531,
-      "endMs": 42171,
+      "startMs": 33501,
+      "endMs": 42141,
       "durationMs": 8640,
       "data": {
         "cueIndex": 4,
@@ -332,8 +332,8 @@
     {
       "kind": "click",
       "label": "btn-primary",
-      "startMs": 34418,
-      "endMs": 34866,
+      "startMs": 34356,
+      "endMs": 34823,
       "point": {
         "x": 720,
         "y": 768.2,
@@ -358,74 +358,74 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 33531
+        "glideStartMs": 33501
       },
       "id": 14,
-      "durationMs": 448
+      "durationMs": 467
     },
     {
       "kind": "click",
       "label": "point-click",
-      "startMs": 35457,
-      "endMs": 35832,
+      "startMs": 35412,
+      "endMs": 35776,
       "point": {
-        "x": 761.6,
-        "y": 330.2,
-        "normX": 0.5289,
-        "normY": 0.3302
+        "x": 601,
+        "y": 208.3,
+        "normX": 0.4174,
+        "normY": 0.2083
       },
       "data": {
         "button": "left",
-        "glideStartMs": 35004
+        "glideStartMs": 34933
       },
       "id": 15,
-      "durationMs": 375
+      "durationMs": 364
     },
     {
       "kind": "key",
       "label": "2",
-      "startMs": 36165,
-      "endMs": 36480,
+      "startMs": 36102,
+      "endMs": 36410,
       "data": {
         "key": "2"
       },
       "id": 16,
-      "durationMs": 315
+      "durationMs": 308
     },
     {
       "kind": "click",
       "label": "point-click",
-      "startMs": 37292,
-      "endMs": 37662,
+      "startMs": 37224,
+      "endMs": 37562,
       "point": {
-        "x": 601,
+        "x": 922.2,
         "y": 651.4,
-        "normX": 0.4174,
+        "normX": 0.6404,
         "normY": 0.6514
       },
       "data": {
         "button": "left",
-        "glideStartMs": 36858
+        "glideStartMs": 36744
       },
       "id": 17,
-      "durationMs": 370
+      "durationMs": 338
     },
     {
       "kind": "key",
       "label": "2",
-      "startMs": 37982,
-      "endMs": 38292,
+      "startMs": 37927,
+      "endMs": 38239,
       "data": {
         "key": "2"
       },
       "id": 18,
-      "durationMs": 310
+      "durationMs": 312
     },
     {
       "kind": "screenshot",
       "label": "grid-16-random-glyphs",
-      "startMs": 42656,
-      "endMs": 42795,
+      "startMs": 42618,
+      "endMs": 42777,
       "data": {
         "slug": "grid-16-random-glyphs",
         "narrative": "16-board 4x4 arena populated with random circle, triangle, and square AI opponent glyphs.",
@@ -433,13 +433,13 @@
         "index": 3
       },
       "id": 19,
-      "durationMs": 139
+      "durationMs": 159
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 42795,
-      "endMs": 50955,
+      "startMs": 42777,
+      "endMs": 50937,
       "durationMs": 8160,
       "data": {
         "cueIndex": 5,
@@ -452,15 +452,15 @@
     {
       "kind": "splash_outro",
       "label": "Explore Tic-Tac-Mole",
-      "startMs": 51444,
-      "endMs": 55430,
+      "startMs": 51421,
+      "endMs": 55411,
       "box": {
         "x": 164.3,
-        "y": 266.2,
+        "y": 266.1,
         "width": 1111.5,
         "height": 486,
         "normX": 0.1141,
-        "normY": 0.2662,
+        "normY": 0.2661,
         "normWidth": 0.7718,
         "normHeight": 0.486
       },
@@ -481,7 +481,7 @@
         }
       },
       "id": 21,
-      "durationMs": 3986
+      "durationMs": 3990
     }
   ]
 }

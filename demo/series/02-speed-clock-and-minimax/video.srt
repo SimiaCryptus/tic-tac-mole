@@ -1,24 +1,24 @@
 1
-00:00:02,758 --> 00:00:12,438
+00:00:02,748 --> 00:00:12,428
 Speed Chess meets Whack-a-Mole on the countdown fuse. Every board is defended against a one-hundred-percent perfect minimax AI that punishes the slightest slip.
 
 2
-00:00:12,896 --> 00:00:23,056
+00:00:12,888 --> 00:00:23,048
 Slide Timing Difficulty from a relaxed ten seconds all the way down to a one-second Blitz. Let's configure a brisk two-by-two sprint and put the clock to the test.
 
 3
-00:00:25,093 --> 00:00:34,533
+00:00:25,090 --> 00:00:34,530
 Watch what happens when the perimeter fuse hits zero — an automatic random reply fires immediately, flashing danger and snapping your streak back to zero.
 
 4
-00:00:35,177 --> 00:00:43,497
+00:00:35,150 --> 00:00:43,470
 Play a suboptimal square and a Blunder callout warns you immediately. The minimax AI spots the forced win and breaches the board.
 
 5
-00:00:44,140 --> 00:00:55,100
+00:00:44,172 --> 00:00:55,132
 Because the AI never loses, holding every board to a draw is the game-theoretic victory. Answer every mole optimally across all four boards to earn a Perfect Hold bonus.
 
 6
-00:00:55,731 --> 00:01:01,571
+00:00:55,777 --> 00:01:01,617
 Master the fuse and memorize the forks, and even a perfect opponent cannot break your defense.
 

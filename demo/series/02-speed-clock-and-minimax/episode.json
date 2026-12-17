@@ -3,7 +3,7 @@
   "slug": "02-speed-clock-and-minimax",
   "title": "Episode 2 — Speed Clock & Minimax Pressure",
   "projectName": "Tic-Tac-Mole",
-  "generatedAt": "2026-12-17T05:49:32.621Z",
+  "generatedAt": "2026-12-17T14:32:18.159Z",
   "theme": "mainMenu",
   "stats": {
     "sectionsTotal": 1,
@@ -52,7 +52,7 @@
           "alt": "Perfect Hold! match-complete screen after holding all four boards to a draw with 100% accuracy."
         }
       ],
-      "durationMs": 65999
+      "durationMs": 66039
     }
   ]
 }
