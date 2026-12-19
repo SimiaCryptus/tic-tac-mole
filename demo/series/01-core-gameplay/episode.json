@@ -30,25 +30,25 @@
         {
           "kind": "screenshot",
           "text": "Title overlay with parallel-board config, timing slider, glyph selector, and live preview grid.",
-          "imageRelPath": "screenshots/01-title-screen.png",
+          "imageRelPath": "screenshots/01-title-screen.webp",
           "alt": "Title overlay with parallel-board config, timing slider, glyph selector, and live preview grid."
         },
         {
           "kind": "screenshot",
           "text": "Nine parallel boards initialized with automatic opening X marks and the first active AI mole.",
-          "imageRelPath": "screenshots/02-opening-mole.png",
+          "imageRelPath": "screenshots/02-opening-mole.webp",
           "alt": "Nine parallel boards initialized with automatic opening X marks and the first active AI mole."
         },
         {
           "kind": "screenshot",
           "text": "Mid-match 3x3 arena with active score, streak multiplier, and live countdown clock in the HUD.",
-          "imageRelPath": "screenshots/03-live-streak.png",
+          "imageRelPath": "screenshots/03-live-streak.webp",
           "alt": "Mid-match 3x3 arena with active score, streak multiplier, and live countdown clock in the HUD."
         },
         {
           "kind": "screenshot",
           "text": "Paused overlay displaying live score, held boards, and move accuracy while the clock is frozen.",
-          "imageRelPath": "screenshots/04-paused-overlay.png",
+          "imageRelPath": "screenshots/04-paused-overlay.webp",
           "alt": "Paused overlay displaying live score, held boards, and move accuracy while the clock is frozen."
         }
       ],

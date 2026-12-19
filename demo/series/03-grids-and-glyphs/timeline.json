@@ -215,7 +215,7 @@
       "data": {
         "slug": "grid-4-boards",
         "narrative": "2x2 four-board sprint layout in live play with large tiles and classic circle opponent marks.",
-        "imageRelPath": "screenshots/01-grid-4-boards.png",
+        "imageRelPath": "screenshots/01-grid-4-boards.webp",
         "index": 1
       },
       "id": 8,
@@ -309,7 +309,7 @@
       "data": {
         "slug": "grid-16-config",
         "narrative": "Title configuration set to 16 (4x4) parallel boards with Random Opponent Glyphs enabled.",
-        "imageRelPath": "screenshots/02-grid-16-config.png",
+        "imageRelPath": "screenshots/02-grid-16-config.webp",
         "index": 2
       },
       "id": 12,
@@ -429,7 +429,7 @@
       "data": {
         "slug": "grid-16-random-glyphs",
         "narrative": "16-board 4x4 arena populated with random circle, triangle, and square AI opponent glyphs.",
-        "imageRelPath": "screenshots/03-grid-16-random-glyphs.png",
+        "imageRelPath": "screenshots/03-grid-16-random-glyphs.webp",
         "index": 3
       },
       "id": 19,

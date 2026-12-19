@@ -11,12 +11,12 @@
   "video": "demo/demo.mp4",
   "thumbnail": "logo.svg",
   "screenshots": [
-    "demo/series/01-core-gameplay/screenshots/03-live-streak.png",
-    "demo/series/03-grids-and-glyphs/screenshots/03-grid-16-random-glyphs.png",
-    "demo/series/04-spectrum-and-synth/screenshots/03-live-chromatic-drift.png",
-    "demo/series/02-speed-clock-and-minimax/screenshots/03-board-breached.png",
-    "demo/series/03-grids-and-glyphs/screenshots/01-grid-4-boards.png",
-    "demo/series/04-spectrum-and-synth/screenshots/02-spectrum-quest-log.png"
+    "demo/series/01-core-gameplay/screenshots/03-live-streak.webp",
+    "demo/series/03-grids-and-glyphs/screenshots/03-grid-16-random-glyphs.webp",
+    "demo/series/04-spectrum-and-synth/screenshots/03-live-chromatic-drift.webp",
+    "demo/series/02-speed-clock-and-minimax/screenshots/03-board-breached.webp",
+    "demo/series/03-grids-and-glyphs/screenshots/01-grid-4-boards.webp",
+    "demo/series/04-spectrum-and-synth/screenshots/02-spectrum-quest-log.webp"
   ],
   "display": "catalog-display.js",
   "section": "games",

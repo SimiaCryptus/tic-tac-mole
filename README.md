@@ -7,7 +7,7 @@
 
 > **Defend 4, 9, or 16 Tic-Tac-Toe boards at once against an unbeatable minimax opponent that pops up on a random board with a live countdown fuse.**
 
-![Tic-Tac-Mole gameplay screenshot](demo/series/01-core-gameplay/screenshots/03-live-streak.png)
+![Tic-Tac-Mole gameplay screenshot](demo/series/01-core-gameplay/screenshots/03-live-streak.webp)
 
 ## Play Online
 

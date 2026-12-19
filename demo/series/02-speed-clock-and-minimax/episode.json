@@ -30,25 +30,25 @@
         {
           "kind": "screenshot",
           "text": "2x2 sprint configured with the Timing Difficulty slider updating the HUD rule pill live.",
-          "imageRelPath": "screenshots/01-clock-config.png",
+          "imageRelPath": "screenshots/01-clock-config.webp",
           "alt": "2x2 sprint configured with the Timing Difficulty slider updating the HUD rule pill live."
         },
         {
           "kind": "screenshot",
           "text": "Expired turn fuse triggering an automatic random reply (AUTO!) with danger flash feedback.",
-          "imageRelPath": "screenshots/02-timeout-auto.png",
+          "imageRelPath": "screenshots/02-timeout-auto.webp",
           "alt": "Expired turn fuse triggering an automatic random reply (AUTO!) with danger flash feedback."
         },
         {
           "kind": "screenshot",
           "text": "A blundered board breached by the perfect minimax AI with winning strike line highlighted.",
-          "imageRelPath": "screenshots/03-board-breached.png",
+          "imageRelPath": "screenshots/03-board-breached.webp",
           "alt": "A blundered board breached by the perfect minimax AI with winning strike line highlighted."
         },
         {
           "kind": "screenshot",
           "text": "Perfect Hold! match-complete screen after holding all four boards to a draw with 100% accuracy.",
-          "imageRelPath": "screenshots/04-perfect-hold.png",
+          "imageRelPath": "screenshots/04-perfect-hold.webp",
           "alt": "Perfect Hold! match-complete screen after holding all four boards to a draw with 100% accuracy."
         }
       ],

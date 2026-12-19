@@ -178,7 +178,7 @@
       "data": {
         "slug": "spectrum-synthwave",
         "narrative": "Spectrum picker open displaying all 11 ThemeCAD palettes with Synthwave active.",
-        "imageRelPath": "screenshots/01-spectrum-synthwave.png",
+        "imageRelPath": "screenshots/01-spectrum-synthwave.webp",
         "index": 1
       },
       "id": 6,
@@ -257,7 +257,7 @@
       "data": {
         "slug": "spectrum-quest-log",
         "narrative": "Light-mode Quest Log palette selected with Lock Theme enabled to pause chromatic drift.",
-        "imageRelPath": "screenshots/02-spectrum-quest-log.png",
+        "imageRelPath": "screenshots/02-spectrum-quest-log.webp",
         "index": 2
       },
       "id": 9,
@@ -489,7 +489,7 @@
       "data": {
         "slug": "live-chromatic-drift",
         "narrative": "Active match in Hardcore Mode with chromatic drift reacting to consecutive optimal replies.",
-        "imageRelPath": "screenshots/03-live-chromatic-drift.png",
+        "imageRelPath": "screenshots/03-live-chromatic-drift.webp",
         "index": 3
       },
       "id": 19,
@@ -619,7 +619,7 @@
       "data": {
         "slug": "tartlet-synth-drawer",
         "narrative": "Tartlet Adaptive Soundtrack drawer expanded below the playfield with live pattern source loaded.",
-        "imageRelPath": "screenshots/04-tartlet-synth-drawer.png",
+        "imageRelPath": "screenshots/04-tartlet-synth-drawer.webp",
         "index": 4
       },
       "id": 24,
