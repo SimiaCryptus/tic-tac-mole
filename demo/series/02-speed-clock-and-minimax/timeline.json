@@ -3,8 +3,8 @@
   "slug": "02-speed-clock-and-minimax",
   "title": "Episode 2 — Speed Clock & Minimax Pressure",
   "projectName": "Tic-Tac-Mole",
-  "generatedAt": "2026-12-17T14:32:18.153Z",
-  "clockOriginEpochMs": 1797517866161,
+  "generatedAt": "2026-12-25T03:01:50.635Z",
+  "clockOriginEpochMs": 1798167635930,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 67440,
-    "rawVideoDurationMs": 66920
+    "durationMs": 69160,
+    "rawVideoDurationMs": 68640
   },
   "segments": {
     "introSplash": {
       "startMs": 2,
-      "endMs": 2515,
-      "durationMs": 2513,
+      "endMs": 2483,
+      "durationMs": 2481,
       "label": "Speed Clock & Minimax Pressure"
     },
     "gameplay": {
-      "startMs": 2515,
-      "endMs": 62081,
-      "durationMs": 59566,
+      "startMs": 2483,
+      "endMs": 63801,
+      "durationMs": 61318,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 62081,
-      "endMs": 65960,
-      "durationMs": 3879,
+      "startMs": 63801,
+      "endMs": 67694,
+      "durationMs": 3893,
       "label": "Explore Tic-Tac-Mole"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 2: Timing slider, timeout auto-move, blunder breach, and Perfect Hold",
         "status": "passed",
         "startMs": 0,
-        "endMs": 65961,
-        "durationMs": 66039
+        "endMs": 67695,
+        "durationMs": 67755
       }
     ]
   },
@@ -50,7 +50,7 @@
       "kind": "splash_intro",
       "label": "Speed Clock & Minimax Pressure",
       "startMs": 2,
-      "endMs": 2515,
+      "endMs": 2483,
       "box": {
         "x": 166.1,
         "y": 311,
@@ -74,13 +74,13 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2513
+      "durationMs": 2481
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 2748,
-      "endMs": 12428,
+      "startMs": 2728,
+      "endMs": 12408,
       "durationMs": 9680,
       "data": {
         "cueIndex": 1,
@@ -93,8 +93,8 @@
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 12888,
-      "endMs": 23048,
+      "startMs": 12868,
+      "endMs": 23028,
       "durationMs": 10160,
       "data": {
         "cueIndex": 2,
@@ -107,8 +107,8 @@
     {
       "kind": "click",
       "label": "4 (2×2)",
-      "startMs": 13805,
-      "endMs": 14250,
+      "startMs": 13826,
+      "endMs": 14272,
       "point": {
         "x": 643.7,
         "y": 408.8,
@@ -132,16 +132,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 12888
+        "glideStartMs": 12868
       },
       "id": 4,
-      "durationMs": 445
+      "durationMs": 446
     },
     {
       "kind": "range",
       "label": "clock-slider",
-      "startMs": 14251,
-      "endMs": 15504,
+      "startMs": 14273,
+      "endMs": 15561,
       "point": {
         "x": 720,
         "y": 523.6,
@@ -168,13 +168,13 @@
         "value": 1
       },
       "id": 5,
-      "durationMs": 1253
+      "durationMs": 1288
     },
     {
       "kind": "range",
       "label": "clock-slider",
-      "startMs": 15875,
-      "endMs": 17098,
+      "startMs": 15936,
+      "endMs": 17143,
       "point": {
         "x": 720,
         "y": 523.6,
@@ -201,13 +201,13 @@
         "value": 9.2
       },
       "id": 6,
-      "durationMs": 1223
+      "durationMs": 1207
     },
     {
       "kind": "range",
       "label": "clock-slider",
-      "startMs": 17467,
-      "endMs": 18734,
+      "startMs": 17512,
+      "endMs": 18761,
       "point": {
         "x": 720,
         "y": 523.6,
@@ -234,13 +234,13 @@
         "value": 8
       },
       "id": 7,
-      "durationMs": 1267
+      "durationMs": 1249
     },
     {
       "kind": "screenshot",
       "label": "clock-config",
-      "startMs": 23516,
-      "endMs": 23689,
+      "startMs": 23495,
+      "endMs": 24044,
       "data": {
         "slug": "clock-config",
         "narrative": "2x2 sprint configured with the Timing Difficulty slider updating the HUD rule pill live.",
@@ -248,13 +248,13 @@
         "index": 1
       },
       "id": 8,
-      "durationMs": 173
+      "durationMs": 549
     },
     {
       "kind": "click",
       "label": "btn-primary",
-      "startMs": 24588,
-      "endMs": 25068,
+      "startMs": 25150,
+      "endMs": 25630,
       "point": {
         "x": 720,
         "y": 768.2,
@@ -279,7 +279,7 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 23689
+        "glideStartMs": 24044
       },
       "id": 9,
       "durationMs": 480
@@ -287,8 +287,8 @@
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 25090,
-      "endMs": 34530,
+      "startMs": 25678,
+      "endMs": 35118,
       "durationMs": 9440,
       "data": {
         "cueIndex": 3,
@@ -301,8 +301,8 @@
     {
       "kind": "screenshot",
       "label": "timeout-auto",
-      "startMs": 35013,
-      "endMs": 35150,
+      "startMs": 35610,
+      "endMs": 36145,
       "data": {
         "slug": "timeout-auto",
         "narrative": "Expired turn fuse triggering an automatic random reply (AUTO!) with danger flash feedback.",
@@ -310,13 +310,13 @@
         "index": 2
       },
       "id": 11,
-      "durationMs": 137
+      "durationMs": 535
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 35150,
-      "endMs": 43470,
+      "startMs": 36145,
+      "endMs": 44465,
       "durationMs": 8320,
       "data": {
         "cueIndex": 4,
@@ -329,44 +329,44 @@
     {
       "kind": "click",
       "label": "point-click",
-      "startMs": 35701,
-      "endMs": 36045,
+      "startMs": 36720,
+      "endMs": 37050,
       "point": {
-        "x": 636.6,
+        "x": 882.7,
         "y": 207.1,
-        "normX": 0.4421,
+        "normX": 0.613,
         "normY": 0.2071
       },
       "data": {
         "button": "left",
-        "glideStartMs": 35264
+        "glideStartMs": 36251
       },
       "id": 13,
-      "durationMs": 344
+      "durationMs": 330
     },
     {
       "kind": "click",
       "label": "point-click",
-      "startMs": 36854,
-      "endMs": 37184,
+      "startMs": 37873,
+      "endMs": 38213,
       "point": {
-        "x": 803.4,
-        "y": 207.1,
-        "normX": 0.5579,
-        "normY": 0.2071
+        "x": 557.3,
+        "y": 532.6,
+        "normX": 0.387,
+        "normY": 0.5326
       },
       "data": {
         "button": "left",
-        "glideStartMs": 36391
+        "glideStartMs": 37408
       },
       "id": 14,
-      "durationMs": 330
+      "durationMs": 340
     },
     {
       "kind": "screenshot",
       "label": "board-breached",
-      "startMs": 43947,
-      "endMs": 44141,
+      "startMs": 44950,
+      "endMs": 45499,
       "data": {
         "slug": "board-breached",
         "narrative": "A blundered board breached by the perfect minimax AI with winning strike line highlighted.",
@@ -374,13 +374,13 @@
         "index": 3
       },
       "id": 15,
-      "durationMs": 194
+      "durationMs": 549
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 44172,
-      "endMs": 55132,
+      "startMs": 45535,
+      "endMs": 56495,
       "durationMs": 10960,
       "data": {
         "cueIndex": 5,
@@ -393,8 +393,8 @@
     {
       "kind": "click",
       "label": "4 (2×2)",
-      "startMs": 45099,
-      "endMs": 45494,
+      "startMs": 46549,
+      "endMs": 46967,
       "point": {
         "x": 643.7,
         "y": 408.8,
@@ -418,16 +418,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 44173
+        "glideStartMs": 45535
       },
       "id": 17,
-      "durationMs": 395
+      "durationMs": 418
     },
     {
       "kind": "click",
       "label": "btn-primary",
-      "startMs": 46401,
-      "endMs": 46851,
+      "startMs": 48043,
+      "endMs": 48505,
       "point": {
         "x": 720,
         "y": 768.2,
@@ -452,70 +452,70 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 45494
+        "glideStartMs": 46967
       },
       "id": 18,
-      "durationMs": 450
+      "durationMs": 462
     },
     {
       "kind": "click",
       "label": "point-click",
-      "startMs": 47400,
-      "endMs": 47747,
+      "startMs": 49160,
+      "endMs": 49548,
       "point": {
         "x": 803.4,
-        "y": 207.1,
-        "normX": 0.5579,
-        "normY": 0.2071
-      },
-      "data": {
-        "button": "left",
-        "glideStartMs": 46948
-      },
-      "id": 19,
-      "durationMs": 347
-    },
-    {
-      "kind": "click",
-      "label": "point-click",
-      "startMs": 48611,
-      "endMs": 48969,
-      "point": {
-        "x": 557.3,
         "y": 532.6,
-        "normX": 0.387,
+        "normX": 0.5579,
         "normY": 0.5326
       },
       "data": {
         "button": "left",
-        "glideStartMs": 48140
+        "glideStartMs": 48666
       },
-      "id": 20,
-      "durationMs": 358
+      "id": 19,
+      "durationMs": 388
     },
     {
       "kind": "click",
       "label": "point-click",
-      "startMs": 49790,
-      "endMs": 50150,
+      "startMs": 50443,
+      "endMs": 50812,
       "point": {
-        "x": 962,
-        "y": 286.5,
-        "normX": 0.6681,
-        "normY": 0.2865
+        "x": 478,
+        "y": 207.1,
+        "normX": 0.3319,
+        "normY": 0.2071
       },
       "data": {
         "button": "left",
-        "glideStartMs": 49310
+        "glideStartMs": 49919
+      },
+      "id": 20,
+      "durationMs": 369
+    },
+    {
+      "kind": "click",
+      "label": "point-click",
+      "startMs": 51773,
+      "endMs": 52137,
+      "point": {
+        "x": 478,
+        "y": 532.6,
+        "normX": 0.3319,
+        "normY": 0.5326
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 51214
       },
       "id": 21,
-      "durationMs": 360
+      "durationMs": 364
     },
     {
       "kind": "screenshot",
       "label": "perfect-hold",
-      "startMs": 55607,
-      "endMs": 55777,
+      "startMs": 56965,
+      "endMs": 57494,
       "data": {
         "slug": "perfect-hold",
         "narrative": "Perfect Hold! match-complete screen after holding all four boards to a draw with 100% accuracy.",
@@ -523,13 +523,13 @@
         "index": 4
       },
       "id": 22,
-      "durationMs": 170
+      "durationMs": 529
     },
     {
       "kind": "narration",
       "label": "cue-6",
-      "startMs": 55777,
-      "endMs": 61617,
+      "startMs": 57494,
+      "endMs": 63334,
       "durationMs": 5840,
       "data": {
         "cueIndex": 6,
@@ -542,8 +542,8 @@
     {
       "kind": "splash_outro",
       "label": "Explore Tic-Tac-Mole",
-      "startMs": 62081,
-      "endMs": 65960,
+      "startMs": 63801,
+      "endMs": 67694,
       "box": {
         "x": 168.4,
         "y": 276.8,
@@ -560,18 +560,18 @@
         "installCmd": "python3 -m http.server 8766",
         "theme": "newGame",
         "qrBox": {
-          "x": 949.5,
-          "y": 373.2,
-          "width": 253.2,
-          "height": 279.9,
-          "normX": 0.6593,
-          "normY": 0.3732,
-          "normWidth": 0.1758,
-          "normHeight": 0.2799
+          "x": 948.5,
+          "y": 378.6,
+          "width": 252.2,
+          "height": 278.8,
+          "normX": 0.6587,
+          "normY": 0.3786,
+          "normWidth": 0.1751,
+          "normHeight": 0.2788
         }
       },
       "id": 24,
-      "durationMs": 3879
+      "durationMs": 3893
     }
   ]
 }

@@ -1,20 +1,20 @@
 1
-00:00:03,172 --> 00:00:11,972
+00:00:02,872 --> 00:00:11,672
 Welcome to Tic-Tac-Mole — a high-speed mashup of Tic-Tac-Toe, Whack-a-Mole, and Speed Chess against a mathematically perfect minimax opponent.
 
 2
-00:00:12,696 --> 00:00:23,416
+00:00:12,662 --> 00:00:23,382
 Click Start Match to launch the default three-by-three arena. Your opening X lands automatically on all nine boards, and the first AI mole pops up with a live perimeter fuse.
 
 3
-00:00:24,075 --> 00:00:35,595
+00:00:24,316 --> 00:00:35,836
 Respond directly by clicking any empty cell on the highlighted board, or tap keys one through nine. Optimal replies chain into a streak multiplier and trigger crisp chromatic pulses.
 
 4
-00:00:36,279 --> 00:00:44,279
+00:00:36,987 --> 00:00:44,987
 Press P or click Pause at any moment to freeze the countdown clock, review your score and accuracy, and jump right back into the fray.
 
 5
-00:00:46,457 --> 00:00:54,937
+00:00:47,383 --> 00:00:55,863
 That is the core rhythm of Tic-Tac-Mole. Next up, we crank the speed-chess clock and test the perfect minimax AI under pressure.
 

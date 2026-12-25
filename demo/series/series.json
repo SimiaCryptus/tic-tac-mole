@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "projectName": "Tic-Tac-Mole",
-  "generatedAt": "2026-12-17T14:34:25.945Z",
+  "generatedAt": "2026-12-25T03:04:05.949Z",
   "episodes": [
     {
       "slug": "01-core-gameplay",
       "title": "Episode 1 — First Whack & Core Gameplay",
-      "duration": "61.3s",
-      "durationSec": 61.32,
+      "duration": "61.0s",
+      "durationSec": 60.96,
       "provider": "elevenlabs",
       "cueCount": 5,
       "hasVideo": true,
@@ -20,8 +20,8 @@
     {
       "slug": "02-speed-clock-and-minimax",
       "title": "Episode 2 — Speed Clock & Minimax Pressure",
-      "duration": "67.4s",
-      "durationSec": 67.44,
+      "duration": "69.2s",
+      "durationSec": 69.16,
       "provider": "elevenlabs",
       "cueCount": 6,
       "hasVideo": true,
@@ -34,8 +34,8 @@
     {
       "slug": "03-grids-and-glyphs",
       "title": "Episode 3 — Parallel Grids & Opponent Glyphs",
-      "duration": "56.8s",
-      "durationSec": 56.76,
+      "duration": "58.3s",
+      "durationSec": 58.28,
       "provider": "elevenlabs",
       "cueCount": 5,
       "hasVideo": true,
@@ -48,8 +48,8 @@
     {
       "slug": "04-spectrum-and-synth",
       "title": "Episode 4 — Chromatic Spectrum & Tartlet Synth",
-      "duration": "62.5s",
-      "durationSec": 62.48,
+      "duration": "64.8s",
+      "durationSec": 64.76,
       "provider": "elevenlabs",
       "cueCount": 5,
       "hasVideo": true,
