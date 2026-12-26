@@ -1025,3 +1025,92 @@ window.__ticTacMole = {
   renderer,
   mp: mpController,
 };
+
+// Standardized read-only playtest observation adapter (visible state only; no cheating)
+window.__cognotikPlaytest = Object.freeze({
+  version: 1,
+  gameId: 'tic-tac-mole',
+  getConfig() {
+    const diffId = difficultySync.get();
+    const cfg = getDifficultyConfig(diffId);
+    const params = new URLSearchParams();
+    if (diffId && diffId !== DEFAULT_DIFFICULTY) params.set('difficulty', diffId);
+    if (game.classicMode) params.set('classic', '1');
+    const seed = new URLSearchParams(window.location.search).get('seed');
+    if (seed) params.set('seed', seed);
+    const qs = params.toString();
+    return {
+      difficultyId: diffId,
+      levelOrMode: game.classicMode
+        ? 'classic'
+        : game.isFreeForAll
+          ? 'ffa'
+          : `grid-${game.gridSize}`,
+      seed: seed || undefined,
+      params: {
+        gridSize: cfg.gridSize,
+        turnSeconds: cfg.turnSeconds,
+        aiMistakeProb: cfg.aiMistakeProb,
+        moleDelayScale: cfg.moleDelayScale,
+        colorSwitcharoo: cfg.colorSwitcharoo,
+      },
+      shareUrl: qs ? `../../index.html?${qs}` : '../../index.html',
+    };
+  },
+  getPhase() {
+    if (game.phase === 'victory') return 'won';
+    if (game.phase === 'defeat' || game.phase === 'gameOver') return 'lost';
+    if (game.phase === 'paused') return 'paused';
+    if (game.phase === 'title') return 'title';
+    return 'playing';
+  },
+  getMetrics() {
+    const totalBoards = Math.max(1, game.gridSize || 9);
+    const resolved = (game.boardsWon || 0) + (game.boardsHeld || 0) + (game.boardsLost || 0);
+    return {
+      score: game.score || 0,
+      elapsedMs: Math.round(game.matchElapsedMs ?? game.elapsedMs ?? 0),
+      lives: Math.max(0, totalBoards - (game.boardsLost || 0)),
+      moves: game.movesPlayed || 0,
+      progress: Math.max(0, Math.min(1, resolved / totalBoards)),
+      mistakes: (game.blunders || 0) + (game.timeouts || 0) + (game.boardsLost || 0),
+      custom: {
+        streak: game.streak || 0,
+        bestStreak: game.bestStreak || 0,
+        boardsWon: game.boardsWon || 0,
+        boardsHeld: game.boardsHeld || 0,
+        boardsLost: game.boardsLost || 0,
+        blunders: game.blunders || 0,
+        timeouts: game.timeouts || 0,
+      },
+    };
+  },
+  getVisibleState() {
+    const rect = canvas.getBoundingClientRect();
+    const activeIdx = game.activeBoardIndex;
+    let activeBoard = null;
+    if (activeIdx >= 0 && game.boards[activeIdx]) {
+      const b = game.boards[activeIdx];
+      const cellCenters = [];
+      for (let i = 0; i < b.cells.length; i += 1) {
+        const pt = game.getCellCenter(activeIdx, i);
+        cellCenters.push({ x: pt.x / WORLD_SIZE, y: pt.y / WORLD_SIZE });
+      }
+      activeBoard = {
+        index: activeIdx,
+        dim: game.boardDim || 3,
+        cells: Array.from(b.cells),
+        cellCenters,
+      };
+    }
+    return {
+      worldSize: WORLD_SIZE,
+      canvasRect: { x: rect.x, y: rect.y, width: rect.width, height: rect.height },
+      gridSize: game.gridSize,
+      activeBoardIndex: activeIdx,
+      turnRemainingMs: game.turnRemainingMs || 0,
+      turnDurationMs: game.turnDurationMs || 3000,
+      activeBoard,
+    };
+  },
+});
